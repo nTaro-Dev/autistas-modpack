@@ -83,6 +83,7 @@ if ok:
         a = step.split(); h = win.hwnd(p.pid)
         if a[0].startswith("@"): h = win.hwnd(int((ROOT / f"tmp_probe/pid_{a[0][1:]}.txt").read_text())); a = a[1:]   # @Usuario accion: sobre la ventana de otro cliente
         if a[0] == "click": win.click(h, int(a[1]), int(a[2]), "right" in a)
+        elif a[0] == "mina": win.click(h, 640, 360, hold=float(a[1]))
         elif a[0] == "hold": win.key(h, a[1], float(a[2]))
         elif a[0] == "key": win.key(h, a[1])
         elif a[0] == "text": win.text(h, step[5:])

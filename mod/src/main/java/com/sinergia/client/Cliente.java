@@ -1,17 +1,22 @@
 package com.sinergia.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.logging.LogUtils;
 import com.sinergia.Sinergia;
+import java.io.IOException;
 import java.lang.reflect.Field;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.network.Connection;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.MinecraftForge;
@@ -39,7 +44,16 @@ public final class Cliente {
     public static void iniciar() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, SPEC);
         FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterKeyMappingsEvent e) -> e.register(SOCIAL));
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(Cliente::sombreadores);
         MinecraftForge.EVENT_BUS.register(Cliente.class);
+    }
+
+    private static void sombreadores(RegisterShadersEvent e) {
+        try {
+            e.registerShader(new ShaderInstance(e.getResourceProvider(), new ResourceLocation(Sinergia.ID, "manga"), DefaultVertexFormat.NEW_ENTITY), s -> Personaje.shader = s);
+        } catch (IOException x) {
+            LogUtils.getLogger().error("Sin shader manga: el menu se vera sin personaje", x);
+        }
     }
 
     static ResourceLocation textura(String n) { return new ResourceLocation(Sinergia.ID, "textures/gui/" + n + ".png"); }

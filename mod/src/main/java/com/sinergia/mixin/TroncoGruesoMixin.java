@@ -1,4 +1,4 @@
-package com.sinergia.arboles;
+package com.sinergia.mixin;
 
 import dev.pandasystems.fallingtrees.tree.analysis.AnalysisParams;
 import dev.pandasystems.fallingtrees.tree.analysis.Structures;
@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/** Un plano de 3x3 troncos cuenta como pared, y eso descarta baobabs y arboles gigantes. Con 40 hojas naturales o mas es un arbol. */
+/** Este paquete es solo para mixins: Forge no arranca si otra clase vive en el. Un plano de 3x3 troncos cuenta como pared, y eso descarta baobabs y arboles gigantes. Con 40 hojas naturales o mas es un arbol. */
 @Mixin(value = Structures.class, remap = false)
 abstract class TroncoGruesoMixin {
     @Shadow

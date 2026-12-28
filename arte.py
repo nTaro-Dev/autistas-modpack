@@ -1,4 +1,5 @@
-"""Compone el arte manga del menu y la intro a partir de capturas del propio juego (arte/fuente, fondo verde) y dibujo por codigo."""
+"""Dibuja los fondos manga del menu y la intro, el logo y el icono. El personaje lo pinta el juego con la skin de cada uno (Personaje.java);
+solo el icono usa una captura (arte/fuente)."""
 import math, random
 from pathlib import Path
 import numpy as np
@@ -77,9 +78,7 @@ def fondo():
         capa = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(capa); d.polygon(p + [(W + 80, H)], fill=col + (255,)); d.line(p, fill=PAPEL + (255,), width=2); f.alpha_composite(capa)
     d = ImageDraw.Draw(f)
     d.polygon([(560, 720), (700, 640), (1130, 628), (1280, 660), (1280, 720)], fill=TINTA + (255,)); d.line([(560, 720), (700, 640), (1130, 628), (1280, 660)], fill=PAPEL + (255,), width=3)
-    s = figura("espada", 640, contorno=5); pega(f, s, 905 - s.width // 2, 70)
-    d = ImageDraw.Draw(f)
-    for i in range(150):                                                                     # hierba de tinta sobre los pies
+    for i in range(150):                                                                     # hierba de tinta
         bx = random.uniform(600, 1280); d.line([(bx, 722), (bx + random.uniform(-14, 14), random.uniform(655, 700))], fill=TINTA + (255,), width=4)
     osc = np.clip(1 - (x + y * 0.25) / 640, 0, 1); a = np.array(f).astype(float); a[..., :3] = a[..., :3] * (1 - osc[..., None] * 0.9) + np.array(TINTA) * osc[..., None] * 0.9; f = Image.fromarray(a.astype("uint8"))
     d = ImageDraw.Draw(f, "RGBA"); d.polygon([(560, 0), (590, 0), (400, 720), (370, 720)], fill=ROJO + (255,)); d.polygon([(602, 0), (608, 0), (418, 720), (412, 720)], fill=PAPEL + (255,))
@@ -89,7 +88,7 @@ def fondo():
 def vinetas():
     W, H = 512, 1024; y, x = np.mgrid[0:H, 0:W]
     v = Image.new("RGBA", (W, H), PAPEL + (255,)); v.alpha_composite(lineas(W, H, 256, 400, 150, 230, TINTA + (255,), (0.3, 1.5)))
-    s = figura("espada", 1180, contorno=8); pega(v, s, 256 - int(s.width * 0.52), 60); v.convert("RGB").save(OUT / "intro_1.png", optimize=True)
+    v.convert("RGB").save(OUT / "intro_1.png", optimize=True)
 
     v = Image.new("RGBA", (W, H), TINTA + (255,)); v = aplica(v, tono(H, W, np.clip(np.hypot(x - 256, y - 380) / 900, 0, 0.4), 8), (52, 52, 62)); v.alpha_composite(lineas(W, H, 256, 380, 60, 150, ROJO + (235,), (0.4, 2.2)))
     c = Image.new("RGBA", (W * 2, H * 2)); d = ImageDraw.Draw(c); C = (512, 760)                    # circulo magico
@@ -98,12 +97,12 @@ def vinetas():
         p = [(C[0] + 430 * math.cos(math.tau * i / 3 + k * math.pi - math.pi / 2), C[1] + 430 * math.sin(math.tau * i / 3 + k * math.pi - math.pi / 2)) for i in range(3)]; d.polygon(p, outline=PAPEL + (255,), width=6)
     for i in range(24):
         a = math.tau * i / 24; px, py = C[0] + 450 * math.cos(a), C[1] + 450 * math.sin(a); L = 13; d.polygon([(px, py - L), (px + L, py), (px, py + L), (px - L, py)], fill=(ROJO if i % 3 == 0 else PAPEL) + (255,))
-    v.alpha_composite(c.resize((W, H), Image.LANCZOS)); s = figura("ritual", 860, contorno=7); pega(v, s, 256 - int(s.width * 0.5), 210); v.convert("RGB").save(OUT / "intro_2.png", optimize=True)
+    v.alpha_composite(c.resize((W, H), Image.LANCZOS)); v.convert("RGB").save(OUT / "intro_2.png", optimize=True)
 
     v = Image.new("RGBA", (W, H), PAPEL + (255,)); v = aplica(v, tono(H, W, np.clip(y / H * 0.75 - 0.08, 0, 0.7), 8), (96, 94, 92))
     for r, n, px, py, col, bo in ((230, 18, 330, 60, TINTA, PAPEL), (150, 14, -70, 330, (58, 58, 66), PAPEL), (175, 16, 290, 560, TINTA, PAPEL), (95, 12, 60, 40, ROJO, TINTA), (90, 11, 20, 770, ROJO, TINTA)):
         pega(v, engranaje(r, n, col + (255,), bo + (255,)), px - 60, py)
-    s = figura("arma", 800, contorno=7); pega(v, s, 256 - int(s.width * 0.52), 250); v.convert("RGB").save(OUT / "intro_3.png", optimize=True)
+    v.convert("RGB").save(OUT / "intro_3.png", optimize=True)
 
 
 def logo():

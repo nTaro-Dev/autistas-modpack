@@ -81,6 +81,7 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 ## Avisos normales
 
 - Los «árboles» de hueso o piedra luminosa de Terralith y Nullscape no caen: no son de madera, y activarlos tiraría construcciones hechas con esos bloques.
+- La intro y el menú muestran tu skin. Si no tienes cuenta premium, se busca por tu nombre en Mojang.
 - Al entrar a un mundo, Minecraft avisa de «ajustes experimentales». Es por los mods de terreno.
 - En el log salen recetas `epicfighttinkercompat:...` que fallan: son para mods opcionales que el pack no trae.
 - También sale `Datapack animation reading failed` de `efiscompat` y `wom`: no cierra el juego.

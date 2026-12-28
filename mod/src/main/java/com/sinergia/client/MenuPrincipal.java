@@ -56,7 +56,7 @@ public class MenuPrincipal extends TitleScreen {
         if (velo > 0) g.fill(0, 0, width, height, (int) (velo * 255) << 24);
     }
 
-    /** Fondo 16:9 que siempre cubre la pantalla, con un margen para el movimiento. */
+    /** Fondo 16:9 con el jugador delante; siempre cubre la pantalla, con un margen para el movimiento. */
     static void fondo(GuiGraphics g, int w, int h, float dx, float dy) {
         float e = Math.max((w + 24) / 1280f, (h + 24) / 720f);
         g.pose().pushPose();
@@ -64,5 +64,7 @@ public class MenuPrincipal extends TitleScreen {
         g.pose().scale(e, e, 1);
         g.blit(FONDO, 0, 0, 0, 0, 1280, 720, 1280, 720);
         g.pose().popPose();
+        // se mueve algo mas que el fondo: da profundidad
+        Personaje.dibujar(g, (w - 1280 * e) / 2 + dx * 1.8f + 890 * e, (h - 720 * e) / 2 + dy * 1.8f + 676 * e, 500 * e, 24, Personaje.Pose.ESPADA);
     }
 }

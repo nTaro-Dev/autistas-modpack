@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="MIT"
 [[mods]]
 modId="sinergia"
-version="2.1.0"
+version="2.1.1"
 displayName="Autistas"
 description="TPA, regalos, trueques, menú manga y el datapack que conecta los mods del pack."
 

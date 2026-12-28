@@ -20,6 +20,7 @@ public class Intro extends Screen {
     private static final float ENTRA = 0.5f, PASO = 0.85f, CORTE = 3.3f, FIN = 6f;
     private static final ResourceLocation[] VINETA = {Cliente.textura("intro_1"), Cliente.textura("intro_2"), Cliente.textura("intro_3")};
     private static final String[] TITULO = {"intro.sinergia.1", "intro.sinergia.2", "intro.sinergia.3"};
+    private static final float[] GIRO = {24, -14, -32}, CENTRO = {0.37f, 0.44f, 0.5f};   // deja sitio al arma
     private long inicio = -1;
     private int golpes;
 
@@ -55,6 +56,9 @@ public class Intro extends Screen {
             float prop = Math.min(512f / w, 1024f / h);
             int uw = Math.round(w * prop), uh = Math.round(h * prop);
             g.blit(VINETA[i], x, y, w, h, (512 - uw) / 2f, (1024 - uh) / 2f, uw, uh, 512, 1024);
+            g.enableScissor(x, y, x + w, y + h);
+            Personaje.dibujar(g, x + w * CENTRO[i], y + h * 1.22f, h * 0.98f, GIRO[i], Personaje.Pose.values()[i]);
+            g.disableScissor();
             Component c = Component.translatable(TITULO[i]);
             int cw = font.width(c) + 12;
             g.fill(x + 6, y + h - 24, x + 6 + cw, y + h - 6, BotonManga.TINTA);
