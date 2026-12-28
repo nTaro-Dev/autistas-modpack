@@ -4,7 +4,7 @@ from ctypes import wintypes as w
 
 u = ctypes.windll.user32
 u.PostMessageW.argtypes = [w.HWND, w.UINT, w.WPARAM, w.LPARAM]
-VK = {"esc": (0x1B, 1), "enter": (0x0D, 28), "tab": (0x09, 15), "space": (0x20, 57), "f1": (0x70, 59), "f3": (0x72, 61), "f5": (0x74, 63)}
+VK = {"esc": (0x1B, 1), "enter": (0x0D, 28), "tab": (0x09, 15), "space": (0x20, 57), "f1": (0x70, 59), "f3": (0x72, 61), "f5": (0x74, 63), "f6": (0x75, 64)}
 
 
 def hwnd(pid):

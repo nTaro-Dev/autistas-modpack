@@ -3,6 +3,7 @@ package com.sinergia.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import java.util.Arrays;
 import java.util.Random;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,7 +21,8 @@ public class Intro extends Screen {
     private static final float ENTRA = 0.5f, PASO = 0.85f, CORTE = 3.3f, FIN = 6f;
     private static final ResourceLocation[] VINETA = {Cliente.textura("intro_1"), Cliente.textura("intro_2"), Cliente.textura("intro_3")};
     private static final String[] TITULO = {"intro.sinergia.1", "intro.sinergia.2", "intro.sinergia.3"};
-    private static final float[] GIRO = {24, -14, -32}, CENTRO = {0.37f, 0.44f, 0.5f};   // deja sitio al arma
+    private final Personaje.Escena[] escenas = Arrays.stream(Personaje.Tema.values()).map(Personaje.Tema::alAzar).toArray(Personaje.Escena[]::new);
+    private final MenuPrincipal menu = new MenuPrincipal();   // el logo aparece sobre el mismo heroe que tendra el menu
     private long inicio = -1;
     private int golpes;
 
@@ -57,7 +59,7 @@ public class Intro extends Screen {
             int uw = Math.round(w * prop), uh = Math.round(h * prop);
             g.blit(VINETA[i], x, y, w, h, (512 - uw) / 2f, (1024 - uh) / 2f, uw, uh, 512, 1024);
             g.enableScissor(x, y, x + w, y + h);
-            Personaje.dibujar(g, x + w * CENTRO[i], y + h * 1.22f, h * 0.98f, GIRO[i], Personaje.Pose.values()[i]);
+            Personaje.dibujar(g, x + w * escenas[i].pose().centro(), y + h * 1.22f, h * 0.98f, escenas[i]);
             g.disableScissor();
             Component c = Component.translatable(TITULO[i]);
             int cw = font.width(c) + 12;
@@ -97,7 +99,7 @@ public class Intro extends Screen {
         if (golpes == 3) { golpes++; suena(SoundEvents.ANVIL_LAND, 0.6f); suena(SoundEvents.PLAYER_ATTACK_CRIT, 0.8f); }
         float temblor = Math.max(0, 0.35f - t) * 24;
         float sx = (float) Math.sin(t * 90) * temblor, sy = (float) Math.cos(t * 70) * temblor;
-        MenuPrincipal.fondo(g, width, height, sx, sy);
+        menu.fondo(g, width, height, sx, sy);
         g.fill(0, 0, width, height, 0x90000000);
         lineas(g, (int) (t * 12));
         float escala = 1 + 2.2f * (float) Math.pow(Math.max(0, 1 - t / 0.18f), 2);
@@ -121,5 +123,5 @@ public class Intro extends Screen {
 
     @Override public boolean keyPressed(int tecla, int scan, int mod) { onClose(); return true; }
     @Override public boolean mouseClicked(double x, double y, int boton) { onClose(); return true; }
-    @Override public void onClose() { minecraft.setScreen(new MenuPrincipal()); }
+    @Override public void onClose() { minecraft.setScreen(menu); }
 }

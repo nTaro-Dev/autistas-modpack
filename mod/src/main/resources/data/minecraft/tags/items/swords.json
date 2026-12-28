@@ -1,0 +1,176 @@
+{
+ "values": [
+  {
+   "id": "epicfight:wooden_dagger",
+   "required": false
+  },
+  {
+   "id": "epicfight:wooden_greatsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:wooden_longsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:wooden_tachi",
+   "required": false
+  },
+  {
+   "id": "epicfight:stone_dagger",
+   "required": false
+  },
+  {
+   "id": "epicfight:stone_greatsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:stone_longsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:stone_tachi",
+   "required": false
+  },
+  {
+   "id": "epicfight:golden_dagger",
+   "required": false
+  },
+  {
+   "id": "epicfight:golden_greatsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:golden_longsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:golden_tachi",
+   "required": false
+  },
+  {
+   "id": "epicfight:iron_dagger",
+   "required": false
+  },
+  {
+   "id": "epicfight:iron_greatsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:iron_longsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:iron_tachi",
+   "required": false
+  },
+  {
+   "id": "epicfight:diamond_dagger",
+   "required": false
+  },
+  {
+   "id": "epicfight:diamond_greatsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:diamond_longsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:diamond_tachi",
+   "required": false
+  },
+  {
+   "id": "epicfight:netherite_dagger",
+   "required": false
+  },
+  {
+   "id": "epicfight:netherite_greatsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:netherite_longsword",
+   "required": false
+  },
+  {
+   "id": "epicfight:netherite_tachi",
+   "required": false
+  },
+  {
+   "id": "epicfight:uchigatana",
+   "required": false
+  },
+  {
+   "id": "farmersdelight:flint_knife",
+   "required": false
+  },
+  {
+   "id": "farmersdelight:golden_knife",
+   "required": false
+  },
+  {
+   "id": "farmersdelight:iron_knife",
+   "required": false
+  },
+  {
+   "id": "farmersdelight:diamond_knife",
+   "required": false
+  },
+  {
+   "id": "farmersdelight:netherite_knife",
+   "required": false
+  },
+  {
+   "id": "wom:agony",
+   "required": false
+  },
+  {
+   "id": "wom:evil_tachi",
+   "required": false
+  },
+  {
+   "id": "wom:gesetz",
+   "required": false
+  },
+  {
+   "id": "wom:herrscher",
+   "required": false
+  },
+  {
+   "id": "wom:hollow_longsword",
+   "required": false
+  },
+  {
+   "id": "wom:moonless",
+   "required": false
+  },
+  {
+   "id": "wom:napoleon",
+   "required": false
+  },
+  {
+   "id": "wom:nova",
+   "required": false
+  },
+  {
+   "id": "wom:orbit",
+   "required": false
+  },
+  {
+   "id": "wom:ruine",
+   "required": false
+  },
+  {
+   "id": "wom:satsujin",
+   "required": false
+  },
+  {
+   "id": "wom:solar",
+   "required": false
+  },
+  {
+   "id": "wom:tormented_mind",
+   "required": false
+  }
+ ]
+}

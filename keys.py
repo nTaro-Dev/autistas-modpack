@@ -14,8 +14,11 @@ KEYS = {
     "key.tacz.reload.desc": "r", "key.tacz.melee.desc": "x", "key.tacz.refit.desc": "z", "key.tacz.fire_select.desc": "y", "key.tacz.crawl.desc": "j",
     "key.tacz.inspect.desc": "period", "key.tacz.interact.desc": "left.bracket", "key.tacz.zoom.desc": "backslash", "key.epicarsenal.holster_toggle": "comma",
     # Inventario y herramientas
-    "key.travelersbackpack.inventory": "b", "key.travelersbackpack.cycle_tool": "minus", "key.travelersbackpack.ability": "f10", "key.curios.open.desc": "u",
-    "key.tconstruct.leggings_interact": "i", "key.tconstruct.helmet_interact": "semicolon", "create.keyinfo.toolmenu": "caps.lock", "create.keyinfo.toolbelt": "caps.lock",
+    "key.travelersbackpack.inventory": "b", "key.travelersbackpack.cycle_tool": "minus", "key.travelersbackpack.ability": "f10", "key.curios.open.desc": "u", "key.unionlib.open_union_inventory": "unknown",
+    "key.tconstruct.leggings_interact": "i", "key.tconstruct.helmet_interact": "semicolon", "create.keyinfo.toolmenu": "right.alt", "create.keyinfo.toolbelt": "right.alt",
+    # Voz: Bloq Mayus para hablar, F6 abre su menu (silenciar, grupos, ajustes)
+    "key.push_to_talk": "caps.lock", "key.voice_chat": "f6", "key.mute_microphone": "insert", "key.disable_voice_chat": "unknown", "key.hide_icons": "unknown",
+    "key.whisper": "unknown", "key.voice_chat_group": "unknown", "key.voice_chat_settings": "unknown", "key.voice_chat_toggle_recording": "unknown", "key.voice_chat_adjust_volumes": "unknown",
     # Panel social del pack en P; camara al hombro
     "key.sinergia.social": "p", "key.socialInteractions": "unknown", "key.shouldersurfing.swap_shoulder": "f4", "key.shouldersurfing.free_look": "key.mouse.4",
     "key.shouldersurfing.adjust_camera_left": "unknown", "key.shouldersurfing.adjust_camera_right": "unknown",
@@ -31,7 +34,7 @@ OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "fa
         "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-manga.zip"]),
         "darkMojangStudiosBackground": "true", "guiScale": "0", "fov": "0.0"}
 # Misma tecla a proposito: Create usa una sola para sus dos menus; agacharse/tooltip y salto/movilidad de Epic Fight son complementarios.
-SHARED = {"left.shift", "caps.lock", "space", "key.mouse.left", "key.mouse.right"}
+SHARED = {"left.shift", "right.alt", "space", "key.mouse.left", "key.mouse.right"}
 
 lines = P.read_text(encoding="utf-8").splitlines(); names = {l.split(":")[0] for l in lines}
 if miss := [k for k in KEYS if "key_" + k not in names]: sys.exit(f"no existen: {miss}")

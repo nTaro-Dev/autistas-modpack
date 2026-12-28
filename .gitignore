@@ -20,3 +20,7 @@ buildcraft-update-checker.json
 embeddium-fingerprint.json
 xaeropatreon.txt
 ServerCommunicationHelper.dll
+# Voz: microfono y volumenes de cada PC
+voicechat-client.properties
+username-cache.json
+*-volumes.properties

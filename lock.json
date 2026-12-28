@@ -1321,6 +1321,24 @@
   "why": "lista"
  },
  {
+  "key": "mr:9eGKb6K1",
+  "slug": "simple-voice-chat",
+  "title": "Simple Voice Chat",
+  "version": "forge-1.20.1-2.6.22",
+  "channel": "release",
+  "date": "2026-08-08",
+  "file": "voicechat-forge-1.20.1-2.6.22.jar",
+  "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/S11m0QIb/voicechat-forge-1.20.1-2.6.22.jar",
+  "sha1": "ad9179e30cb7b3ffb42b3d9b8e2e9408b473d7fa",
+  "sha512": "23c8b3a593fe506af8d8e0edc0afb45349777d5cdea41ffc3fa99afc2e3b9bc7770bb9951f674017ea5b3c23e111b0c6031ebd61820c9a0b5191e3992d9c8798",
+  "size": 4923439,
+  "client": "optional",
+  "server": "optional",
+  "deps": [],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:ghrZDhGW",
   "slug": "skinrestorer",
   "title": "Skin Restorer",
@@ -1487,6 +1505,26 @@
   "why": "lista"
  },
  {
+  "key": "mr:fQL9oTmq",
+  "slug": "tiered",
+  "title": "Reforged (formerly Tiered)",
+  "version": "1.20.1-1.0.12-Forge",
+  "channel": "release",
+  "date": "2025-10-20",
+  "file": "Reforged-1.20.1-1.0.12-Forge.jar",
+  "url": "https://cdn.modrinth.com/data/fQL9oTmq/versions/qx3hGOLO/Reforged-1.20.1-1.0.12-Forge.jar",
+  "sha1": "25ef52ff39671eb10d092cf5385ddab055d81ebb",
+  "sha512": "91f9da97dbde4987536b7a94fd02c3079ba5991229251a3265ab8dee4ae8a3d480d17065a16c7222fcc1f85b51d1e954825c988193e9705cf0c434f81c592797",
+  "size": 273623,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:EkkPwdCY"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "cf:1426104",
   "slug": "tijons-epic-arsenal-tacz",
   "title": "Tijōn's Epic Arsenal [TACZ + EF]",
@@ -1580,6 +1618,24 @@
   "size": 1490708,
   "client": "required",
   "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:EkkPwdCY",
+  "slug": "unionlib",
+  "title": "UnionLib",
+  "version": "1.20.1-12.1.1-Forge",
+  "channel": "release",
+  "date": "2025-10-30",
+  "file": "UnionLib-1.20.1-12.1.1-Forge-all.jar",
+  "url": "https://cdn.modrinth.com/data/EkkPwdCY/versions/bNaZIvDD/UnionLib-1.20.1-12.1.1-Forge-all.jar",
+  "sha1": "2dc6bca4a80833a8c81c87a6dce3ba2ec603c2b2",
+  "sha512": "f77b4f14a07372f68dcffc8389c61387f75725f2f63e62a567ff4862cd14a4b7b8c6a8cea8428f1639bd342342c8a347f3d9c4254c42d5d992513c73e760638b",
+  "size": 1093852,
+  "client": "optional",
+  "server": "optional",
   "deps": [],
   "side": "both",
   "why": "lista"

@@ -2,10 +2,10 @@
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
-VER, FORGE = "2.1.1", "47.4.29"
+VER, FORGE = "2.2.0", "47.4.29"
 lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8")); rp = json.loads((ROOT / "rp.json").read_text())
 extra = {p.name: p for p in (ROOT / "extra_mods").glob("*.jar")}
-SKIP = {"mojang_profile_cache.json", "ServerCommunicationHelper.dll", "buildcraft-update-checker.json", "embeddium-fingerprint.json", "xaeropatreon.txt"}   # se regeneran solos
+SKIP = {"voicechat-client.properties", "username-cache.json", "category-volumes.properties", "player-volumes.properties", "mojang_profile_cache.json", "ServerCommunicationHelper.dll", "buildcraft-update-checker.json", "embeddium-fingerprint.json", "xaeropatreon.txt"}   # se regeneran solos
 
 
 def config(z, src, dst):

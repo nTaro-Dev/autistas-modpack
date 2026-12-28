@@ -1,0 +1,69 @@
+{
+ "values": [
+  "minecraft:trident",
+  {
+   "id": "epicfight:wooden_spear",
+   "required": false
+  },
+  {
+   "id": "epicfight:stone_spear",
+   "required": false
+  },
+  {
+   "id": "epicfight:golden_spear",
+   "required": false
+  },
+  {
+   "id": "epicfight:iron_spear",
+   "required": false
+  },
+  {
+   "id": "epicfight:diamond_spear",
+   "required": false
+  },
+  {
+   "id": "epicfight:netherite_spear",
+   "required": false
+  },
+  {
+   "id": "wom:wooden_staff",
+   "required": false
+  },
+  {
+   "id": "wom:stone_staff",
+   "required": false
+  },
+  {
+   "id": "wom:golden_staff",
+   "required": false
+  },
+  {
+   "id": "wom:iron_staff",
+   "required": false
+  },
+  {
+   "id": "wom:diamond_staff",
+   "required": false
+  },
+  {
+   "id": "wom:netherite_staff",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:blood_staff",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:graybeard_staff",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:ice_staff",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:pyrium_staff",
+   "required": false
+  }
+ ]
+}

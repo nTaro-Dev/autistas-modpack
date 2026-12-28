@@ -1,6 +1,7 @@
 package com.sinergia.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.Random;
 import net.minecraft.SharedConstants;
 import net.minecraft.Util;
 import net.minecraft.client.Options;
@@ -21,7 +22,8 @@ import net.minecraftforge.fml.ModList;
 /** Hereda de TitleScreen para que el resto de mods la reconozcan como menu principal, pero dibuja todo por su cuenta. */
 public class MenuPrincipal extends TitleScreen {
     static final ResourceLocation FONDO = Cliente.textura("fondo"), LOGO = Cliente.textura("logo");
-    private final long inicio = Util.getMillis();
+    private final Personaje.Escena heroe = Personaje.Tema.values()[new Random().nextInt(3)].alAzar();
+    private long inicio = -1;
 
     @Override
     protected void init() {
@@ -43,13 +45,14 @@ public class MenuPrincipal extends TitleScreen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float dt) {
+        if (inicio < 0) inicio = Util.getMillis();   // la intro crea esta pantalla antes de mostrarla
         float t = (Util.getMillis() - inicio) / 1000f;
         fondo(g, width, height, (float) Math.sin(t * 0.25) * 6 + (mx - width / 2f) * -0.012f, (float) Math.cos(t * 0.2) * 4 + (my - height / 2f) * -0.012f);
         int lw = Math.min(width / 2, 260), lh = lw / 4;
         RenderSystem.enableBlend();
         g.blit(LOGO, Math.max(8, width / 40), Math.max(8, height / 14), lw, lh, 0, 0, 1024, 256, 1024, 256);
         for (Renderable r : renderables) r.render(g, mx, my, dt);
-        g.drawString(font, "Autistas 2.1 · Minecraft " + SharedConstants.getCurrentVersion().getName() + " · " + ModList.get().size() + " mods", 6, height - 11, 0xFFB8B8C0);
+        g.drawString(font, "Autistas 2.2 · Minecraft " + SharedConstants.getCurrentVersion().getName() + " · " + ModList.get().size() + " mods", 6, height - 11, 0xFFB8B8C0);
         Component c = COPYRIGHT_TEXT;
         g.drawString(font, c, width - font.width(c) - 6, height - 11, 0xFFB8B8C0);
         float velo = 1 - Math.min(1, t * 2);
@@ -57,7 +60,7 @@ public class MenuPrincipal extends TitleScreen {
     }
 
     /** Fondo 16:9 con el jugador delante; siempre cubre la pantalla, con un margen para el movimiento. */
-    static void fondo(GuiGraphics g, int w, int h, float dx, float dy) {
+    void fondo(GuiGraphics g, int w, int h, float dx, float dy) {
         float e = Math.max((w + 24) / 1280f, (h + 24) / 720f);
         g.pose().pushPose();
         g.pose().translate((w - 1280 * e) / 2 + dx, (h - 720 * e) / 2 + dy, 0);
@@ -65,6 +68,6 @@ public class MenuPrincipal extends TitleScreen {
         g.blit(FONDO, 0, 0, 0, 0, 1280, 720, 1280, 720);
         g.pose().popPose();
         // se mueve algo mas que el fondo: da profundidad
-        Personaje.dibujar(g, (w - 1280 * e) / 2 + dx * 1.8f + 890 * e, (h - 720 * e) / 2 + dy * 1.8f + 676 * e, 500 * e, 24, Personaje.Pose.ESPADA);
+        Personaje.dibujar(g, (w - 1280 * e) / 2 + dx * 1.8f + 890 * e, (h - 720 * e) / 2 + dy * 1.8f + 676 * e, 500 * e, heroe);
     }
 }

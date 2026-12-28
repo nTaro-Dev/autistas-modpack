@@ -1,7 +1,7 @@
 plugins {
     id 'net.minecraftforge.gradle' version '[6.0.36,6.2)'
 }
-version = '2.1.1'
+version = '2.2.0'
 group = 'com.sinergia'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -19,7 +19,7 @@ minecraft {
 }
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.4.29'
-    compileOnly fileTree('../cache') { include 'fallingtrees-forge-*.jar' }   // lo baja fetch.py
+    compileOnly fileTree('../cache') { include 'fallingtrees-forge-*.jar', 'minecraft-comes-alive-*.jar' }   // los baja fetch.py
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 jar {

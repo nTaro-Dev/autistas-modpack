@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "wom:golden_greataxe",
+   "required": false
+  },
+  {
+   "id": "wom:iron_greataxe",
+   "required": false
+  },
+  {
+   "id": "wom:diamond_greataxe",
+   "required": false
+  },
+  {
+   "id": "wom:netherite_greataxe",
+   "required": false
+  }
+ ]
+}

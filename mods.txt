@@ -38,6 +38,10 @@ both mr:yungs-better-mineshafts
 both mr:towns-and-towers
 both mr:structory-towers
 client mr:ambientsounds
+# --- social y progresion
+both mr:simple-voice-chat
+both mr:tiered 1.20.1-1.0.12-Forge   # Reforged: la rama Forge 1.20.1 de Tiered (Tiered More solo existe para 1.21.1)
+both mr:unionlib 1.20.1-12.1.1-Forge   # la 13.x (Reforged 1.1.0) cierra el servidor: choca con otro mod en Item.getPlayerPOVHitResult
 # --- variedad de mobs
 both mr:variants-and-ventures
 both mr:illager-invasion

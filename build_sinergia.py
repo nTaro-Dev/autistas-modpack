@@ -85,6 +85,20 @@ put("data/forge/tags/items/gears.json", {"values": [f"#forge:gears/{t}" for t in
 put("data/forge/tags/items/tools/wrench.json", {"values": [opcional("buildcraftcore:wrench")]})
 put("data/c/tags/items/tools/wrench.json", {"values": [opcional("create:wrench")]})
 
+# --- 4b. Reforged (Tiered) reparte cualidades por tag, y estas armas y armaduras no llevan ninguno.
+niveles = ("wooden", "stone", "golden", "iron", "diamond", "netherite")
+put("data/minecraft/tags/items/swords.json", {"values": [opcional(i) for i in
+    [f"epicfight:{t}_{w}" for t in niveles for w in ("dagger", "greatsword", "longsword", "tachi")] + ["epicfight:uchigatana"]
+    + [f"farmersdelight:{t}_knife" for t in ("flint", "golden", "iron", "diamond", "netherite")]
+    + [f"wom:{w}" for w in ("agony", "evil_tachi", "gesetz", "herrscher", "hollow_longsword", "moonless", "napoleon", "nova", "orbit", "ruine", "satsujin", "solar", "tormented_mind")]]})
+put("data/minecraft/tags/items/axes.json", {"values": [opcional(f"wom:{t}_greataxe") for t in ("golden", "iron", "diamond", "netherite")]})
+put("data/c/tags/items/tools/spears.json", {"values": ["minecraft:trident"] + [opcional(i) for i in [f"epicfight:{t}_spear" for t in niveles] + [f"wom:{t}_staff" for t in niveles]
+    + [f"irons_spellbooks:{s}_staff" for s in ("blood", "graybeard", "ice", "pyrium")]]})
+put("data/c/tags/items/tools/bows.json", {"values": ["#forge:tools/bows"]})
+put("data/c/tags/items/shields.json", {"values": ["#forge:tools/shields"]})
+for parte, forge in (("head", "helmets"), ("chest", "chestplates"), ("leg", "leggings"), ("foot", "boots")):
+    put(f"data/minecraft/tags/items/{parte}_armor.json", {"values": [f"#forge:armors/{forge}"]})
+
 # --- 5. Regalos de MCA: magia para bibliotecarios y clerigos, armas de Epic Fight para guardias
 put("data/irons_spellbooks/gifts/magia.json", {
     "conditions": [{"age_group": "child", "satisfaction_boost": -10}, {"profession": "minecraft:librarian", "satisfaction_boost": 25},
@@ -110,7 +124,7 @@ for p, c in F.items():
     (out / p).parent.mkdir(parents=True, exist_ok=True)
     (out / p).write_text(c, encoding="utf-8")
 # Orden AFTER: el datapack se aplica encima del de cada mod. Opcionales, para poder quitar mods sin romper el arranque.
-mods = "epicfight irons_spellbooks create tconstruct tacz buildcraftcore farmersdelight mca mobspells naturalist variantsandventures illagerinvasion mutantmonsters friendsandfoes terralith fallingtrees".split()
+mods = "epicfight irons_spellbooks create tconstruct tacz buildcraftcore farmersdelight mca mobspells naturalist variantsandventures illagerinvasion mutantmonsters friendsandfoes terralith fallingtrees reforged wom".split()
 toml = (out / "META-INF/mods.toml").read_text(encoding="utf-8").split("\n[[dependencies")[0].rstrip() + "\n"
 toml += "".join(f'\n[[dependencies.sinergia]]\nmodId="{m}"\nmandatory=false\nversionRange="*"\nordering="AFTER"\nside="BOTH"\n' for m in mods)
 (out / "META-INF/mods.toml").write_text(toml, encoding="utf-8")

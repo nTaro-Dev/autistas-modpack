@@ -1,6 +1,7 @@
 """Resuelve la version Forge 1.20.1 mas reciente de cada mod y sus dependencias.
 
-Uso: python resolve.py            -> escribe lock.json y muestra la tabla
+Uso: python resolve.py               -> agrega o quita mods; los que ya estan en lock.json conservan su version probada
+     python resolve.py --actualizar  -> sube todos a la mas reciente
 mods.txt: `lado fuente:id [version fijada]`   lado = both|client|server, fuente = mr|cf
 """
 import json, sys, time, urllib.parse, urllib.request
@@ -95,6 +96,11 @@ def main():
         for t in nxt:
             if (t[0], t[1]) not in seen:
                 seen.add((t[0], t[1])); queue.append(t)
+    if "--actualizar" not in sys.argv and (ROOT / "lock.json").exists():
+        pins = {f"{k[:3]}{p}" for k, (_, p) in want.items() if p}   # una version fijada en mods.txt manda sobre el lock
+        for m in json.loads((ROOT / "lock.json").read_text(encoding="utf-8")):
+            r = done.get(m["key"])
+            if r and not {f"{m['key'][:3]}{r['version']}", f"cf:{r.get('fileID')}"} & pins: done[m["key"]] = m | {"side": r["side"], "why": r["why"]}
     mods = sorted(done.values(), key=lambda r: r["slug"])
     (ROOT / "lock.json").write_text(json.dumps(mods, indent=1, ensure_ascii=False), encoding="utf-8")
     for r in mods:
