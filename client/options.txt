@@ -128,7 +128,6 @@ key_gui.xaero_quick_confirm:key.keyboard.right.shift
 key_gui.xaero_toggle_dimension:key.keyboard.unknown
 key_key.modernfix.config:key.keyboard.unknown
 key_key.epicskills.open_skill_tree:key.keyboard.n
-key_key.corpse.death_history:key.keyboard.f6
 key_key.curios.open.desc:key.keyboard.u
 key_iris.keybind.reload:key.keyboard.unknown
 key_iris.keybind.toggleShaders:key.keyboard.f7

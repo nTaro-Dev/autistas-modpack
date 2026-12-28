@@ -1,5 +1,5 @@
 """Genera el datapack dentro del mod (mod/src/main/resources/data): asi se carga solo en cualquier mundo, en servidor y en cliente."""
-import json, shutil, zipfile
+import json, re, shutil, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -98,13 +98,19 @@ put("data/epicfight/gifts/armas.json", swords)
 # --- 6. Id mal escrito en Naturalist (la tortuga no soltaba nada en 1.20.1)
 F["data/naturalist/loot_tables/entities/tortoise.json"] = jar("naturalist").read("data/naturalist/loot_tables/entities/tortoise.json").decode().replace("minecraft:turtle_scute", "minecraft:scute")
 
+# --- 7. Hojas persistentes de Terralith: Falling Trees las toma por puestas a mano y no tira el arbol. Vale para terreno nuevo.
+z = jar("terralith")
+for n in z.namelist():
+    if re.match(r"data/terralith/worldgen/\w+_feature/(enchanted/enchanted_oak|flower/lavender/flower|swamp/orchid/small/swamp_special_small)\.json", n):
+        F[n] = re.sub(r'("persistent"\s*:\s*)"true"', r'\1"false"', z.read(n).decode())
+
 out = ROOT / "mod/src/main/resources"
 shutil.rmtree(out / "data", ignore_errors=True)
 for p, c in F.items():
     (out / p).parent.mkdir(parents=True, exist_ok=True)
     (out / p).write_text(c, encoding="utf-8")
 # Orden AFTER: el datapack se aplica encima del de cada mod. Opcionales, para poder quitar mods sin romper el arranque.
-mods = "epicfight irons_spellbooks create tconstruct tacz buildcraftcore farmersdelight mca mobspells naturalist variantsandventures illagerinvasion mutantmonsters friendsandfoes".split()
+mods = "epicfight irons_spellbooks create tconstruct tacz buildcraftcore farmersdelight mca mobspells naturalist variantsandventures illagerinvasion mutantmonsters friendsandfoes terralith fallingtrees".split()
 toml = (out / "META-INF/mods.toml").read_text(encoding="utf-8").split("\n[[dependencies")[0].rstrip() + "\n"
 toml += "".join(f'\n[[dependencies.sinergia]]\nmodId="{m}"\nmandatory=false\nversionRange="*"\nordering="AFTER"\nside="BOTH"\n' for m in mods)
 (out / "META-INF/mods.toml").write_text(toml, encoding="utf-8")

@@ -22,7 +22,7 @@ KEYS = {
     # Avatar, mapa y menus
     "figura.config.action_wheel_button": "o", "figura.config.popup_button": "f12", "gui.xaero_open_map": "m", "gui.xaero_waypoints_key": "right.bracket",
     "gui.xaero_new_waypoint": "apostrophe", "gui.xaero_enlarge_map": "equal", "gui.xaero_open_settings": "unknown", "gui.xaero_minimap_settings": "unknown",
-    "key.corpse.death_history": "f6", "iris.keybind.toggleShaders": "f7", "iris.keybind.shaderPackSelection": "f8", "iris.keybind.reload": "unknown",
+    "iris.keybind.toggleShaders": "f7", "iris.keybind.shaderPackSelection": "f8", "iris.keybind.reload": "unknown",
     "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",
 }
 OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",

@@ -37,6 +37,9 @@ def apply(cfg):
     new = {"enableVillagerPlayerModel": False, "allowPlayerSizeAdjustment": False, "scaleEyeHeightWithPlayerHeight": False, "guardsTargetMonsters": True, "launchIntoDestiny": True}
     if new.keys() - m.keys(): sys.exit("mca.json: faltan claves")
     p.write_text(json.dumps(m | new, indent=2, ensure_ascii=False), encoding="utf-8")
+    # Falling Trees: arboles altos de Terralith (hasta 51 bloques), y suelo, raices y hojas de los arboles de slime de Tinkers.
+    (cfg / "falling-trees.json").write_text(json.dumps({"configVersion": 1, "maxScanRadius": 64, "maxTrunkBlocks": 768, "maxLeafBlocks": 1536,
+        "extraGroundBlocks": ["#tconstruct:slimy_soil", "#tconstruct:enderbark/roots"], "extraLeafBlocks": ["tconstruct:ichor_congealed_slime"]}, indent=2), encoding="utf-8")
     toml(cfg / "fml.toml", {"versionCheck": "false"})
     if (cfg / "epicfight-client.toml").exists(): client(cfg)
     if (cfg / "simplebackups-common.toml").exists(): server(cfg)

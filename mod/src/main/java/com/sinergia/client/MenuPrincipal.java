@@ -49,7 +49,7 @@ public class MenuPrincipal extends TitleScreen {
         RenderSystem.enableBlend();
         g.blit(LOGO, Math.max(8, width / 40), Math.max(8, height / 14), lw, lh, 0, 0, 1024, 256, 1024, 256);
         for (Renderable r : renderables) r.render(g, mx, my, dt);
-        g.drawString(font, "Autistas 2.0 · Minecraft " + SharedConstants.getCurrentVersion().getName() + " · " + ModList.get().size() + " mods", 6, height - 11, 0xFFB8B8C0);
+        g.drawString(font, "Autistas 2.1 · Minecraft " + SharedConstants.getCurrentVersion().getName() + " · " + ModList.get().size() + " mods", 6, height - 11, 0xFFB8B8C0);
         Component c = COPYRIGHT_TEXT;
         g.drawString(font, c, width - font.width(c) - 6, height - 11, 0xFFB8B8C0);
         float velo = 1 - Math.min(1, t * 2);

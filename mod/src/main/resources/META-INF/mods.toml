@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="MIT"
 [[mods]]
 modId="sinergia"
-version="2.0.0"
+version="2.1.0"
 displayName="Autistas"
 description="TPA, regalos, trueques, menú manga y el datapack que conecta los mods del pack."
 
@@ -100,6 +100,20 @@ side="BOTH"
 
 [[dependencies.sinergia]]
 modId="friendsandfoes"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.sinergia]]
+modId="terralith"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.sinergia]]
+modId="fallingtrees"
 mandatory=false
 versionRange="*"
 ordering="AFTER"

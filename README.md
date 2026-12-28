@@ -1,4 +1,4 @@
-# Autistas 2.0 · Forge 1.20.1 (47.4.29)
+# Autistas 2.1 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
 
@@ -62,7 +62,6 @@ Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te 
 | I / ; | Habilidad de pantalón / casco | Tinkers' Construct |
 | O / F12 | Rueda de acciones / opciones de avatar | Figura |
 | M / ' / ] / = | Mapa / nuevo punto / lista de puntos / ampliar minimapa | Xaero |
-| F6 | Historial de muertes | Corpse |
 | F7 / F8 | Activar / elegir shaders | Oculus |
 
 Los símbolos son los del teclado en inglés; en uno en español cambia lo impreso, no la posición.
@@ -76,8 +75,12 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - Create fabrica munición de TaCZ, esencia arcana y engranajes de BuildCraft. La fundición de Tinkers acepta esos engranajes.
 - Los aldeanos de MCA aprecian como regalo la magia (bibliotecarios y clérigos) y las armas de Epic Fight (guardias).
 
+- Falling Trees tira también los árboles de Terralith y los de slime de Tinkers, incluidos baobabs y árboles gigantes.
+- Al morir, tus cosas quedan en una tumba (Corail Tombstone). Reapareces con una llave que te guía hasta ella.
+
 ## Avisos normales
 
+- Los «árboles» de hueso o piedra luminosa de Terralith y Nullscape no caen: no son de madera, y activarlos tiraría construcciones hechas con esos bloques.
 - Al entrar a un mundo, Minecraft avisa de «ajustes experimentales». Es por los mods de terreno.
 - En el log salen recetas `epicfighttinkercompat:...` que fallan: son para mods opcionales que el pack no trae.
 - También sale `Datapack animation reading failed` de `efiscompat` y `wom`: no cierra el juego.

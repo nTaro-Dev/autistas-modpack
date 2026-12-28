@@ -30,7 +30,8 @@ both mr:createaddition
 # --- vida / exploracion
 both mr:naturalist
 both mr:waystones
-both mr:corpse
+both mr:corail-tombstone   # sustituye a Corpse: los dos guardan el inventario al morir
+both mr:pandas-falling-trees
 both mr:lootr
 both mr:yungs-better-dungeons
 both mr:yungs-better-mineshafts

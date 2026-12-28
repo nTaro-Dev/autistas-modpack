@@ -1,0 +1,13 @@
+{
+  "configVersion": 1,
+  "maxScanRadius": 64,
+  "maxTrunkBlocks": 768,
+  "maxLeafBlocks": 1536,
+  "extraGroundBlocks": [
+    "#tconstruct:slimy_soil",
+    "#tconstruct:enderbark/roots"
+  ],
+  "extraLeafBlocks": [
+    "tconstruct:ichor_congealed_slime"
+  ]
+}
