@@ -1,0 +1,102 @@
+# Sinergia 2.0 · Forge 1.20.1 (47.4.29)
+
+Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
+
+## Instalar el cliente
+
+`Sinergia-Cliente.zip` trae todo: mods, configuración, teclas, resource packs y el instalador de Forge.
+
+1. Extráelo en una carpeta nueva y vacía. No lo mezcles con tu `.minecraft`: cambiaría tus opciones y se juntaría con tus otros mods.
+2. Según tu launcher:
+   - **Oficial:** abre `forge-1.20.1-47.4.29-installer.jar` (necesita Java) y elige *Install client*. En *Instalaciones*, edita la de Forge 1.20.1 y pon esa carpeta como *Directorio del juego*.
+   - **CurseForge, Modrinth, Prism, ATLauncher y similares:** crea una instancia vacía de Forge 1.20.1 (47.4.29) y copia dentro `mods`, `config`, `resourcepacks` y `options.txt`.
+   - **Otros:** instala Forge 1.20.1 (47.4.29) y usa la carpeta extraída como directorio del juego.
+3. Asigna 4 GB de RAM.
+
+En Modrinth App o Prism también puedes importar `Sinergia-Cliente.mrpack`, que descarga los mods solo.
+
+## Instalar el servidor
+
+Extrae `Sinergia-Servidor.zip` en una carpeta nueva y abre `iniciar.bat` (Windows) o `sh iniciar.sh` (Linux). Necesita Java 17.
+
+- Si se cierra con un error, se reinicia solo hasta 5 veces.
+- Guarda una copia del mundo cada 3 horas en `simplebackups` (las 6 últimas, 10 GB como máximo).
+- Para generar terreno por adelantado y evitar tirones: `chunky radius 1500` y luego `chunky start`.
+- Cliente y servidor deben usar la misma versión del pack.
+
+**Jugadores no premium:** el servidor viene solo para cuentas premium (`online-mode=true`). Si lo abres con `online-mode=false`, cualquiera puede entrar con el nombre de otro, así que usa lista blanca o un mod de contraseñas. El mod de skins ya está puesto: busca la skin por el nombre y nunca cambia la de una cuenta premium. Cada jugador puede elegir otra con `/skin`.
+
+## TPA, regalos y trueques
+
+Con **P** se abre el panel social. También hay comandos:
+
+| Comando | Qué hace |
+|---|---|
+| `/tpa jugador` · `/tpaaqui jugador` | Pide ir hacia alguien, o que venga a ti |
+| `/tpaceptar` · `/tpdenegar` | Responde a la última petición |
+| `/regalar jugador` | Abre tu inventario: clic izquierdo regala la pila, clic derecho una unidad |
+| `/trueque jugador` | Ventana de intercambio: solo se completa si ambos aceptan |
+
+Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te hiera un mob u otro jugador. Si alguien cambia su oferta en un trueque, ambos deben aceptar de nuevo.
+
+## Teclas
+
+| Tecla | Acción | Mod |
+|---|---|---|
+| P | Panel social | Sinergia |
+| Clic izq. / der. | Atacar / bloquear (con arma de fuego: disparar / apuntar) | Epic Fight, TaCZ |
+| Mantener clic izq. | Habilidad del arma | Epic Fight |
+| Alt izq. / Espacio | Esquivar / movilidad | Epic Fight |
+| G / H | Fijar objetivo / modo combate o minería | Epic Fight |
+| K / N | Habilidades / árbol de habilidades | Epic Fight |
+| F5 / F4 | Cambiar de cámara / cambiar de hombro | Shoulder Surfing |
+| V / C | Lanzar hechizo / rueda de hechizos | Iron's Spells |
+| Tecla a la izq. del 1 + rueda del ratón | Cambiar de hechizo | Iron's Spells |
+| R / X | Recargar / golpe con el arma | TaCZ |
+| Z / Y | Accesorios / modo de disparo | TaCZ |
+| J / . / [ / \ | Tumbarse / inspeccionar / interactuar / zoom | TaCZ |
+| , | Guardar el arma de fuego | Epic Arsenal |
+| B / U | Mochila / accesorios | Traveler's Backpack, Curios |
+| − / F10 | Cambiar herramienta / habilidad de la mochila | Traveler's Backpack |
+| Bloq Mayús | Menú de herramientas | Create |
+| I / ; | Habilidad de pantalón / casco | Tinkers' Construct |
+| O / F12 | Rueda de acciones / opciones de avatar | Figura |
+| M / ' / ] / = | Mapa / nuevo punto / lista de puntos / ampliar minimapa | Xaero |
+| F6 | Historial de muertes | Corpse |
+| F7 / F8 | Activar / elegir shaders | Oculus |
+
+Los símbolos son los del teclado en inglés; en uno en español cambia lo impreso, no la posición.
+
+## Cómo se conectan los mods
+
+- Las invocaciones de Iron's Spells y los humanoides de Variants & Ventures e Illager Invasion pelean con animaciones de Epic Fight.
+- Zombis, esqueletos, brujas, illagers, piglins y las variantes nuevas pueden lanzar hechizos de Iron's Spells.
+- Improved Mobs reparte armas de Epic Fight a los mobs, mejores según sube la dificultad.
+- Los cuchillos de Farmer's Delight y las armas de Iron's Spells tienen estilos de Epic Fight.
+- Create fabrica munición de TaCZ, esencia arcana y engranajes de BuildCraft. La fundición de Tinkers acepta esos engranajes.
+- Los aldeanos de MCA aprecian como regalo la magia (bibliotecarios y clérigos) y las armas de Epic Fight (guardias).
+
+## Avisos normales
+
+- Al entrar a un mundo, Minecraft avisa de «ajustes experimentales». Es por los mods de terreno.
+- En el log salen recetas `epicfighttinkercompat:...` que fallan: son para mods opcionales que el pack no trae.
+- También sale `Datapack animation reading failed` de `efiscompat` y `wom`: no cierra el juego.
+- La intro se quita con `intro = false` en `config/sinergia-client.toml`.
+- No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite.
+
+## Modificar el pack
+
+`mods.txt` es la lista de mods; `mod/` es el código de TPA, regalos, trueques, intro y menú.
+
+```
+python resolve.py      # elige versiones y dependencias, escribe lock.json
+python fetch.py        # descarga y revisa dependencias
+python packs.py        # resource packs
+sh construir.sh        # arte, interfaz manga, datapack y mod
+python package.py      # zips en entrega/
+sh gradle.sh runGameTestServer   # pruebas de regalos y trueques
+```
+
+`package.py` necesita la carpeta `server/` con Forge instalado (`java -jar forge-1.20.1-47.4.29-installer.jar --installServer server`). `patches/PatchEfmca.java` corrige el puente MCA + Epic Fight para servidores dedicados.
+
+Cada mod y resource pack pertenece a su autor y conserva su licencia. Varios no permiten redistribuirlos: no publiques los zips sin revisarlas.

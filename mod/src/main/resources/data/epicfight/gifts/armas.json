@@ -1,0 +1,43 @@
+{
+ "conditions": [
+  {
+   "profession": "mca:guard",
+   "satisfaction_boost": 20
+  },
+  {
+   "personality": "sensitive",
+   "satisfaction_boost": -20
+  },
+  {
+   "trait": "tough",
+   "satisfaction_boost": 15
+  },
+  {
+   "trait": "weak",
+   "satisfaction_boost": -15
+  }
+ ],
+ "responses": {
+  "fail": "gift.weapons.fail",
+  "good": "gift.weapons.success",
+  "better": "gift.weapons.success",
+  "best": "gift.weapons.success"
+ },
+ "items": {
+  "epicfight:iron_dagger": 20,
+  "epicfight:iron_greatsword": 20,
+  "epicfight:iron_longsword": 20,
+  "epicfight:iron_spear": 20,
+  "epicfight:iron_tachi": 20,
+  "epicfight:diamond_dagger": 25,
+  "epicfight:diamond_greatsword": 25,
+  "epicfight:diamond_longsword": 25,
+  "epicfight:diamond_spear": 25,
+  "epicfight:diamond_tachi": 25,
+  "epicfight:netherite_dagger": 30,
+  "epicfight:netherite_greatsword": 30,
+  "epicfight:netherite_longsword": 30,
+  "epicfight:netherite_spear": 30,
+  "epicfight:netherite_tachi": 30
+ }
+}

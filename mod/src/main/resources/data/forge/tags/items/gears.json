@@ -1,0 +1,9 @@
+{
+ "values": [
+  "#forge:gears/stone",
+  "#forge:gears/wood",
+  "#forge:gears/iron",
+  "#forge:gears/gold",
+  "#forge:gears/diamond"
+ ]
+}

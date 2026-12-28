@@ -1,0 +1,45 @@
+{
+ "type": "create:mixing",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tacz"
+  }
+ ],
+ "ingredients": [
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:gunpowder"
+  }
+ ],
+ "results": [
+  {
+   "item": "tacz:ammo",
+   "count": 50,
+   "nbt": "{\"AmmoId\": \"tacz:9mm\"}"
+  }
+ ]
+}

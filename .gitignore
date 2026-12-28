@@ -1,0 +1,22 @@
+# Se regenera o se descarga: mods, instancias de prueba, herramientas y zips
+/cache/
+/client/*
+!/client/config/
+!/client/options.txt
+/server/*
+!/server/config/
+/extra_mods/sinergia-*.jar
+/entrega/
+/limpio/
+/tools/
+/tmp_probe/
+/mod/build/
+/mod/.gradle/
+/mod/run/
+__pycache__/
+# Caches y datos locales de los mods
+mojang_profile_cache.json
+buildcraft-update-checker.json
+embeddium-fingerprint.json
+xaeropatreon.txt
+ServerCommunicationHelper.dll

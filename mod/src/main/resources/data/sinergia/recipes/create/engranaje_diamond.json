@@ -1,0 +1,22 @@
+{
+ "type": "create:compacting",
+ "ingredients": [
+  {
+   "item": "buildcraftcore:gears/gear_gold"
+  },
+  {
+   "tag": "forge:gems/diamond"
+  },
+  {
+   "tag": "forge:gems/diamond"
+  },
+  {
+   "tag": "forge:gems/diamond"
+  }
+ ],
+ "results": [
+  {
+   "item": "buildcraftcore:gears/gear_diamond"
+  }
+ ]
+}

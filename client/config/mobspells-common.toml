@@ -1,0 +1,17 @@
+
+[general]
+	#Master switch. When false, no mob is given spells and active casts are not driven.
+	enabled = true
+	#How often (in ticks) each caster is checked for starting a new cast. Each mob is staggered by its entity id.
+	#Higher = cheaper but slightly less responsive. Casting itself (cast time, continuous spells) always runs every tick.
+	#Range: 1 ~ 40
+	checkIntervalTicks = 5
+	#A mob only starts new casts while a non-spectator player is within this many blocks. 0 disables the check.
+	#Range: 0 ~ 256
+	activationRange = 48
+	#Safety valve: maximum number of new casts that may start across all mobs in one server tick.
+	#Range: 1 ~ 500
+	maxCastStartsPerTick = 20
+	#Log every cast start/abort at INFO level.
+	debugLogging = false
+

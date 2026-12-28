@@ -1,0 +1,23 @@
+{
+ "conditions": [
+  {
+   "age_group": "child",
+   "satisfaction_boost": -10
+  },
+  {
+   "profession": "minecraft:librarian",
+   "satisfaction_boost": 25
+  },
+  {
+   "profession": "minecraft:cleric",
+   "satisfaction_boost": 20
+  }
+ ],
+ "items": {
+  "irons_spellbooks:arcane_essence": 8,
+  "irons_spellbooks:common_ink": 10,
+  "irons_spellbooks:uncommon_ink": 15,
+  "irons_spellbooks:rare_ink": 20,
+  "irons_spellbooks:epic_ink": 25
+ }
+}

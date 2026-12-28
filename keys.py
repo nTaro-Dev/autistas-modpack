@@ -1,0 +1,48 @@
+"""Escribe en client/options.txt los atajos del pack y los ajustes graficos para PC de gama baja.
+Falla si un atajo no existe o si dos acciones de juego comparten tecla sin estar permitido."""
+import collections, json, re, sys
+from pathlib import Path
+ROOT = Path(__file__).parent; P = ROOT / "client/options.txt"
+K = lambda s: s if s.startswith("key.mouse") else "key.keyboard." + s
+KEYS = {
+    # Combate cuerpo a cuerpo (Epic Fight): clic izq. ataca, clic der. bloquea, Alt esquiva, Espacio movilidad
+    "key.epicfight.dodge": "left.alt", "key.epicfight.lock_on": "g", "key.epicfight.switch_mode": "h", "key.epicfight.skill_gui": "k",
+    "key.epicfight.lock_on_shift_freely": "unknown", "key.epicskills.open_skill_tree": "n",
+    # Magia (Iron's): V lanza, C rueda, tecla a la izquierda del 1 + rueda del raton cambia de hechizo
+    "key.irons_spellbooks.spellbook_cast": "v", "key.irons_spellbooks.spell_wheel": "c", "key.irons_spellbooks.spell_bar_modifier": "grave.accent",
+    # Armas de fuego (TaCZ): comparten clic izq./der. porque solo actuan con un arma en la mano
+    "key.tacz.reload.desc": "r", "key.tacz.melee.desc": "x", "key.tacz.refit.desc": "z", "key.tacz.fire_select.desc": "y", "key.tacz.crawl.desc": "j",
+    "key.tacz.inspect.desc": "period", "key.tacz.interact.desc": "left.bracket", "key.tacz.zoom.desc": "backslash", "key.epicarsenal.holster_toggle": "comma",
+    # Inventario y herramientas
+    "key.travelersbackpack.inventory": "b", "key.travelersbackpack.cycle_tool": "minus", "key.travelersbackpack.ability": "f10", "key.curios.open.desc": "u",
+    "key.tconstruct.leggings_interact": "i", "key.tconstruct.helmet_interact": "semicolon", "create.keyinfo.toolmenu": "caps.lock", "create.keyinfo.toolbelt": "caps.lock",
+    # Panel social del pack en P; camara al hombro
+    "key.sinergia.social": "p", "key.socialInteractions": "unknown", "key.shouldersurfing.swap_shoulder": "f4", "key.shouldersurfing.free_look": "key.mouse.4",
+    "key.shouldersurfing.adjust_camera_left": "unknown", "key.shouldersurfing.adjust_camera_right": "unknown",
+    # Avatar, mapa y menus
+    "figura.config.action_wheel_button": "o", "figura.config.popup_button": "f12", "gui.xaero_open_map": "m", "gui.xaero_waypoints_key": "right.bracket",
+    "gui.xaero_new_waypoint": "apostrophe", "gui.xaero_enlarge_map": "equal", "gui.xaero_open_settings": "unknown", "gui.xaero_minimap_settings": "unknown",
+    "key.corpse.death_history": "f6", "iris.keybind.toggleShaders": "f7", "iris.keybind.shaderPackSelection": "f8", "iris.keybind.reload": "unknown",
+    "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",
+}
+OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",
+        "entityDistanceScaling": "0.75", "graphicsMode": "0", "ao": "true", "particles": "1", "maxFps": "120", "enableVsync": "false", "entityShadows": "false",
+        "biomeBlendRadius": "1", "mipmapLevels": "2", "renderClouds": '"fast"',
+        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/sinergia-manga.zip"]),
+        "darkMojangStudiosBackground": "true", "guiScale": "0", "fov": "0.0"}
+# Misma tecla a proposito: Create usa una sola para sus dos menus; agacharse/tooltip y salto/movilidad de Epic Fight son complementarios.
+SHARED = {"left.shift", "caps.lock", "space", "key.mouse.left", "key.mouse.right"}
+
+lines = P.read_text(encoding="utf-8").splitlines(); names = {l.split(":")[0] for l in lines}
+if miss := [k for k in KEYS if "key_" + k not in names]: sys.exit(f"no existen: {miss}")
+res, use = [], collections.defaultdict(list)
+for l in lines:
+    n, _, v = l.partition(":")
+    if n in OPTS: v = OPTS[n]
+    if n[4:] in KEYS: v = K(KEYS[n[4:]])
+    res.append(f"{n}:{v}")
+    if n.startswith("key_") and not n.startswith(("key_key.jei", "key_key.ponder")) and "unknown" not in v: use[v].append(n[4:])
+res += [f"{k}:{v}" for k, v in OPTS.items() if k not in names]
+bad = {k: v for k, v in use.items() if len(v) > 1 and k.replace("key.keyboard.", "") not in SHARED}
+P.write_text("\n".join(res) + "\n", encoding="utf-8")
+print("conflictos:", bad or "ninguno"); sys.exit(bool(bad))

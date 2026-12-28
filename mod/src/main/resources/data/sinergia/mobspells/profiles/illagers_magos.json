@@ -1,0 +1,47 @@
+{
+ "priority": 5,
+ "entities": [
+  "illagerinvasion:necromancer",
+  "illagerinvasion:sorcerer",
+  "illagerinvasion:archivist"
+ ],
+ "difficulties": [
+  "normal",
+  "hard"
+ ],
+ "chance": 0.35,
+ "interval_ticks": [
+  160,
+  300
+ ],
+ "requires_target": true,
+ "range": [
+  4,
+  16
+ ],
+ "line_of_sight": true,
+ "windup_ticks": 20,
+ "windup_sound": "minecraft:entity.evoker.prepare_attack",
+ "spells": [
+  {
+   "spell": "irons_spellbooks:magic_missile",
+   "level": 1,
+   "weight": 2,
+   "cooldown_ticks": 200
+  },
+  {
+   "spell": "irons_spellbooks:fang_strike",
+   "level": 1,
+   "weight": 1,
+   "cooldown_ticks": 260
+  },
+  {
+   "spell": "irons_spellbooks:heal",
+   "level": 1,
+   "weight": 1,
+   "cooldown_ticks": 400,
+   "requires_target": false,
+   "max_health_pct": 0.5
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "priority": 5,
+ "entities": [
+  "minecraft:zombie",
+  "minecraft:drowned"
+ ],
+ "difficulties": [
+  "normal",
+  "hard"
+ ],
+ "chance": 0.05,
+ "interval_ticks": [
+  160,
+  300
+ ],
+ "requires_target": true,
+ "range": [
+  4,
+  16
+ ],
+ "line_of_sight": true,
+ "windup_ticks": 20,
+ "windup_sound": "minecraft:entity.evoker.prepare_attack",
+ "spells": [
+  {
+   "spell": "irons_spellbooks:blood_slash",
+   "level": 1,
+   "weight": 2,
+   "cooldown_ticks": 200
+  },
+  {
+   "spell": "irons_spellbooks:firebolt",
+   "level": 1,
+   "weight": 1,
+   "cooldown_ticks": 160
+  }
+ ]
+}

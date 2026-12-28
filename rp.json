@@ -1,0 +1,42 @@
+[
+ {
+  "slug": "fast-better-grass",
+  "file": "fast-better-grass.zip",
+  "url": "https://cdn.modrinth.com/data/dspVZXKP/versions/U9zNcnWW/Fast%20Better%20Grass.zip",
+  "sha1": "3a344f8e36a2e748f11dce1c246b5c6ce91141f1",
+  "sha512": "cc3641e82595f3e72f3075e7c5647fa4d65188c1d9e498be42e8169a03ccd71907fcb625d5ad51a9e8aabcd41e2ab56ec1e4f3be19dfdadff6c06c7736ae915c",
+  "size": 10928
+ },
+ {
+  "slug": "3d-default",
+  "file": "3d-default.zip",
+  "url": "https://cdn.modrinth.com/data/5aPp18Lx/versions/ii4vkhQ0/3D%20Default%201.20%2B%20v1.16.0.zip",
+  "sha1": "a822fd6ecc25fd6e04ede9c2ace414547677258f",
+  "sha512": "729c0973cbe7086970775db943821b996242b5fc90a316ca58ec1ae05514ecbd7e8fa8c6aa0cf4445011a78425d5a595ac765e34c066db594f2aa02ccea80bbc",
+  "size": 864762
+ },
+ {
+  "slug": "low-on-fire",
+  "file": "low-on-fire.zip",
+  "url": "https://cdn.modrinth.com/data/RRxvWKNC/versions/yQdcUfnr/LowOnFire%20v26.2%C2%A78.zip",
+  "sha1": "96932a034fff4cd0cad08ba12db730450c4772da",
+  "sha512": "713a20a8171c8249c30d9eb72342162754c627c7a86dc0971cb555faf43c322c181fd5546e0c770fc9ae922161ee846a7af951267c1d9a8a75af466a17e19d5e",
+  "size": 42760
+ },
+ {
+  "slug": "epic-fight-plus-better-trails",
+  "file": "epic-fight-plus-better-trails.zip",
+  "url": "https://cdn.modrinth.com/data/ETp4tFFq/versions/oTmmgr7j/EF%20Plus%20-%20Better%20Trails.zip",
+  "sha1": "44e4bf2224719dc7b231ac48c606209f9dcc2ae8",
+  "sha512": "c92885d75fbe8e77f63185be8d3408f60d9d37d72938ba7d7f1e70abc58a7c5092089197fc0d9dbc468e7f569680b29ce8e430411660396abba64f1b82a08dbe",
+  "size": 153379
+ },
+ {
+  "slug": "ef-plus-pierced-animations",
+  "file": "ef-plus-pierced-animations.zip",
+  "url": "https://cdn.modrinth.com/data/TKm5YF4T/versions/qGXkuaA5/EF%20Plus%20-%20Pierced%20Animations%20-%201.20.1.zip",
+  "sha1": "7adcdec7157463bce6ef19ae3b7a116bceda6446",
+  "sha512": "a39c0fbb85d553ed381f986ac6647d32ca980842a7a4d185dd9bc2d301c334ebc32eb25a2a5e0d8ce81378e29b32cf12fead169b7fb6bf9fc96f9ee1f4129915",
+  "size": 1826282
+ }
+]

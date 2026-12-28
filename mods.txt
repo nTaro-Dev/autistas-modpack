@@ -1,0 +1,92 @@
+# --- pedidos
+both mr:improved-mobs
+both mr:epic-fight 20.15.4-mc1.20.1-forge   # tope que acepta el puente de armaduras de Iron's; Epic Arsenal 1.0.5 necesita 20.15
+both mr:weapons-of-miracles
+both mr:tinkers-construct
+both mr:farmers-delight
+both mr:timeless-and-classics-zero
+both cf:1426104   # Tijon's Epic Arsenal
+client mr:figura
+client cf:1523457   # Fightura (1.3.0 o posterior para Epic Fight 20.15.4)
+both mr:create
+both mr:travelersbackpack
+both mr:buildcraft-community-edition
+both mr:irons-spells-n-spellbooks
+both mr:epic-fight-x-irons-spells-enhanced-animation
+both mr:terralith
+both mr:tectonic
+both mr:structory
+both mr:minecraft-comes-alive-reborn
+both cf:1673807 8795424   # MC-Epicly-A legacy 1.1.0-alpha.1: la unica compilada para MCA 7.7.x
+client mr:oculus
+client mr:embeddium
+# --- puentes entre mods
+both cf:1491531   # Epic Fight: Tinkers Integration
+both cf:1664976   # Armaduras de Iron's Spells en Epic Fight
+both cf:1845958   # Mob Spellcasters (mobs con hechizos de Iron's via datapack)
+both mr:epic-fight-skill-tree
+both mr:slice-and-dice
+both mr:createaddition
+# --- vida / exploracion
+both mr:naturalist
+both mr:waystones
+both mr:corpse
+both mr:lootr
+both mr:yungs-better-dungeons
+both mr:yungs-better-mineshafts
+both mr:towns-and-towers
+both mr:structory-towers
+client mr:ambientsounds
+# --- variedad de mobs
+both mr:variants-and-ventures
+both mr:illager-invasion
+both mr:creeper-overhaul
+both mr:enderman-overhaul
+both mr:mutant-monsters
+both mr:friends-and-foes-forge
+# --- generacion del mundo
+both mr:nullscape
+both mr:amplified-nether
+both mr:dungeons-and-taverns
+both mr:explorify
+both mr:yungs-better-strongholds
+both mr:yungs-better-nether-fortresses
+both mr:yungs-better-desert-temples
+both mr:yungs-better-witch-huts
+both mr:yungs-better-jungle-temples
+both mr:yungs-better-ocean-monuments
+both mr:structure-layout-optimizer
+# --- camara
+client mr:shoulder-surfing-reloaded
+client cf:1531224   # arregla Shoulder Surfing con hechizos y Epic Fight
+# --- estabilidad del servidor
+both mr:neruina
+server mr:simple-backups
+server mr:skinrestorer
+# --- rendimiento
+both mr:modernfix
+both mr:ferrite-core
+both mr:radium
+both mr:clumps
+both mr:noisium
+both mr:packet-fixer
+client mr:entityculling
+client mr:immediatelyfast
+client mr:badoptimizations
+client mr:dynamic-fps
+client mr:rubidium-extra
+client mr:memoryleakfix
+server mr:chunky
+server mr:spark
+# --- interfaz
+both mr:jei 15.20.0.132   # las 15.7x rompen 3 paginas de Tinkers en JEI
+both mr:jade
+both mr:appleskin
+client mr:mouse-tweaks
+client mr:controlling
+client mr:xaeros-minimap
+client mr:xaeros-world-map
+# --- librerias que piden los mods.toml pero no declaran en su pagina
+both mr:architectury-api
+both mr:kotlin-for-forge
+both mr:lithostitched

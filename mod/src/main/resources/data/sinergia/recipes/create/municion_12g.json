@@ -1,0 +1,63 @@
+{
+ "type": "create:mixing",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tacz"
+  }
+ ],
+ "ingredients": [
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:plates/copper"
+  },
+  {
+   "tag": "forge:gunpowder"
+  },
+  {
+   "tag": "forge:gunpowder"
+  },
+  {
+   "tag": "forge:gunpowder"
+  },
+  {
+   "tag": "forge:nuggets/iron"
+  },
+  {
+   "tag": "forge:nuggets/iron"
+  },
+  {
+   "tag": "forge:nuggets/iron"
+  },
+  {
+   "tag": "forge:nuggets/iron"
+  },
+  {
+   "tag": "forge:nuggets/iron"
+  },
+  {
+   "tag": "forge:nuggets/iron"
+  }
+ ],
+ "results": [
+  {
+   "item": "tacz:ammo",
+   "count": 10,
+   "nbt": "{\"AmmoId\": \"tacz:12g\"}"
+  }
+ ]
+}

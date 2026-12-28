@@ -1,0 +1,71 @@
+
+#EFMCA - tweakable options. Every value defaults to no change from vanilla MCA/Epic Fight behaviour.
+[combat]
+	#Flat bonus added to non-guard villagers' attack damage.
+	#Range: -1024.0 ~ 1024.0
+	villagerAttackDamageBonus = 0.0
+	#Flat bonus added to guard villagers' attack damage.
+	#Range: -1024.0 ~ 1024.0
+	guardAttackDamageBonus = 0.0
+	#Flat bonus added to non-guard villagers' attack speed attribute. Epic Fight paces mainhand attacks by animation length, not this attribute, so the practical effect under Epic Fight combat is minimal.
+	#Range: -4.0 ~ 4.0
+	villagerAttackSpeedBonus = 0.0
+	#Flat bonus added to guard villagers' attack speed attribute. Same caveat as villagerAttackSpeedBonus.
+	#Range: -4.0 ~ 4.0
+	guardAttackSpeedBonus = 0.0
+	#Whether unarmed or ranged MCA villagers can fight while mounted. If disabled, only sword/axe/trident-armed villagers will fight from horseback (Epic Fight's stock behaviour).
+	allowMountedCombat = true
+
+[movement]
+	#Flat bonus added to non-guard villagers' movement speed attribute.
+	#Range: -1.0 ~ 1.0
+	villagerMovementSpeedBonus = 0.0
+	#Flat bonus added to guard villagers' movement speed attribute.
+	#Range: -1.0 ~ 1.0
+	guardMovementSpeedBonus = 0.0
+	#Flat bonus added to guard villagers' follow range attribute.
+	#Range: -128.0 ~ 128.0
+	guardFollowRangeBonus = 0.0
+	#Flat bonus added to guard villagers' follow range attribute (MCA has no separate detection-range mechanism; this stacks additively with guardFollowRangeBonus on the same attribute).
+	#Range: -128.0 ~ 128.0
+	guardDetectionRangeBonus = 0.0
+	#Flat bonus added to guard villagers' follow range attribute (MCA/Epic Fight have no separate chase-distance mechanism; this also stacks with the other two follow-range bonuses above).
+	#Range: -128.0 ~ 128.0
+	guardChaseDistanceBonus = 0.0
+
+[health]
+	#Flat bonus added to non-guard villagers' max health.
+	#Range: -1024.0 ~ 1024.0
+	villagerMaxHealthBonus = 0.0
+	#Flat bonus added to guard villagers' max health.
+	#Range: -1024.0 ~ 1024.0
+	guardMaxHealthBonus = 0.0
+	#Flat bonus added to all MCA villagers' armor toughness attribute (not split by guard/non-guard).
+	#Range: -32.0 ~ 32.0
+	armorToughnessBonus = 0.0
+
+[ai]
+	#If disabled (default), players cannot damage MCA villagers (EFMCA's existing protection). If enabled, players can damage them normally.
+	friendlyFire = false
+	#If enabled, nearby guards will target whoever attacks one of their MCA family members (via VillagerLike's own family-tree API).
+	guardsProtectFamilyMembers = true
+	#If enabled, nearby guards will target whoever attacks a baby or toddler villager, regardless of family relation.
+	guardsProtectBabies = true
+
+[equipment]
+	#If enabled, on-duty guards are given a vanilla shield in their off hand, overriding whatever MCA would otherwise put there.
+	guardsSpawnWithShields = false
+	#Durability points lost by a villager's weapon per successful hit, scaled by this value. 0 (default) = no durability loss, matching current/vanilla behaviour under Epic Fight - this is a new mechanic EFMCA adds, not an existing one being scaled.
+	#Range: 0.0 ~ 10.0
+	weaponDurabilityLossMultiplier = 0.0
+
+[progression]
+	#If enabled, villagers get a small attack damage and max health bonus scaling with their MCA relationship hearts toward the nearest player (via VillagerBrain#getMemoriesForPlayer).
+	scaleVillagerStatsWithHearts = false
+	#If enabled, guards get a small attack damage and max health bonus scaling with their home village's population (via Residency#getHomeVillage -> Village#getPopulation).
+	scaleGuardStatsWithPopulation = false
+
+[debug]
+	#If enabled, EFMCA logs the config-driven decisions it makes (mounted combat gate, friendly fire, family/baby protection triggers, durability loss, progression scaling) at INFO level.
+	enableDebugLogging = false
+

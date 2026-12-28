@@ -1,0 +1,22 @@
+{
+ "type": "create:compacting",
+ "ingredients": [
+  {
+   "item": "buildcraftcore:gears/gear_stone"
+  },
+  {
+   "tag": "forge:ingots/iron"
+  },
+  {
+   "tag": "forge:ingots/iron"
+  },
+  {
+   "tag": "forge:ingots/iron"
+  }
+ ],
+ "results": [
+  {
+   "item": "buildcraftcore:gears/gear_iron"
+  }
+ ]
+}
