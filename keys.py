@@ -28,7 +28,7 @@ KEYS = {
 OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",
         "entityDistanceScaling": "0.75", "graphicsMode": "0", "ao": "true", "particles": "1", "maxFps": "120", "enableVsync": "false", "entityShadows": "false",
         "biomeBlendRadius": "1", "mipmapLevels": "2", "renderClouds": '"fast"',
-        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/sinergia-manga.zip"]),
+        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-manga.zip"]),
         "darkMojangStudiosBackground": "true", "guiScale": "0", "fov": "0.0"}
 # Misma tecla a proposito: Create usa una sola para sus dos menus; agacharse/tooltip y salto/movilidad de Epic Fight son complementarios.
 SHARED = {"left.shift", "caps.lock", "space", "key.mouse.left", "key.mouse.right"}

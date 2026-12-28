@@ -1,10 +1,10 @@
-# Sinergia 2.0 · Forge 1.20.1 (47.4.29)
+# Autistas 2.0 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
 
 ## Instalar el cliente
 
-`Sinergia-Cliente.zip` trae todo: mods, configuración, teclas, resource packs y el instalador de Forge.
+`Autistas-Cliente.zip` trae todo: mods, configuración, teclas, resource packs y el instalador de Forge.
 
 1. Extráelo en una carpeta nueva y vacía. No lo mezcles con tu `.minecraft`: cambiaría tus opciones y se juntaría con tus otros mods.
 2. Según tu launcher:
@@ -13,11 +13,11 @@ Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Crea
    - **Otros:** instala Forge 1.20.1 (47.4.29) y usa la carpeta extraída como directorio del juego.
 3. Asigna 4 GB de RAM.
 
-En Modrinth App o Prism también puedes importar `Sinergia-Cliente.mrpack`, que descarga los mods solo.
+En Modrinth App o Prism también puedes importar `Autistas-Cliente.mrpack`, que descarga los mods solo.
 
 ## Instalar el servidor
 
-Extrae `Sinergia-Servidor.zip` en una carpeta nueva y abre `iniciar.bat` (Windows) o `sh iniciar.sh` (Linux). Necesita Java 17.
+Extrae `Autistas-Servidor.zip` en una carpeta nueva y abre `iniciar.bat` (Windows) o `sh iniciar.sh` (Linux). Necesita Java 17.
 
 - Si se cierra con un error, se reinicia solo hasta 5 veces.
 - Guarda una copia del mundo cada 3 horas en `simplebackups` (las 6 últimas, 10 GB como máximo).
@@ -43,7 +43,7 @@ Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te 
 
 | Tecla | Acción | Mod |
 |---|---|---|
-| P | Panel social | Sinergia |
+| P | Panel social | Autistas |
 | Clic izq. / der. | Atacar / bloquear (con arma de fuego: disparar / apuntar) | Epic Fight, TaCZ |
 | Mantener clic izq. | Habilidad del arma | Epic Fight |
 | Alt izq. / Espacio | Esquivar / movilidad | Epic Fight |

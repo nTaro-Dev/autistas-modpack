@@ -4,7 +4,7 @@ license="MIT"
 [[mods]]
 modId="sinergia"
 version="2.0.0"
-displayName="Sinergia"
+displayName="Autistas"
 description="TPA, regalos, trueques, menú manga y el datapack que conecta los mods del pack."
 
 [[dependencies.sinergia]]

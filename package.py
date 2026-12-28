@@ -1,4 +1,4 @@
-"""Crea entrega/Sinergia-Cliente.zip (todo incluido, cualquier launcher), Sinergia-Cliente.mrpack y entrega/Sinergia-Servidor.zip a partir de lock.json, rp.json y las configs probadas."""
+"""Crea entrega/Autistas-Cliente.zip (todo incluido, cualquier launcher), Autistas-Cliente.mrpack y entrega/Autistas-Servidor.zip a partir de lock.json, rp.json y las configs probadas."""
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
@@ -13,7 +13,7 @@ def config(z, src, dst):
         if f.is_file() and f.name not in SKIP and not f.name.endswith(".bak"): z.write(f, f"{dst}/{f.relative_to(src).as_posix()}")
 
 
-with zipfile.ZipFile(OUT / "Sinergia-Cliente.mrpack", "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(OUT / "Autistas-Cliente.mrpack", "w", zipfile.ZIP_DEFLATED) as z:
     files = []
     for m in lock:
         if m["side"] == "server" or m["file"] in extra: continue
@@ -24,21 +24,21 @@ with zipfile.ZipFile(OUT / "Sinergia-Cliente.mrpack", "w", zipfile.ZIP_DEFLATED)
     for n, p in extra.items(): z.write(p, "overrides/mods/" + n)
     for r in rp:
         files.append({"path": "resourcepacks/" + r["file"], "hashes": {"sha1": r["sha1"], "sha512": r["sha512"]}, "env": {"client": "required", "server": "unsupported"}, "downloads": [r["url"]], "fileSize": r["size"]})
-    z.writestr("modrinth.index.json", json.dumps({"formatVersion": 1, "game": "minecraft", "versionId": VER, "name": "Sinergia", "summary": "Combate Epic Fight, magia, armas, industria y aldeas vivas. Forge 1.20.1.",
+    z.writestr("modrinth.index.json", json.dumps({"formatVersion": 1, "game": "minecraft", "versionId": VER, "name": "Autistas", "summary": "Combate Epic Fight, magia, armas, industria y aldeas vivas. Forge 1.20.1.",
                                                   "files": files, "dependencies": {"minecraft": "1.20.1", "forge": FORGE}}, indent=1))
-    z.write(ROOT / "cache/rp/sinergia-manga.zip", "overrides/resourcepacks/sinergia-manga.zip")
+    z.write(ROOT / "cache/rp/autistas-manga.zip", "overrides/resourcepacks/autistas-manga.zip")
     config(z, ROOT / "client/config", "overrides/config"); z.write(ROOT / "client/options.txt", "overrides/options.txt")
 
 # Zip universal: se extrae tal cual como carpeta de juego, sin descargar nada
-with zipfile.ZipFile(OUT / "Sinergia-Cliente.zip", "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(OUT / "Autistas-Cliente.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for m in lock:
         if m["side"] != "server" and m["file"] not in extra: z.write(ROOT / "cache" / m["file"], "mods/" + m["file"])
     for n, p in extra.items(): z.write(p, "mods/" + n)
-    for f in [r["file"] for r in rp] + ["sinergia-manga.zip"]: z.write(ROOT / "cache/rp" / f, "resourcepacks/" + f)
+    for f in [r["file"] for r in rp] + ["autistas-manga.zip"]: z.write(ROOT / "cache/rp" / f, "resourcepacks/" + f)
     config(z, ROOT / "client/config", "config"); z.write(ROOT / "client/options.txt", "options.txt"); z.write(ROOT / "README.md", "LEEME.md")
     z.write(ROOT / f"cache/forge-1.20.1-{FORGE}-installer.jar", f"forge-1.20.1-{FORGE}-installer.jar")
 
-PROPS = """motd=Sinergia - Forge 1.20.1
+PROPS = """motd=Autistas - Forge 1.20.1
 difficulty=normal
 view-distance=8
 simulation-distance=5
@@ -95,7 +95,7 @@ until java @user_jvm_args.txt @libraries/net/minecraftforge/forge/1.20.1-47.4.29
   echo "El servidor se cerro con un error. Intento $n de 5: reinicia en 10 s."; sleep 10
 done
 """
-with zipfile.ZipFile(OUT / "Sinergia-Servidor.zip", "w", zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(OUT / "Autistas-Servidor.zip", "w", zipfile.ZIP_DEFLATED) as z:
     S = ROOT / "server"
     for f in sorted((S / "libraries").rglob("*")):
         if f.is_file(): z.write(f, f.relative_to(S).as_posix())

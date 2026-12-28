@@ -111,13 +111,13 @@ def logo():
     for i in range(26):                                                                      # brochazo rojo
         yy = 300 + i * 5 + rnd.uniform(-4, 4); d.line([(60 + rnd.uniform(0, 160), yy + 26), (1960 - rnd.uniform(0, 260), yy - 26)], fill=ROJO + (255,), width=rnd.randint(5, 11))
     t = Image.new("L", (W, H)); td = ImageDraw.Draw(t); fnt = ImageFont.truetype(str(FUENTES / "impact.ttf"), 380); px = 90
-    for i, ch in enumerate("SINERGIA"):
+    for i, ch in enumerate("AUTISTAS"):
         td.text((px, 10 + (6 if i % 2 else 0)), ch, font=fnt, fill=255); px += int(td.textlength(ch, font=fnt)) + 14
     t = t.transform((W, H), Image.AFFINE, (1, 0.16, -50, 0, 1, 0), Image.BICUBIC)
     im.paste(TINTA + (255,), (14, 16), t.filter(ImageFilter.MaxFilter(25))); im.paste(TINTA + (255,), mask=t.filter(ImageFilter.MaxFilter(27))); im.paste(PAPEL + (255,), mask=t)
     y, x = np.mgrid[0:H, 0:W]; a = np.array(im); m = (np.array(t) > 128) & tono(H, W, np.clip((y - 230) / 330, 0, 0.62), 13); a[m, :3] = (150, 146, 140); im = Image.fromarray(a); d = ImageDraw.Draw(im)
     d.line([(70, 268), (1900, 168)], fill=TINTA + (255,), width=9); d.line([(70, 274), (1900, 174)], fill=(0, 0, 0, 0), width=3)   # corte de espada
-    f2 = ImageFont.truetype(str(FUENTES / "YuGothB.ttc"), 74); txt = "シナジー"; x0 = 1690 - int(d.textlength(txt, font=f2)); d.rectangle([x0 - 22, 398, x0 + d.textlength(txt, font=f2) + 22, 496], fill=PAPEL + (255,), outline=TINTA + (255,), width=6); d.text((x0, 402), txt, font=f2, fill=TINTA + (255,))
+    f2 = ImageFont.truetype(str(FUENTES / "YuGothB.ttc"), 74); txt = "アウティスタス"; x0 = 1690 - int(d.textlength(txt, font=f2)); d.rectangle([x0 - 22, 398, x0 + d.textlength(txt, font=f2) + 22, 496], fill=PAPEL + (255,), outline=TINTA + (255,), width=6); d.text((x0, 402), txt, font=f2, fill=TINTA + (255,))
     im.resize((1024, 256), Image.LANCZOS).save(OUT / "logo.png", optimize=True)
 
 

@@ -5,7 +5,7 @@
 !/client/options.txt
 /server/*
 !/server/config/
-/extra_mods/sinergia-*.jar
+/extra_mods/autistas-*.jar
 /entrega/
 /limpio/
 /tools/

@@ -1,4 +1,4 @@
-"""Genera cache/rp/sinergia-manga.zip: interfaz oscura de tinta y trama a partir de las texturas de vanilla y de los mods del pack.
+"""Genera cache/rp/autistas-manga.zip: interfaz oscura de tinta y trama a partir de las texturas de vanilla y de los mods del pack.
 Trabaja a 2x. Los paneles claros pasan a tinta con marco blanco; los iconos se redondean (Scale2x) y se posterizan con trama."""
 import colorsys, io, json, re, sys, zipfile
 from pathlib import Path
@@ -161,8 +161,8 @@ def main():
     nuevo = s.replace("vertexColor = Color *", "vec4 c = Color;\n    if (abs(c.r - 0.2509) < 0.003 && abs(c.g - 0.2509) < 0.003 && abs(c.b - 0.2509) < 0.003) c.rgb = vec3(0.95, 0.94, 0.90);\n    vertexColor = c *")
     assert nuevo != s, "cambio el shader de texto"
     extra["assets/minecraft/shaders/core/rendertype_text.vsh"] = nuevo
-    extra["pack.mcmeta"] = json.dumps({"pack": {"pack_format": 15, "description": "§cSinergia§r · interfaz manga oscura"}}, ensure_ascii=False)
-    with zipfile.ZipFile(ROOT / "cache/rp/sinergia-manga.zip", "w", zipfile.ZIP_DEFLATED) as o:
+    extra["pack.mcmeta"] = json.dumps({"pack": {"pack_format": 15, "description": "§cAutistas§r · interfaz manga oscura"}}, ensure_ascii=False)
+    with zipfile.ZipFile(ROOT / "cache/rp/autistas-manga.zip", "w", zipfile.ZIP_DEFLATED) as o:
         for n, im in hechos.items():
             b = io.BytesIO(); im.save(b, "PNG", optimize=True); o.writestr(n, b.getvalue())
         for n, t in extra.items(): o.writestr(n, t)

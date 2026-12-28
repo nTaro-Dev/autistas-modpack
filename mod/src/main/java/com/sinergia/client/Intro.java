@@ -23,7 +23,7 @@ public class Intro extends Screen {
     private long inicio = -1;
     private int golpes;
 
-    public Intro() { super(Component.literal("Sinergia")); }
+    public Intro() { super(Component.literal("Autistas")); }
 
     private void suena(SoundEvent s, float tono) { minecraft.getSoundManager().play(SimpleSoundInstance.forUI(s, tono, 0.6f)); }
 
