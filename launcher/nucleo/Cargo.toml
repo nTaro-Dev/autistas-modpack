@@ -10,7 +10,9 @@ base64 = "0.23.1"
 dirs = "7.0.0"
 futures-util = "0.3.34"
 humantime = "2.4.0"
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "json", "stream", "http2"] }
+# Dos listas de certificados: la de Windows (antivirus y redes que revisan el trafico) y la de Mozilla. Windows no instala una raiz hasta que un
+# programa suyo la pide: sin la segunda, en una PC nueva falla cdn.modrinth.com con UnknownIssuer.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots", "json", "stream", "http2"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.157", features = ["preserve_order"] }
 sha1 = "0.11.0"
