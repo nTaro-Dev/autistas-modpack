@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Autistas Launcher",
+  "identifier": "dev.ntaro.autistas-launcher",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      { "title": "Autistas", "width": 1080, "height": 660, "minWidth": 940, "minHeight": 600, "center": true, "decorations": false, "backgroundColor": "#0b0b0e" }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' https://textures.minecraft.net; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "nTaro-Dev",
+    "shortDescription": "Launcher del modpack Autistas",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"],
+    "windows": {
+      "nsis": { "installMode": "currentUser", "languages": ["Spanish"], "installerIcon": "icons/icon.ico", "sidebarImage": "icons/lateral.bmp" }
+    }
+  }
+}

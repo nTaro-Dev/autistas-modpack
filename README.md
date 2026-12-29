@@ -2,7 +2,20 @@
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
 
-## Instalar el cliente
+## Launcher (lo más fácil)
+
+`Autistas-Launcher.exe` instala el modpack y lo mantiene al día: en cada actualización baja solo los mods que cambiaron. Está en las [releases](https://github.com/nTaro-Dev/autistas-modpack/releases) que empiezan por «Launcher».
+
+1. Ábrelo. Si Windows avisa de que no conoce la aplicación, pulsa *Más información* y *Ejecutar de todas formas*: el programa no está firmado.
+2. Pulsa **Instalar**. Trae su propio Java y Forge, no hay que instalar nada más.
+3. Pulsa **Jugar**. Se abre el launcher oficial de Minecraft: elige la instalación «Autistas». Tienes que haberlo abierto antes al menos una vez.
+
+- Tus mundos, capturas, teclas y los mods que añadas tú se conservan al actualizar.
+- Si el pack cambia una configuración que tú también habías cambiado, se instala la del pack y la tuya queda en *Ajustes → Respaldos*.
+- Todo vive en `%APPDATA%\AutistasLauncher`, separado de tu `.minecraft`. Desinstalar el launcher no borra esa carpeta.
+- Para traer un mundo que ya tenías, copia su carpeta a `saves` (*Ajustes → Juego*).
+
+## Instalar el cliente a mano
 
 `Autistas-Cliente.zip` trae todo: mods, configuración, teclas, resource packs y el instalador de Forge.
 
@@ -114,5 +127,27 @@ sh gradle.sh runGameTestServer   # pruebas de regalos y trueques
 ```
 
 `package.py` necesita la carpeta `server/` con Forge instalado (`java -jar forge-1.20.1-47.4.29-installer.jar --installServer server`). Los datapacks del servidor están al final de `package.py`. `patches/PatchEfmca.java` corrige el puente MCA + Epic Fight para servidores dedicados.
+
+## Desarrollar el launcher
+
+Está en `launcher/`: `nucleo/` (Rust) actualiza, instala y arranca; `app/` es la ventana ([Tauri](https://tauri.app)) y `ui/` su interfaz, sin paso de compilación.
+
+```
+cd launcher
+cargo test -p nucleo --lib                      # pruebas rápidas, sin internet
+cd app && npx @tauri-apps/cli@2 build           # instalador en launcher/target/release/bundle/nsis
+```
+
+**Publicar una versión del modpack:** nada nuevo. El launcher lee la release más reciente que tenga un `.mrpack`, así que basta con subir el de `package.py` como hasta ahora. Las marcadas como *pre-release* se ignoran: sirven para probar.
+
+**Publicar una versión del launcher:** sube `version` en `launcher/Cargo.toml` y empuja la etiqueta `launcher-vX.Y.Z` con el mismo número. GitHub compila el `.exe` y crea la release. Quien tenga uno anterior verá el aviso dentro del launcher.
+
+**Entrar con Microsoft sin el launcher oficial:** el código está hecho, pero Mojang exige aprobar cada aplicación.
+
+1. En [Azure](https://portal.azure.com), *Registros de aplicaciones → Nuevo*, solo para cuentas personales de Microsoft. En *Autenticación*, activa *Permitir flujos de clientes públicos*.
+2. Pide el permiso en <https://aka.ms/mce-reviewappid> con el identificador de la aplicación.
+3. Cuando lo aprueben, guarda ese identificador en GitHub como variable `AUTISTAS_CLIENT_ID` (*Settings → Secrets and variables → Actions → Variables*) y publica otra versión del launcher.
+
+Solo entran cuentas que tengan Minecraft: Java Edition.
 
 Cada mod y resource pack pertenece a su autor y conserva su licencia. Varios no permiten redistribuirlos: no publiques los zips sin revisarlas.

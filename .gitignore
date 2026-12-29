@@ -24,3 +24,6 @@ ServerCommunicationHelper.dll
 voicechat-client.properties
 username-cache.json
 *-volumes.properties
+# Launcher
+/launcher/target/
+/launcher/app/gen/

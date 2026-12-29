@@ -1,0 +1,62 @@
+# Compila y prueba el launcher en Windows. Con una etiqueta launcher-vX.Y.Z publica además el instalador en una release.
+name: Launcher
+on:
+  push:
+    branches: ["**"]
+    paths: ["launcher/**", ".github/workflows/launcher.yml"]
+    tags: ["launcher-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v7
+      - name: Comprobar que la etiqueta coincide con la versión
+        if: startsWith(github.ref, 'refs/tags/')
+        run: grep -qx "version = \"${GITHUB_REF_NAME#launcher-v}\"" Cargo.toml
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            launcher/target
+          key: launcher-${{ runner.os }}-${{ hashFiles('launcher/Cargo.lock') }}
+      - run: cargo test --locked -p nucleo --lib
+      - name: Instalador
+        working-directory: launcher/app
+        env:
+          # Identificador público de la aplicación de Azure. Vacío: se juega con el launcher oficial.
+          AUTISTAS_CLIENT_ID: ${{ vars.AUTISTAS_CLIENT_ID }}
+        run: |
+          npx --yes @tauri-apps/cli@2 build
+          cp ../target/release/bundle/nsis/*-setup.exe ../../Autistas-Launcher.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Autistas-Launcher
+          path: Autistas-Launcher.exe
+          if-no-files-found: error
+
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/launcher-v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Autistas-Launcher
+      # --latest=false: la «última release» del repositorio sigue siendo la del modpack.
+      - run: >
+          gh release create "$GITHUB_REF_NAME" Autistas-Launcher.exe --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false
+          --title "Launcher ${GITHUB_REF_NAME#launcher-v}"
+          --notes "Descarga **Autistas-Launcher.exe**, ábrelo y pulsa Instalar. A partir de ahí el modpack se actualiza desde el propio launcher."
+        env:
+          GH_TOKEN: ${{ github.token }}
