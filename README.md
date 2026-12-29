@@ -1,4 +1,4 @@
-# Autistas 2.3 · Forge 1.20.1 (47.4.29)
+# Autistas 2.4 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
 
@@ -48,7 +48,12 @@ Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te 
 | P | Panel social | Autistas |
 | Clic izq. / der. | Atacar / bloquear (con arma de fuego: disparar / apuntar) | Epic Fight, TaCZ |
 | Mantener clic izq. | Habilidad del arma | Epic Fight |
-| Alt izq. / Espacio | Esquivar / movilidad | Epic Fight |
+| Alt izq. / Espacio | Esquivar / movilidad | Epic Fight, ParCool |
+| Ctrl izq. (mantener) | Correr rápido: saltar obstáculos y nadar más deprisa | ParCool |
+| Clic der. (mantener) | Colgarse de un borde o deslizarse por una pared | ParCool |
+| Ctrl izq. + X | Deslizarse; X sola, arrastrarse | ParCool |
+| Alt izq. en el aire | Correr por la pared, o rodar al caer | ParCool |
+| Supr | Ajustes y habilidades de parkour | ParCool |
 | G / H | Fijar objetivo / modo combate o minería | Epic Fight |
 | K / N | Habilidades / árbol de habilidades | Epic Fight |
 | F5 / F4 | Cambiar de cámara / cambiar de hombro | Shoulder Surfing |
@@ -58,6 +63,8 @@ Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te 
 | Z / Y | Accesorios / modo de disparo | TaCZ |
 | J / . / [ / \ | Tumbarse / inspeccionar / interactuar / zoom | TaCZ |
 | , | Guardar el arma de fuego | Epic Arsenal |
+| Espacio / agacharse sobre un elevador | Subir / bajar al siguiente elevador (hasta 384 bloques) | Elevator |
+| Retroceso / Ctrl izq. | Bajar del avión / acelerón con cohetes | Immersive Aircraft |
 | Agacharse + clic der. (manos vacías) | Levantar cofres y animales | Carry On |
 | Fin / Inicio | Cambiar de barra rápida / fijar la rotación de los bloques | Quark |
 | B / U | Mochila / accesorios | Traveler's Backpack, Curios |
@@ -84,6 +91,10 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 
 - Falling Trees tira también los árboles de Terralith y los de slime de Tinkers, incluidos baobabs y árboles gigantes.
 - Reforged (Tiered) da una cualidad al azar a armas, herramientas, arcos, escudos y armaduras, también a las de Epic Fight, Weapons of Miracles, Iron's Spells, Farmer's Delight y Create. Para cambiarla, usa en un yunque el martillo que venden los aldeanos herreros.
+- ParCool usa las animaciones de Epic Fight en modo combate (H). En ese modo, Alt esquiva con Epic Fight.
+- Create: New Age añade electricidad a Create y funciona junto a Create Crafts & Additions.
+- Los animales repetidos entre Alex's Mobs y Naturalist están unificados.
+- `autistas-3d.zip` da volumen a las herramientas de Tinkers, con sus materiales, y a unos 1800 objetos de otros mods. Con él, las mejoras de Tinkers no se dibujan sobre la herramienta: míralas en su descripción. Si prefieres el estilo plano, quita ese paquete en *Opciones → Paquetes de recursos*.
 - En el servidor, el bambú se quema en el horno y da carbón vegetal, y 1 carne podrida se convierte en 2 de cuero (datapacks en `world/datapacks`).
 - Al morir, tus cosas quedan en una tumba (Corail Tombstone). Reapareces con una llave que te guía hasta ella.
 
@@ -97,7 +108,9 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - También sale `Datapack animation reading failed` de `efiscompat` y `wom`: no cierra el juego.
 - La intro se quita con `intro = false` en `config/sinergia-client.toml`.
 - No subas Reforged a la 1.1.0: su librería UnionLib 13 cierra el servidor con este pack.
-- No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite.
+- No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite. El de ParCool pide la 20.15.5, pero funciona con la 20.15.4: `autistas-versiones` se lo indica a Forge.
+- No añadas Valkyrien Skies ni Clockwork: chocan con Radium al abrir el mundo, y un bloque de Clockwork impide guardarlo. Create Aeronautics solo existe para NeoForge 1.21.1.
+- No actives `enable_sky_angle_caching_in_worldrenderer` en `config/badoptimizations.txt`: choca con Citadel, la librería de Alex's Mobs.
 
 ## Modificar el pack
 
@@ -109,6 +122,8 @@ python fetch.py        # descarga y revisa dependencias
 python packs.py        # resource packs
 sh construir.sh        # arte, interfaz manga, datapack y mods propios
 python guardia.py      # solo el mini mod de guardia con Tinkers (guardia/)
+python versiones.py    # solo el que permite ParCool con Epic Fight 20.15.4 (versiones/)
+python tresd.py        # solo el resource pack 3D, a partir de las texturas de cada mod
 python package.py      # zips en entrega/
 sh gradle.sh runGameTestServer   # pruebas de regalos y trueques
 ```

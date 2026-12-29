@@ -27,6 +27,10 @@ both cf:1845958   # Mob Spellcasters (mobs con hechizos de Iron's via datapack)
 both mr:epic-fight-skill-tree
 both mr:slice-and-dice
 both mr:createaddition
+both mr:create-new-age
+both mr:immersive-aircraft   # Create Aeronautics solo existe para NeoForge 1.21.1; Clockwork + Valkyrien Skies tumban el servidor (Radium y su canon de entregas)
+both mr:parcool
+both mr:official-epic-x-parcool
 # --- almacenamiento y comodidad
 both mr:iron-chests
 both cf:1674115 8829694   # Double Iron Chests 1.1.6 (MIT). CurseForge no deja bajarlo por API: ponlo a mano en cache/
@@ -35,7 +39,15 @@ both mr:iron-furnaces 4.1.6   # la 4.1.8 es beta
 both mr:quark   # trae Zeta como dependencia
 # --- vida / exploracion
 both mr:naturalist
+both mr:alexs-mobs
+both mr:alexs-mobs-naturalist-compat   # quita los animales repetidos entre los dos
+both mr:critters-and-companions
+both mr:lets-do-wildernature
+both mr:fowlplay
+both mr:fish-of-thieves
+client mr:cosy-critters
 both mr:waystones
+both mr:elevatormod
 both mr:corail-tombstone   # sustituye a Corpse: los dos guardan el inventario al morir
 both mr:pandas-falling-trees
 both mr:lootr

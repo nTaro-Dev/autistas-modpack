@@ -28,15 +28,20 @@ KEYS = {
     "iris.keybind.toggleShaders": "f7", "iris.keybind.shaderPackSelection": "f8", "iris.keybind.reload": "unknown",
     # Quark: sus teclas de serie (K, Z, F12 y R) chocan con Epic Fight, TaCZ y Figura
     "quark.keybind.lock_rotation": "home", "quark.keybind.change_hotbar": "end", "quark.keybind.camera_mode": "unknown", "quark.keybind.variant_selector": "unknown",
+    # ParCool: Alt esquiva como en Epic Fight (en modo combate manda el de Epic Fight); X se agacha y se desliza (TaCZ usa la X solo con un arma de fuego en la mano)
+    "key.parcool.fast_move": "left.control", "key.parcool.dodge": "left.alt", "key.parcool.breakfall": "left.alt", "key.parcool.horizontal_wall_run": "left.alt",
+    "key.parcool.crawl": "x", "key.parcool.hide_in_block": "x", "key.parcool.open_setting_skilltree": "delete", "key.parcool.enable": "unknown",
+    # Aviones: de serie, R baja del avion en pleno vuelo y B abre tambien la mochila
+    "key.immersive_aircraft.dismount": "backspace", "key.immersive_aircraft.boost": "left.control",
     "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",
 }
 OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",
         "entityDistanceScaling": "0.75", "graphicsMode": "0", "ao": "true", "particles": "1", "maxFps": "120", "enableVsync": "false", "entityShadows": "false",
         "biomeBlendRadius": "1", "mipmapLevels": "2", "renderClouds": '"fast"',
-        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-manga.zip"]),
+        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-3d.zip", "file/autistas-manga.zip"]),
         "darkMojangStudiosBackground": "true", "guiScale": "0", "fov": "0.0"}
 # Misma tecla a proposito: Create usa una sola para sus dos menus; agacharse/tooltip y salto/movilidad de Epic Fight son complementarios.
-SHARED = {"left.shift", "right.alt", "space", "key.mouse.left", "key.mouse.right"}
+SHARED = {"left.shift", "right.alt", "space", "left.alt", "left.control", "x", "key.mouse.left", "key.mouse.right"}
 
 lines = P.read_text(encoding="utf-8").splitlines(); names = {l.split(":")[0] for l in lines}
 if miss := [k for k in KEYS if "key_" + k not in names]: sys.exit(f"no existen: {miss}")

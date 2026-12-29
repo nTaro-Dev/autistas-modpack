@@ -2,9 +2,10 @@
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
-VER, FORGE = "2.3.0", "47.4.29"
+VER, FORGE = "2.4.0", "47.4.29"
 lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8")); rp = json.loads((ROOT / "rp.json").read_text())
 extra = {p.name: p for p in (ROOT / "extra_mods").glob("*.jar")}
+PROPIOS = ["autistas-3d.zip", "autistas-manga.zip"]   # resource packs del pack: tresd.py y manga_ui.py
 SKIP = {"voicechat-client.properties", "username-cache.json", "category-volumes.properties", "player-volumes.properties", "mojang_profile_cache.json", "ServerCommunicationHelper.dll", "buildcraft-update-checker.json", "embeddium-fingerprint.json", "xaeropatreon.txt"}   # se regeneran solos
 
 
@@ -26,7 +27,7 @@ with zipfile.ZipFile(OUT / "Autistas-Cliente.mrpack", "w", zipfile.ZIP_DEFLATED)
         files.append({"path": "resourcepacks/" + r["file"], "hashes": {"sha1": r["sha1"], "sha512": r["sha512"]}, "env": {"client": "required", "server": "unsupported"}, "downloads": [r["url"]], "fileSize": r["size"]})
     z.writestr("modrinth.index.json", json.dumps({"formatVersion": 1, "game": "minecraft", "versionId": VER, "name": "Autistas", "summary": "Combate Epic Fight, magia, armas, industria y aldeas vivas. Forge 1.20.1.",
                                                   "files": files, "dependencies": {"minecraft": "1.20.1", "forge": FORGE}}, indent=1))
-    z.write(ROOT / "cache/rp/autistas-manga.zip", "overrides/resourcepacks/autistas-manga.zip")
+    for f in PROPIOS: z.write(ROOT / "cache/rp" / f, "overrides/resourcepacks/" + f)
     config(z, ROOT / "client/config", "overrides/config"); z.write(ROOT / "client/options.txt", "overrides/options.txt")
 
 # Zip universal: se extrae tal cual como carpeta de juego, sin descargar nada
@@ -34,7 +35,7 @@ with zipfile.ZipFile(OUT / "Autistas-Cliente.zip", "w", zipfile.ZIP_DEFLATED) as
     for m in lock:
         if m["side"] != "server" and m["file"] not in extra: z.write(ROOT / "cache" / m["file"], "mods/" + m["file"])
     for n, p in extra.items(): z.write(p, "mods/" + n)
-    for f in [r["file"] for r in rp] + ["autistas-manga.zip"]: z.write(ROOT / "cache/rp" / f, "resourcepacks/" + f)
+    for f in [r["file"] for r in rp] + PROPIOS: z.write(ROOT / "cache/rp" / f, "resourcepacks/" + f)
     config(z, ROOT / "client/config", "config"); z.write(ROOT / "client/options.txt", "options.txt"); z.write(ROOT / "README.md", "LEEME.md")
     z.write(ROOT / f"cache/forge-1.20.1-{FORGE}-installer.jar", f"forge-1.20.1-{FORGE}-installer.jar")
 

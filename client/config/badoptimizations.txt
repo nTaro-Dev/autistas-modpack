@@ -37,7 +37,7 @@ enable_toast_optimizations: true
 # Whether the result of getSkyAngle should be cached
 # for the entire frame during rendering.
 # Has no effect in later Minecraft versions as the sky angle was made data-driven.
-enable_sky_angle_caching_in_worldrenderer: true
+enable_sky_angle_caching_in_worldrenderer: false
 # Whether entity renderers should be stored directly in EntityType instead of a HashMap.
 # If your entity-adding mod crashes with BadOptimizations, try disabling this first.
 enable_entity_renderer_caching: true

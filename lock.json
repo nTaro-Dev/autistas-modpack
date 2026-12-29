@@ -1,5 +1,46 @@
 [
  {
+  "key": "mr:2cMuAZAp",
+  "slug": "alexs-mobs",
+  "title": "Alex's Mobs",
+  "version": "1.22.9",
+  "channel": "release",
+  "date": "2024-09-06",
+  "file": "alexsmobs-1.22.9.jar",
+  "url": "https://cdn.modrinth.com/data/2cMuAZAp/versions/XoIASRVU/alexsmobs-1.22.9.jar",
+  "sha1": "dbf93d2f1da19e16739e91e8ea0fc6f4bc2f228f",
+  "sha512": "b50280057926d750f9ffbf6a8df36deb37529356895f6bf59f25d272ecf69afccec65ec1a5c3a8bfad24f9475c15b93c5ec4666447b1fce26a90c41445bbfb04",
+  "size": 26350793,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:jJfV67b1"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:DuiEs193",
+  "slug": "alexs-mobs-naturalist-compat",
+  "title": "Alex's Mobs - Naturalist Compat",
+  "version": "1.3.0",
+  "channel": "release",
+  "date": "2025-08-22",
+  "file": "Compat_AlexsMobs-Naturalist.jar",
+  "url": "https://cdn.modrinth.com/data/DuiEs193/versions/67ALlBho/Compat_AlexsMobs-Naturalist.jar",
+  "sha1": "b94eb0e5e73b41dea689b75fe17018c96628c649",
+  "sha512": "76f014fea734855cee2d235e9605395964a08b362edbef7a02d5003a3b5acdbc49323fdd22dddc84d125133a91fb24d26941fdd1eb602ddc6a188ec2143f5597",
+  "size": 107423,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:F8BQNPWX",
+   "mr:2cMuAZAp"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:fM515JnW",
   "slug": "ambientsounds",
   "title": "AmbientSounds",
@@ -164,6 +205,24 @@
   "why": "lista"
  },
  {
+  "key": "mr:jJfV67b1",
+  "slug": "citadel",
+  "title": "Citadel",
+  "version": "2.6.3",
+  "channel": "release",
+  "date": "2026-01-17",
+  "file": "citadel-2.6.3-1.20.1.jar",
+  "url": "https://cdn.modrinth.com/data/jJfV67b1/versions/lTAAe4sZ/citadel-2.6.3-1.20.1.jar",
+  "sha1": "fb0b1fa96ce28e4be77b38ad95d83c3da7ec8316",
+  "sha512": "42e3fa0ddefb1ebdbba4242d81caede834cd0bbd96e4e90b12b2157a5b07c68b625f64046de1f9e1ad4d6056d3536e17207be5f4b24960582052d713b13f22c0",
+  "size": 3185275,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "alexs-mobs"
+ },
+ {
   "key": "mr:Wnxd13zP",
   "slug": "clumps",
   "title": "Clumps",
@@ -220,6 +279,24 @@
   "why": "lista"
  },
  {
+  "key": "mr:61PI8Hzj",
+  "slug": "cosy-critters",
+  "title": "Cosy Critters & Creepy Crawlies",
+  "version": "v0.3.3+1.20.1-forge",
+  "channel": "release",
+  "date": "2026-07-07",
+  "file": "cosycritters-0.3.3+1.20.1-forge.jar",
+  "url": "https://cdn.modrinth.com/data/61PI8Hzj/versions/FXIs1tHj/cosycritters-0.3.3%2B1.20.1-forge.jar",
+  "sha1": "26db309a19862fd1923288392973f3a893afe1b3",
+  "sha512": "c99d79fb9005071c0b1bb56e74cf870857a5f41a74400e4ba6dede791aab2e4d2904318b37e03c930a0fd493115d8bff3eb346e0667111e8c8dd864c54931d1c",
+  "size": 733891,
+  "client": "required",
+  "server": "unsupported",
+  "deps": [],
+  "side": "client",
+  "why": "lista"
+ },
+ {
   "key": "mr:LNytGWDc",
   "slug": "create",
   "title": "Create",
@@ -234,6 +311,26 @@
   "client": "optional",
   "server": "required",
   "deps": [],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:FTeXqI9v",
+  "slug": "create-new-age",
+  "title": "Create: New Age",
+  "version": "1.2.0+mc1.20.1",
+  "channel": "release",
+  "date": "2026-06-08",
+  "file": "create-new-age-1.2.0+forge-mc1.20.1.jar",
+  "url": "https://cdn.modrinth.com/data/FTeXqI9v/versions/7vnwbouk/create-new-age-1.2.0%2Bforge-mc1.20.1.jar",
+  "sha1": "d84322b22219888a55ad0520150ad3ef784d208a",
+  "sha512": "2a24913624febc797275654dd31a6ef0aeb63da71d243b5ab9c58b7fc8e51455f24645bed87ec430bd166c69e23df044dcfcf5fc2bde1d8b7c1c3206724a7a07",
+  "size": 1206077,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:LNytGWDc"
+  ],
   "side": "both",
   "why": "lista"
  },
@@ -316,6 +413,28 @@
   "why": "towns-and-towers"
  },
  {
+  "key": "mr:Yd4wb5wZ",
+  "slug": "critters-and-companions",
+  "title": "Critters and Companions",
+  "version": "2.7.2",
+  "channel": "release",
+  "date": "2026-12-09",
+  "file": "crittersandcompanions-forge-1.20.1-2.7.2.jar",
+  "url": "https://cdn.modrinth.com/data/Yd4wb5wZ/versions/fGklnhZz/crittersandcompanions-forge-1.20.1-2.7.2.jar",
+  "sha1": "1b9f60ab992604f2751442fd0fb248419b3a2bab",
+  "sha512": "864204e07a07e501ef75de7fb3f8054c08920ba39fd3088b0f906fa266e43fb3a64b6671c530fc2c1c1118de74b62496ec691b16b3d07c2bb6a816cf8487b00e",
+  "size": 2113043,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:1eAoo2KR",
+   "mr:lhGA9TYQ",
+   "mr:8BmcQJ2H"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:vvuO3ImH",
   "slug": "curios",
   "title": "Curios API",
@@ -388,6 +507,24 @@
   "server": "unsupported",
   "deps": [],
   "side": "client",
+  "why": "lista"
+ },
+ {
+  "key": "mr:hi2dSXTu",
+  "slug": "elevatormod",
+  "title": "ElevatorMod",
+  "version": "1.20.1-1.9.2-forge",
+  "channel": "release",
+  "date": "2026-11-15",
+  "file": "elevatorid-1.20.1-1.9.2-forge.jar",
+  "url": "https://cdn.modrinth.com/data/hi2dSXTu/versions/4cGzS2MW/elevatorid-1.20.1-1.9.2-forge.jar",
+  "sha1": "5d7a852c1cd78ad1559c64137ac067961ebfa711",
+  "sha512": "26638422437c7e96ff3bacefed98aebba88971320f1c00c96b88921f6558b6d7fdda416257ea5a271ad219005f25f40e319aa6bb8b9deb290c213680513a5461",
+  "size": 187858,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
   "why": "lista"
  },
  {
@@ -619,6 +756,48 @@
   "why": "lista"
  },
  {
+  "key": "mr:BzOTnuqM",
+  "slug": "fish-of-thieves",
+  "title": "Fish of Thieves",
+  "version": "3.4.3-forge",
+  "channel": "release",
+  "date": "2026-12-26",
+  "file": "fish_of_thieves-mc1.20.1-v3.4.3-forge.jar",
+  "url": "https://cdn.modrinth.com/data/BzOTnuqM/versions/dD0W8QbV/fish_of_thieves-mc1.20.1-v3.4.3-forge.jar",
+  "sha1": "57d37f653724e6d311ada8719ecd30ab120bf444",
+  "sha512": "8f0b5705b7bfe9b0795c1a6cfb592d8e6eecde2ddc5a4ff6d0a835898777ac851bffc7c4595b8bf73a9421a24425b4c5b12eae3f4b215bde297c6c665864a0d0",
+  "size": 2437331,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:1eAoo2KR"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:WpXfePbg",
+  "slug": "fowlplay",
+  "title": "Fowl Play",
+  "version": "1.2.4+1.20.1-forge",
+  "channel": "release",
+  "date": "2026-11-24",
+  "file": "fowlplay-1.2.4+1.20.1-forge.jar",
+  "url": "https://cdn.modrinth.com/data/WpXfePbg/versions/IPhUUVmH/fowlplay-1.2.4%2B1.20.1-forge.jar",
+  "sha1": "e6167e2e3e2ee01542ef3f1bac52561b0b7aa3f4",
+  "sha512": "33fd71fcee740b05dbc7c2a697ef286ea883f39bf1c1300b787f5b34598d85d6dfa5ef6aa7c77881f5ed4129af60b2aac99e84726e7cddf25acd015c2480d5f6",
+  "size": 3297468,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:PuyPazRT",
+   "mr:1eAoo2KR",
+   "mr:lhGA9TYQ"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:BOCJKD49",
   "slug": "friends-and-foes-forge",
   "title": "Friends&Foes (Forge/NeoForge)",
@@ -690,6 +869,24 @@
   "server": "unsupported",
   "deps": [],
   "side": "client",
+  "why": "lista"
+ },
+ {
+  "key": "mr:x3HZvrj6",
+  "slug": "immersive-aircraft",
+  "title": "Immersive Aircraft",
+  "version": "1.5.0+1.20.1",
+  "channel": "release",
+  "date": "2026-09-12",
+  "file": "immersive_aircraft-1.5.0+1.20.1-forge.jar",
+  "url": "https://cdn.modrinth.com/data/x3HZvrj6/versions/aDUlOdzA/immersive_aircraft-1.5.0%2B1.20.1-forge.jar",
+  "sha1": "dceb59fc5dbfa30625bfa56256480708e0c58419",
+  "sha512": "3c51cc0e056543226c6768117f88201921613df044bb344527855e368573e5f23a88bca890ea10a236f372fca8fdf5c8424d972e57d699134474b6e3f601cc13",
+  "size": 2441036,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
   "why": "lista"
  },
  {
@@ -865,6 +1062,26 @@
   "client": "optional",
   "server": "optional",
   "deps": [],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:AAiRU4aQ",
+  "slug": "lets-do-wildernature",
+  "title": "[Let's Do] WilderNature",
+  "version": "1.0.6",
+  "channel": "release",
+  "date": "2025-08-06",
+  "file": "letsdo-wildernature-forge-1.0.6.jar",
+  "url": "https://cdn.modrinth.com/data/AAiRU4aQ/versions/MOt4yaRr/letsdo-wildernature-forge-1.0.6.jar",
+  "sha1": "815dee091892877bfdbb11b330ea2a304937b779",
+  "sha512": "046baf2c02decb38ddd3158c2a73b5caa3f27f7c6a971be2d7265e3b797e3d4494e7d29a03bc851dce7aae43366505ebca37faed5e193896d4c9bbc607307339",
+  "size": 2102995,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:lhGA9TYQ"
+  ],
   "side": "both",
   "why": "lista"
  },
@@ -1153,6 +1370,27 @@
   "why": "lista"
  },
  {
+  "key": "mr:NfOLe8St",
+  "slug": "official-epic-x-parcool",
+  "title": "[Official] Epic ParCool",
+  "version": "20.13.0-mc1.20.1-forge",
+  "channel": "release",
+  "date": "2026-12-24",
+  "file": "epic-parcool-20.13.0-mc1.20.1-forge.jar",
+  "url": "https://cdn.modrinth.com/data/NfOLe8St/versions/Habl9AFh/epic-parcool-20.13.0-mc1.20.1-forge.jar",
+  "sha1": "853fbc1a61a17634fef2412d9e6a21aad31eb3fd",
+  "sha512": "b0fa3acaf42f7b51ce5d9b376dc5553777c3662a1d149109b1a8b105bd17c43a78560bfb9550452438f4a10ea2a2512dc8d4695c531a072d007f9f3c727a8f33",
+  "size": 422156,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:Fsvx2bdR",
+   "mr:vu3NZ5Ma"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:c7m1mi73",
   "slug": "packet-fixer",
   "title": "Packet Fixer",
@@ -1207,6 +1445,24 @@
   "deps": [
    "mr:mEEGbEIu"
   ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:Fsvx2bdR",
+  "slug": "parcool",
+  "title": "ParCool!",
+  "version": "1.20.1-4.0.2.0",
+  "channel": "release",
+  "date": "2026-11-03",
+  "file": "ParCool-1.20.1-4.0.2.0.jar",
+  "url": "https://cdn.modrinth.com/data/Fsvx2bdR/versions/MaD724Ko/ParCool-1.20.1-4.0.2.0.jar",
+  "sha1": "41c6c1942042076368661fdae8aa6a64641563f5",
+  "sha512": "fd402857bd8b134228b47f5661045265b21df2a814d37192d4e7701668d9779e821dbab53775646e594ab09133bdea956b44b20b09ddcba64a0a09a215d2d4ab",
+  "size": 1286966,
+  "client": "required",
+  "server": "required",
+  "deps": [],
   "side": "both",
   "why": "lista"
  },
@@ -1488,6 +1744,24 @@
   ],
   "side": "both",
   "why": "lista"
+ },
+ {
+  "key": "mr:PuyPazRT",
+  "slug": "smartbrainlib",
+  "title": "SmartBrainLib",
+  "version": "1.15",
+  "channel": "release",
+  "date": "2024-08-23",
+  "file": "SmartBrainLib-forge-1.20.1-1.15.jar",
+  "url": "https://cdn.modrinth.com/data/PuyPazRT/versions/YkeJNm33/SmartBrainLib-forge-1.20.1-1.15.jar",
+  "sha1": "366e0f0c7ca746fee327392d3569b31aefd34b5a",
+  "sha512": "51754d743b86bf89da5c15a1c2b733f4b3713bf2aa7e6bd4d920cd36bc7923f2de316903fbe0d675a37f848929508c0e418dec1ecf7e87342f547fe32e75f8f4",
+  "size": 362339,
+  "client": "unsupported",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "fowlplay"
  },
  {
   "key": "mr:l6YH9Als",
@@ -1846,6 +2120,24 @@
   "deps": [],
   "side": "client",
   "why": "lista"
+ },
+ {
+  "key": "mr:1eAoo2KR",
+  "slug": "yacl",
+  "title": "YetAnotherConfigLib (YACL)",
+  "version": "3.6.6+1.20.1-forge",
+  "channel": "release",
+  "date": "2025-03-23",
+  "file": "yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar",
+  "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/sCWgXDYQ/yet_another_config_lib_v3-3.6.6%2B1.20.1-forge.jar",
+  "sha1": "644731e321c53a35a0b3177a3cc6347fe38002f4",
+  "sha512": "7fdd923ae94c1ada9bf0524f21cdfbb4f870ea93b26d02f369829585892fc5a2f61e60f43a6686ee611ff11bde8f123f178279e2de453c8fb320264153a0e8d9",
+  "size": 1105891,
+  "client": "optional",
+  "server": "optional",
+  "deps": [],
+  "side": "both",
+  "why": "critters-and-companions"
  },
  {
   "key": "mr:Ua7DFN59",

@@ -42,7 +42,7 @@ ao:true
 prioritizeChunkUpdates:0
 biomeBlendRadius:1
 renderClouds:"fast"
-resourcePacks:["vanilla", "mod_resources", "file/fast-better-grass.zip", "file/3d-default.zip", "file/low-on-fire.zip", "file/epic-fight-plus-better-trails.zip", "file/ef-plus-pierced-animations.zip", "file/autistas-manga.zip"]
+resourcePacks:["vanilla", "mod_resources", "file/fast-better-grass.zip", "file/3d-default.zip", "file/low-on-fire.zip", "file/epic-fight-plus-better-trails.zip", "file/ef-plus-pierced-animations.zip", "file/autistas-3d.zip", "file/autistas-manga.zip"]
 incompatibleResourcePacks:[]
 lastServer:
 lang:es_es
@@ -314,3 +314,13 @@ key_quark.keybind.lock_rotation:key.keyboard.home
 key_quark.keybind.change_hotbar:key.keyboard.end
 key_quark.keybind.camera_mode:key.keyboard.unknown
 key_quark.keybind.variant_selector:key.keyboard.unknown
+key_key.parcool.fast_move:key.keyboard.left.control
+key_key.parcool.dodge:key.keyboard.left.alt
+key_key.parcool.breakfall:key.keyboard.left.alt
+key_key.parcool.horizontal_wall_run:key.keyboard.left.alt
+key_key.parcool.crawl:key.keyboard.x
+key_key.parcool.hide_in_block:key.keyboard.x
+key_key.parcool.open_setting_skilltree:key.keyboard.delete
+key_key.parcool.enable:key.keyboard.unknown
+key_key.immersive_aircraft.dismount:key.keyboard.backspace
+key_key.immersive_aircraft.boost:key.keyboard.left.control
