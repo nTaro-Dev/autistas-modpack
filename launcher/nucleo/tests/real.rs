@@ -61,10 +61,10 @@ async fn arranca() {
     let (rutas, red, avisar) = (rutas(), Red::nueva().unwrap(), avisar());
     let e = Estado::cargar(&rutas).expect("ejecuta antes la prueba «actualiza»");
     let t = Instant::now();
-    let inst = minecraft::preparar(&rutas, &red, &e.minecraft, &e.forge, false, false, &avisar).await.unwrap();
+    let inst = minecraft::preparar(&rutas, &red, &e.minecraft, &e.forge, false, &avisar).await.unwrap();
     println!("{} listo en {:?}", inst.id, t.elapsed());
     let t = Instant::now();
-    minecraft::preparar(&rutas, &red, &e.minecraft, &e.forge, false, false, &avisar).await.unwrap();
+    minecraft::preparar(&rutas, &red, &e.minecraft, &e.forge, false, &avisar).await.unwrap();
     println!("comprobarlo otra vez: {:?}", t.elapsed());
 
     let sesion = lanzar::Sesion { nombre: "Prueba".into(), uuid: "0".repeat(32), token: "0".into() };

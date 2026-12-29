@@ -1,9 +1,9 @@
 //! Actualización de la carpeta de juego: compara por hash, baja solo lo que cambió y conserva lo del jugador.
 use crate::github::Publicacion;
 use crate::opciones::fusionar;
-use crate::paquete::{leer, Origen, Paquete, Pieza};
-use crate::red::{sha1_de, Archivo, Hash, Red};
-use crate::rutas::{escribir, guardar_json, leer_json, renombrar, Rutas};
+use crate::paquete::{leer, texto_incluido, Origen, Paquete, Pieza};
+use crate::red::{sha1_de, sha1_lector, Archivo, Hash, Red};
+use crate::rutas::{escribir, guardar_json, leer_json, renombrar, volcar, Rutas};
 use crate::{aviso, Avisar};
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
@@ -73,9 +73,9 @@ struct Plan {
     opciones: Option<String>,
 }
 
-fn sha1_archivo(ruta: &Path) -> Option<String> { fs::read(ruta).ok().map(|d| sha1_de(&d)) }
+fn sha1_archivo(ruta: &Path) -> Option<String> { sha1_lector(fs::File::open(ruta).ok()?).ok() }
 
-fn planear(instancia: &Path, estado: &Estado, base_opciones: Option<&str>, paquete: &Paquete) -> Plan {
+fn planear(instancia: &Path, estado: &Estado, base_opciones: Option<&str>, paquete: &Paquete) -> Result<Plan> {
     let mut plan = Plan::default();
     for (ruta, pieza) in &paquete.piezas {
         let disco = sha1_archivo(&instancia.join(ruta));
@@ -83,7 +83,7 @@ fn planear(instancia: &Path, estado: &Estado, base_opciones: Option<&str>, paque
         if disco.as_ref() == Some(&pieza.sha1) { continue; }
         if ruta == OPCIONES && disco.is_some() {
             if let (Origen::Incluido(nuevo), Ok(usuario)) = (&pieza.origen, fs::read_to_string(instancia.join(ruta))) {
-                let texto = fusionar(base_opciones, &String::from_utf8_lossy(nuevo), &usuario);
+                let texto = fusionar(base_opciones, &texto_incluido(&mut paquete.abrir()?, nuevo)?, &usuario);
                 if texto != usuario { plan.opciones = Some(texto); }
                 continue;
             }
@@ -102,7 +102,7 @@ fn planear(instancia: &Path, estado: &Estado, base_opciones: Option<&str>, paque
             _ => {}
         }
     }
-    plan
+    Ok(plan)
 }
 
 fn resumir(estado: &Estado, paquete: &Paquete, plan: &Plan) -> Resumen {
@@ -140,10 +140,11 @@ fn aplicar(instancia: &Path, respaldo: &Path, bajados: &Path, paquete: &Paquete,
     comprobar_libres(instancia, plan)?;
     for r in &plan.respaldar { mover(&instancia.join(r), &respaldo.join(r)).with_context(|| format!("No se pudo guardar una copia de {r}"))?; }
     for r in &plan.borrar { fs::remove_file(instancia.join(r)).with_context(|| format!("No se pudo borrar {r}"))?; }
+    let mut zip = paquete.abrir()?;
     for r in &plan.escribir {
         let (pieza, destino) = (&paquete.piezas[r], instancia.join(r));
         match &pieza.origen {
-            Origen::Incluido(d) => escribir(&destino, d)?,
+            Origen::Incluido(n) => volcar(&destino, &mut zip.by_name(n)?)?,
             Origen::Descarga { .. } => mover(&bajados.join(&pieza.sha1), &destino).with_context(|| format!("No se pudo instalar {r}"))?,
         }
     }
@@ -182,7 +183,7 @@ async fn instalar(rutas: &Rutas, red: &Red, etiqueta: &str, huella: &str, avisar
         let (mrpack, instancia, estado, base) = (mrpack.clone(), instancia.clone(), estado.clone(), fs::read_to_string(rutas.opciones_base()).ok());
         tokio::task::spawn_blocking(move || -> Result<_> {
             let p = leer(&mrpack)?;
-            let plan = planear(&instancia, &estado, base.as_deref(), &p);
+            let plan = planear(&instancia, &estado, base.as_deref(), &p)?;
             Ok((p, plan))
         }).await??
     };
@@ -206,7 +207,7 @@ async fn instalar(rutas: &Rutas, red: &Red, etiqueta: &str, huella: &str, avisar
     tokio::task::spawn_blocking(move || -> Result<()> {
         let sello = humantime::format_rfc3339_seconds(std::time::SystemTime::now()).to_string().replace(':', "-");
         aplicar(&instancia, &rutas.respaldos().join(sello), &bajados, &paquete, &plan)?;
-        if let Some(Pieza { origen: Origen::Incluido(d), .. }) = paquete.piezas.get(OPCIONES) { escribir(&rutas.opciones_base(), d)?; }
+        if let Some(Pieza { origen: Origen::Incluido(n), .. }) = paquete.piezas.get(OPCIONES) { volcar(&rutas.opciones_base(), &mut paquete.abrir()?.by_name(n)?)?; }
         guardar_json(&rutas.estado(), &nuevo)?;
         let _ = fs::remove_dir_all(&bajados);
         borrar_otros_mrpack(&mrpack);

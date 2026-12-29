@@ -1,235 +1,343 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-//! Ventana del launcher: conecta la interfaz (`ui/`) con el núcleo.
+#![allow(clippy::too_many_arguments, clippy::type_complexity)]
+//! Launcher del modpack Autistas: ventana nativa, sin navegador, que solo gasta CPU cuando algo cambia.
+mod escena;
+mod imagen;
+mod lienzo;
+mod marcado;
+mod motor;
+mod pantalla;
+mod sistema;
+
+use lienzo::Lienzo;
+use motor::{Evento, Motor, Titular};
 use nucleo::ajustes::{ram_max, Ajustes, RAM_MIN};
-use nucleo::cuenta::{id_aplicacion, Cuenta, Entrada};
-use nucleo::github::{self, Novedades};
-use nucleo::red::Red;
+use nucleo::cuenta::Cuenta;
 use nucleo::rutas::Rutas;
-use nucleo::sincronizar::{mods_propios, reponer, sincronizar, Estado, Resumen};
-use nucleo::{aviso, lanzar, minecraft, oficial, Avisar};
-use serde::Serialize;
-use serde_json::{json, Value};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, SystemTime};
-use tauri::{AppHandle, Emitter, Manager, State};
+use nucleo::sincronizar::{mods_propios, Estado as Instalacion};
+use nucleo::Progreso;
+use pantalla::{Accion, Estado, Instalado, Vista, FONDO, H, W};
+use std::num::NonZeroU32;
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+use winit::application::ApplicationHandler;
+use winit::dpi::{PhysicalPosition, PhysicalSize};
+use winit::event::{ElementState, MouseButton, MouseScrollDelta, StartCause, WindowEvent};
+use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
+use winit::keyboard::{Key, ModifiersState, NamedKey};
+use winit::window::{CursorIcon, Window, WindowId};
+
+type Superficie = softbuffer::Surface<Rc<Window>, Rc<Window>>;
 
 struct App {
     rutas: Rutas,
-    red: Red,
-    novedades: Mutex<Option<Novedades>>,
-    /// Trabajo en curso (instalar, reparar, jugar): solo uno a la vez.
-    trabajo: Mutex<Option<tauri::async_runtime::JoinHandle<()>>>,
-    entrada: Mutex<Option<tauri::async_runtime::JoinHandle<()>>>,
-    jugando: AtomicBool,
-    informe: Mutex<Option<std::path::PathBuf>>,
+    motor: Motor,
+    e: Estado,
+    ventana: Option<Rc<Window>>,
+    superficie: Option<Superficie>,
+    /// Dibujo de la izquierda, su ancho y el tamaño de ventana para el que se hizo.
+    fondo: (Vec<u32>, usize, PhysicalSize<u32>),
+    raton: (f32, f32),
+    apretado: Option<Accion>,
+    teclas: ModifiersState,
 }
-type Compartida<'a> = State<'a, Arc<App>>;
-type Respuesta<T> = Result<T, String>;
-
-fn texto(e: anyhow::Error) -> String {
-    // La causa técnica va detrás del mensaje principal, sin repetirla.
-    let mut partes: Vec<String> = vec![];
-    for c in e.chain().map(|c| c.to_string()) { if !partes.iter().any(|p| p.contains(&c)) { partes.push(c); } }
-    partes.join(": ")
-}
-
-fn cuenta(app: &App) -> Value { Cuenta::cargar(&app.rutas).map_or(Value::Null, |c| json!({"nombre": c.nombre, "piel": c.piel})) }
 
 impl App {
-    fn directo(&self, a: &Ajustes) -> bool { id_aplicacion().is_some() && !a.usar_oficial }
-
-    fn instalado(&self) -> Value {
-        Estado::cargar(&self.rutas).map_or(Value::Null, |e| json!({"version": e.version, "etiqueta": e.etiqueta, "huella": e.huella, "propios": mods_propios(&self.rutas, &e)}))
+    fn leer_instalado(&mut self) {
+        self.e.instalado = Instalacion::cargar(&self.rutas).map(|i| Instalado { propios: mods_propios(&self.rutas, &i).len(), version: i.version, huella: i.huella });
     }
 
-    async fn preparar(&self, e: &Estado, a: &Ajustes, a_fondo: bool, avisar: &Avisar) -> anyhow::Result<minecraft::Instalacion> {
-        minecraft::preparar(&self.rutas, &self.red, &e.minecraft, &e.forge, !self.directo(a), a_fondo, avisar).await
+    fn repintar(&self) { if let Some(v) = &self.ventana { v.request_redraw(); } }
+
+    /// Suelta la memoria de la ventana mientras no se ve. Al restaurarla se vuelve a dibujar.
+    fn liberar(&mut self) {
+        self.superficie = None;
+        self.fondo = Default::default();
+        sistema::soltar_memoria();
     }
 
-    async fn actualizar(&self, reparar: bool, avisar: &Avisar) -> anyhow::Result<Resumen> {
-        let pack = self.novedades.lock().unwrap().as_ref().map(|n| n.pack.clone());
-        let anterior = Estado::cargar(&self.rutas);
-        let resumen = match (&anterior, pack) {
-            // Reparar mantiene la versión instalada; si ya no está su .mrpack, se usa la última publicada.
-            (Some(e), pack) if reparar => match (reponer(&self.rutas, &self.red, e, avisar).await, pack) {
-                (Err(_), Some(p)) => sincronizar(&self.rutas, &self.red, &p, avisar).await?,
-                (r, _) => r?,
+    fn pintar(&mut self) -> Option<()> {
+        let v = self.ventana.clone()?;
+        let t = v.inner_size();
+        let (w, h) = (t.width as usize, t.height as usize);
+        let (nw, nh) = (NonZeroU32::new(t.width)?, NonZeroU32::new(t.height)?);
+        if v.is_minimized() == Some(true) { return None; }
+        let escala = w as f32 / W;
+        if self.fondo.2 != t {
+            let fw = ((FONDO * escala).ceil() as usize).min(w);
+            let mut px = vec![0; fw * h];
+            escena::pintar(&mut Lienzo::nuevo(&mut px, fw, h, escala), W, H, 395.0);
+            self.fondo = (px, fw, t);
+        }
+        if self.superficie.is_none() { self.superficie = Some(Superficie::new(&softbuffer::Context::new(v.clone()).ok()?, v.clone()).ok()?); }
+        let s = self.superficie.as_mut()?;
+        s.resize(nw, nh).ok()?;
+        let mut b = s.buffer_mut().ok()?;
+        pantalla::pintar(&mut self.e, &mut b, w, h, &self.fondo.0, self.fondo.1);
+        v.pre_present_notify();
+        b.present().ok()
+    }
+
+    fn bajo_raton(&self) -> Option<Accion> {
+        let (x, y) = self.raton;
+        self.e.zonas.iter().rev().find(|z| x >= z.caja[0] && x < z.caja[2] && y >= z.caja[1] && y < z.caja[3]).map(|z| z.accion.clone())
+    }
+
+    fn gritar(&mut self, t: String, a: Option<(&'static str, Accion)>) { self.e.error = Some((t, a)); }
+
+    fn abrir(&mut self, destino: impl AsRef<std::ffi::OsStr>) { if let Err(e) = open::that_detached(destino) { self.gritar(format!("No se pudo abrir: {e}"), None); } }
+
+    fn hacer(&mut self, bucle: &ActiveEventLoop, a: Accion) {
+        match a {
+            Accion::Entrar => {
+                self.e.error = None;
+                self.e.comprobando = true;
+                self.motor.entrar();
+            }
+            Accion::CancelarEntrada => {
+                self.motor.cancelar_entrada();
+                self.e.esperando = None;
+                self.e.ver(Vista::Novedades);
+            }
+            Accion::Comprobar => if let Some(Titular::SinJuego(p) | Titular::SinNombre(p)) = &self.e.titular {
+                self.motor.comprobar(p.clone());
+                (self.e.comprobando, self.e.error) = (true, None);
             },
-            (_, Some(p)) => sincronizar(&self.rutas, &self.red, &p, avisar).await?,
-            _ => anyhow::bail!("No hay conexión con GitHub. Revisa tu internet y vuelve a intentarlo"),
-        };
-        let e = Estado::cargar(&self.rutas).ok_or_else(|| anyhow::anyhow!("No se pudo guardar la instalación"))?;
-        self.preparar(&e, &Ajustes::cargar(&self.rutas), reparar, avisar).await?;
-        Ok(resumen)
+            Accion::Salir => {
+                Cuenta::borrar(&self.rutas);
+                (self.e.titular, self.e.cara) = (None, None);
+                self.e.ver(Vista::Novedades);
+            }
+            Accion::Hacer(t) => {
+                (self.e.error, self.e.medida, self.e.resumen) = (None, None, None);
+                self.e.ocupado = Some(Progreso { fase: "Preparando".into(), ..Default::default() });
+                self.motor.trabajar(t, self.e.nov.as_ref().map(|n| n.pack.clone()), self.e.ajustes.ram_mb);
+            }
+            Accion::Cancelar => {
+                self.motor.cancelar();
+                self.e.ocupado = None;
+                self.leer_instalado();
+            }
+            Accion::Buscar => {
+                self.e.sin_red = None;
+                self.motor.buscar();
+            }
+            Accion::Ver(v) => self.e.ver(v),
+            Accion::Carpeta(c) => {
+                let ruta = if c == "respaldos" { self.rutas.respaldos() } else { self.rutas.instancia().join(c) };
+                let _ = std::fs::create_dir_all(&ruta);
+                self.abrir(ruta);
+            }
+            Accion::Informe => if let Some(r) = self.e.informe.clone() { self.abrir(r) },
+            Accion::Web(u) => self.abrir(u),
+            Accion::Ram => {}
+            Accion::Minimizar => if let Some(v) = &self.ventana { v.set_minimized(true) },
+            Accion::Cerrar => bucle.exit(),
+        }
+        self.repintar();
     }
 
-    async fn jugar(self: &Arc<Self>, ventana: &AppHandle, avisar: &Avisar) -> anyhow::Result<()> {
-        let (e, a) = (Estado::cargar(&self.rutas).ok_or_else(|| anyhow::anyhow!("Primero instala el modpack"))?, Ajustes::cargar(&self.rutas));
-        let sesion = match (self.directo(&a), id_aplicacion()) {
-            (true, Some(cliente)) => {
-                aviso(avisar, "Comprobando tu cuenta", "");
-                Some(Entrada { red: &self.red, servicios: Default::default(), cliente }.sesion(&self.rutas).await?)
+    fn mover_raton(&mut self) {
+        if self.apretado == Some(Accion::Ram) { self.e.fijar_ram(self.raton.0); }
+        let a = self.bajo_raton();
+        if a != self.e.encima {
+            if let Some(v) = &self.ventana { v.set_cursor(if a.is_some() { CursorIcon::Pointer } else { CursorIcon::Default }); }
+            self.e.encima = a;
+        } else if self.apretado != Some(Accion::Ram) { return; }
+        self.repintar();
+    }
+
+    fn tecla(&mut self, bucle: &ActiveEventLoop, k: Key) {
+        let n = self.e.zonas.len();
+        let con_foco = self.e.foco.and_then(|f| self.e.zonas.get(f)).map(|z| z.accion.clone());
+        let mut bajar = |d: f32| self.e.bajado = (self.e.bajado + d).clamp(0.0, self.e.tope_bajado);
+        match k.as_ref() {
+            Key::Named(NamedKey::Tab) if n > 0 => self.e.foco = Some(match self.e.foco { None => 0, Some(f) if self.teclas.shift_key() => (f + n - 1) % n, Some(f) => (f + 1) % n }),
+            Key::Named(NamedKey::Enter | NamedKey::Space) => if let Some(a) = con_foco { self.hacer(bucle, a) },
+            Key::Named(t @ (NamedKey::ArrowLeft | NamedKey::ArrowRight)) if con_foco == Some(Accion::Ram) => {
+                let r = &mut self.e.ajustes.ram_mb;
+                *r = if t == NamedKey::ArrowLeft { *r - 512.min(*r - RAM_MIN) } else { (*r + 512).min(self.e.ram_max) };
+                let _ = self.e.ajustes.guardar(&self.rutas);
             }
-            _ => None,
-        };
-        if !e.intacto(&self.rutas.instancia()) { reponer(&self.rutas, &self.red, &e, avisar).await?; }
-        let inst = self.preparar(&e, &a, false, avisar).await?;
-        let Some(sesion) = sesion else {
-            aviso(avisar, "Preparando el launcher oficial", "");
-            let carpeta = oficial::carpeta().ok_or_else(|| anyhow::anyhow!("No se encontró la carpeta de Minecraft"))?;
-            oficial::instalar(&self.rutas, &carpeta, &inst, a.ram_mb, &icono())?;
-            oficial::abrir()?;
-            let _ = ventana.emit("juego", json!({"estado": "oficial"}));
-            return Ok(());
-        };
-        aviso(avisar, "Abriendo Minecraft", "");
-        let inicio = SystemTime::now();
-        let mut hijo = lanzar::arrancar(&self.rutas, &inst, a.ram_mb, &sesion)?;
-        self.jugando.store(true, Ordering::SeqCst);
-        let _ = ventana.emit("juego", json!({"estado": "abierto"}));
-        let (app, ventana) = (self.clone(), ventana.clone());
-        tauri::async_runtime::spawn(async move {
-            // La ventana de carga de Forge tarda unos segundos en salir: hasta entonces, el launcher sigue a la vista.
-            let pronto = tokio::time::timeout(Duration::from_secs(8), hijo.wait()).await;
-            let v = ventana.get_webview_window("main");
-            if let (Err(_), true, Some(v)) = (&pronto, a.ocultar, &v) { let _ = v.hide(); }
-            let fin = match pronto { Ok(r) => r, Err(_) => hijo.wait().await };
-            app.jugando.store(false, Ordering::SeqCst);
-            let bien = fin.as_ref().is_ok_and(|c| c.success());
-            let (ruta, causa) = if bien { (None, String::new()) } else { lanzar::informe(&app.rutas, inicio) };
-            let hay = ruta.is_some();
-            *app.informe.lock().unwrap() = ruta;
-            if let Some(v) = v {
-                let _ = v.show();
-                let _ = v.set_focus();
-            }
-            let _ = ventana.emit("juego", json!({"estado": "cerrado", "bien": bien, "causa": causa, "informe": hay}));
+            Key::Named(NamedKey::ArrowDown) => bajar(48.0),
+            Key::Named(NamedKey::ArrowUp) => bajar(-48.0),
+            Key::Named(NamedKey::PageDown) => bajar(400.0),
+            Key::Named(NamedKey::PageUp) => bajar(-400.0),
+            _ => return,
+        }
+        self.repintar();
+    }
+
+    fn al_frente(&self) {
+        if let Some(v) = &self.ventana {
+            v.set_minimized(false);
+            v.focus_window();
+        }
+    }
+}
+
+impl ApplicationHandler<Evento> for App {
+    fn resumed(&mut self, bucle: &ActiveEventLoop) {
+        if self.ventana.is_some() { return; }
+        let monitor = bucle.primary_monitor().or_else(|| bucle.available_monitors().next());
+        let escala = monitor.as_ref().map_or(1.0, |m| {
+            // En pantallas pequeñas la ventana se encoge para caber.
+            let (s, t) = (m.scale_factor(), m.size());
+            s.min(t.width as f64 * 0.96 / W as f64).min(t.height as f64 * 0.9 / H as f64).max(0.5)
         });
-        Ok(())
-    }
-}
-
-/// Icono del perfil en el launcher oficial.
-fn icono() -> String {
-    use base64::Engine;
-    format!("data:image/png;base64,{}", base64::engine::general_purpose::STANDARD.encode(include_bytes!("../icons/128x128.png")))
-}
-
-#[derive(Serialize)]
-struct Inicio {
-    launcher: &'static str,
-    instalado: Value,
-    ajustes: Ajustes,
-    ram_min: u64,
-    ram_max: u64,
-    cuenta: Value,
-    /// Esta compilación permite iniciar sesión sin el launcher oficial.
-    permite_entrar: bool,
-    jugando: bool,
-}
-
-#[tauri::command]
-fn inicio(app: Compartida) -> Inicio {
-    Inicio {
-        launcher: env!("CARGO_PKG_VERSION"), instalado: app.instalado(), ajustes: Ajustes::cargar(&app.rutas), ram_min: RAM_MIN, ram_max: ram_max(),
-        cuenta: cuenta(&app), permite_entrar: id_aplicacion().is_some(), jugando: app.jugando.load(Ordering::SeqCst),
-    }
-}
-
-#[tauri::command]
-async fn buscar(app: Compartida<'_>) -> Respuesta<Novedades> {
-    let n = github::buscar(&app.red, env!("CARGO_PKG_VERSION")).await.map_err(texto)?;
-    *app.novedades.lock().unwrap() = Some(n.clone());
-    Ok(n)
-}
-
-/// `accion`: actualizar, reparar o jugar. Devuelve el resumen de cambios, o `null` si se canceló.
-#[tauri::command]
-async fn trabajar(app: Compartida<'_>, ventana: AppHandle, accion: String) -> Respuesta<Value> {
-    let (aviso_fin, fin) = tokio::sync::oneshot::channel();
-    {
-        let mut t = app.trabajo.lock().unwrap();
-        if t.as_ref().is_some_and(|t| !t.inner().is_finished()) { return Err("Ya hay un trabajo en curso".into()); }
-        if app.jugando.load(Ordering::SeqCst) { return Err("Cierra Minecraft antes de cambiar los archivos".into()); }
-        let (app, v) = (app.inner().clone(), ventana.clone());
-        *t = Some(tauri::async_runtime::spawn(async move {
-            let avisar: Avisar = Arc::new(move |p| { let _ = v.emit("progreso", p); });
-            let r = match accion.as_str() {
-                "jugar" => app.jugar(&ventana, &avisar).await.map(|_| Value::Null),
-                a => app.actualizar(a == "reparar", &avisar).await.map(|r| json!({"resumen": r, "instalado": app.instalado()})),
-            };
-            let _ = aviso_fin.send(r.map_err(texto));
-        }));
-    }
-    fin.await.unwrap_or(Ok(Value::Null))
-}
-
-#[tauri::command]
-fn cancelar(app: Compartida) {
-    if let Some(t) = app.trabajo.lock().unwrap().take() { t.abort(); }
-}
-
-#[tauri::command]
-fn guardar_ajustes(app: Compartida, ajustes: Ajustes) -> Respuesta<()> { ajustes.guardar(&app.rutas).map_err(texto) }
-
-/// Pide el código y queda esperando: el resultado llega con el evento `cuenta`.
-#[tauri::command]
-async fn entrar(app: Compartida<'_>, ventana: AppHandle) -> Respuesta<Value> {
-    let cliente = id_aplicacion().ok_or("Este launcher no permite iniciar sesión")?;
-    let app = app.inner().clone();
-    let codigo = Entrada { red: &app.red, servicios: Default::default(), cliente: cliente.clone() }.pedir_codigo().await.map_err(texto)?;
-    let datos = json!({"codigo": codigo.user_code, "pagina": codigo.verification_uri});
-    let a2 = app.clone();
-    let tarea = tauri::async_runtime::spawn(async move {
-        let e = Entrada { red: &a2.red, servicios: Default::default(), cliente };
-        let r = e.esperar(&codigo).await.and_then(|(c, _)| c.guardar(&a2.rutas));
-        let _ = ventana.emit("cuenta", match r { Ok(()) => json!({"cuenta": cuenta(&a2)}), Err(e) => json!({"error": texto(e)}) });
-        if let Some(v) = ventana.get_webview_window("main") { let _ = v.set_focus(); }
-    });
-    if let Some(t) = app.entrada.lock().unwrap().replace(tarea) { t.abort(); }
-    Ok(datos)
-}
-
-#[tauri::command]
-fn salir(app: Compartida) {
-    if let Some(t) = app.entrada.lock().unwrap().take() { t.abort(); }
-    Cuenta::borrar(&app.rutas);
-}
-
-#[tauri::command]
-fn abrir(app: Compartida, que: String) -> Respuesta<()> {
-    let juego = app.rutas.instancia();
-    let ruta = match que.as_str() {
-        "juego" => juego,
-        "mods" => juego.join("mods"),
-        "capturas" => juego.join("screenshots"),
-        "respaldos" => app.rutas.respaldos(),
-        "registros" => juego.join("logs"),
-        "informe" => app.informe.lock().unwrap().clone().ok_or("No hay informe")?,
-        url if url.starts_with("https://") => return open::that_detached(url).map_err(|e| e.to_string()),
-        _ => return Err("Destino desconocido".into()),
-    };
-    if que != "informe" { std::fs::create_dir_all(&ruta).map_err(|e| e.to_string())?; }
-    open::that_detached(ruta).map_err(|e| format!("No se pudo abrir: {e}"))
-}
-
-fn main() {
-    let app = Arc::new(App {
-        rutas: Rutas::del_usuario().expect("carpeta de datos"),
-        red: Red::nueva().expect("cliente de red"),
-        novedades: Default::default(), trabajo: Default::default(), entrada: Default::default(), jugando: Default::default(), informe: Default::default(),
-    });
-    tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|a, _, _| {
-            if let Some(v) = a.get_webview_window("main") {
-                let _ = v.show();
-                let _ = v.unminimize();
-                let _ = v.set_focus();
+        let t = PhysicalSize::new((W as f64 * escala) as u32, (H as f64 * escala) as u32);
+        let mut a = Window::default_attributes().with_title(sistema::TITULO).with_inner_size(t).with_resizable(false).with_decorations(false);
+        if let Some(m) = monitor {
+            let (p, s) = (m.position(), m.size());
+            a = a.with_position(PhysicalPosition::new(p.x + (s.width.saturating_sub(t.width) / 2) as i32, p.y + (s.height.saturating_sub(t.height) / 2) as i32));
+        }
+        #[cfg(windows)]
+        {
+            use winit::platform::windows::{IconExtWindows, WindowAttributesExtWindows};
+            let icono = winit::window::Icon::from_resource(1, None).ok();
+            a = a.with_undecorated_shadow(true).with_window_icon(icono.clone()).with_taskbar_icon(icono);
+        }
+        match bucle.create_window(a) {
+            Ok(v) => self.ventana = Some(Rc::new(v)),
+            Err(e) => {
+                eprintln!("No se pudo abrir la ventana: {e}");
+                return bucle.exit();
             }
-        }))
-        .manage(app)
-        .invoke_handler(tauri::generate_handler![inicio, buscar, trabajar, cancelar, guardar_ajustes, entrar, salir, abrir])
-        .run(tauri::generate_context!())
-        .expect("no se pudo abrir la ventana");
+        }
+        self.motor.buscar();
+        self.repintar();
+    }
+
+    fn new_events(&mut self, _: &ActiveEventLoop, causa: StartCause) { if matches!(causa, StartCause::ResumeTimeReached { .. }) { self.repintar(); } }
+
+    fn about_to_wait(&mut self, bucle: &ActiveEventLoop) {
+        let visible = self.superficie.is_some();
+        bucle.set_control_flow(if visible && self.e.late() { ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(50)) } else { ControlFlow::Wait });
+    }
+
+    fn user_event(&mut self, _: &ActiveEventLoop, ev: Evento) {
+        match ev {
+            Evento::Novedades(Ok(n)) => {
+                self.e.notas = marcado::leer(&n.pack.notas);
+                self.e.nov = Some(n);
+            }
+            Evento::Novedades(Err(t)) => self.e.sin_red = Some(t),
+            // Un aviso que llega después de cancelar no debe reabrir la barra.
+            Evento::Progreso(p) => if self.e.ocupado.is_some() { self.e.avanzar(p) },
+            Evento::Terminado(r) => {
+                self.e.ocupado = None;
+                let primera = self.e.instalado.is_none();
+                let antes = self.e.instalado.as_ref().map(|i| i.huella.clone());
+                self.leer_instalado();
+                match r {
+                    Ok(Some(r)) => {
+                        let igual = antes == self.e.instalado.as_ref().map(|i| i.huella.clone());
+                        self.e.resumen = Some((r, if primera { "Modpack instalado" } else if igual { "Instalación reparada" } else { "Modpack actualizado" }));
+                        self.e.ver(Vista::Novedades);
+                    }
+                    Ok(None) => {}
+                    Err(t) => self.gritar(t, None),
+                }
+            }
+            Evento::Codigo(Ok((codigo, pagina))) => {
+                self.e.comprobando = false;
+                self.e.esperando = Some((codigo, pagina.clone()));
+                self.e.ver(Vista::Cuenta);
+                self.abrir(pagina);
+            }
+            Evento::Codigo(Err(t)) => {
+                self.e.comprobando = false;
+                self.gritar(t, None);
+            }
+            Evento::Acceso(r) => {
+                (self.e.comprobando, self.e.esperando) = (false, None);
+                match r {
+                    Ok(t) => {
+                        self.e.ver(if matches!(t, Titular::Listo(_)) { Vista::Novedades } else { Vista::Cuenta });
+                        self.e.titular = Some(t);
+                    }
+                    Err(t) => {
+                        if self.e.titular.is_none() { self.e.ver(Vista::Novedades); }
+                        self.gritar(t, None);
+                    }
+                }
+                self.al_frente();
+            }
+            Evento::Caducada => {
+                Cuenta::borrar(&self.rutas);
+                (self.e.titular, self.e.cara) = (None, None);
+            }
+            Evento::Cara(c) => self.e.cara = Some(c),
+            Evento::JuegoAbierto => self.e.jugando = true,
+            Evento::JuegoEnMarcha => {
+                if let Some(v) = &self.ventana { v.set_minimized(true); }
+                self.liberar();
+                return;
+            }
+            Evento::JuegoCerrado { bien, causa, informe } => {
+                self.e.jugando = false;
+                if !bien {
+                    let ver = if informe.is_some() { ("Ver el informe", Accion::Informe) } else { ("Ver los registros", Accion::Carpeta("logs")) };
+                    self.e.informe = informe;
+                    self.gritar(format!("El juego se cerró con un error. {causa}").trim().into(), Some(ver));
+                }
+                self.al_frente();
+            }
+        }
+        self.repintar();
+    }
+
+    fn window_event(&mut self, bucle: &ActiveEventLoop, _: WindowId, ev: WindowEvent) {
+        match ev {
+            WindowEvent::CloseRequested => bucle.exit(),
+            WindowEvent::RedrawRequested => { self.pintar(); }
+            WindowEvent::Resized(t) if t.width == 0 || t.height == 0 => self.liberar(),
+            WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. } | WindowEvent::Occluded(false) => self.repintar(),
+            WindowEvent::CursorMoved { position: p, .. } => {
+                let ancho = self.ventana.as_ref().map_or(W, |v| v.inner_size().width.max(1) as f32);
+                self.raton = (p.x as f32 * W / ancho, p.y as f32 * W / ancho);
+                self.mover_raton();
+            }
+            WindowEvent::CursorLeft { .. } if self.apretado.is_none() => {
+                self.raton = (-1.0, -1.0);
+                self.mover_raton();
+            }
+            WindowEvent::MouseInput { state: ElementState::Pressed, button: MouseButton::Left, .. } => {
+                self.e.foco = None;
+                self.apretado = self.bajo_raton();
+                if self.apretado == Some(Accion::Ram) { self.mover_raton(); }
+                // La ventana no tiene barra de título: se arrastra desde el dibujo o la franja de arriba.
+                if let (None, true, Some(v)) = (&self.apretado, self.raton.1 < 56.0 || self.raton.0 < 395.0, &self.ventana) { let _ = v.drag_window(); }
+            }
+            WindowEvent::MouseInput { state: ElementState::Released, button: MouseButton::Left, .. } => {
+                let a = self.apretado.take();
+                if a == Some(Accion::Ram) { let _ = self.e.ajustes.guardar(&self.rutas); }
+                if let Some(a) = a.filter(|a| Some(a) == self.bajo_raton().as_ref()) { self.hacer(bucle, a); }
+            }
+            WindowEvent::MouseWheel { delta, .. } => {
+                let d = match delta { MouseScrollDelta::LineDelta(_, y) => y * 48.0, MouseScrollDelta::PixelDelta(p) => p.y as f32 };
+                self.e.bajado = (self.e.bajado - d).clamp(0.0, self.e.tope_bajado);
+                self.repintar();
+            }
+            WindowEvent::ModifiersChanged(m) => self.teclas = m.state(),
+            WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => self.tecla(bucle, event.logical_key),
+            _ => {}
+        }
+    }
+}
+
+fn main() -> anyhow::Result<()> {
+    let rutas = Rutas::del_usuario()?;
+    let Some(_cerrojo) = sistema::unico(&rutas.raiz) else { return Ok(()) };
+    let bucle = EventLoop::<Evento>::with_user_event().build()?;
+    let mut e = Estado::nuevo(Ajustes::cargar(&rutas), ram_max());
+    e.titular = Cuenta::cargar(&rutas).map(|c| Titular::Listo(c.nombre));
+    let mut app = App {
+        motor: Motor::nuevo(rutas.clone(), bucle.create_proxy())?,
+        rutas, e, ventana: None, superficie: None, fondo: Default::default(), raton: (-1.0, -1.0), apretado: None, teclas: Default::default(),
+    };
+    app.leer_instalado();
+    bucle.run_app(&mut app)?;
+    app.motor.cerrar();
+    Ok(())
 }

@@ -2,6 +2,7 @@
 use anyhow::{Context, Result};
 use serde::{de::DeserializeOwned, Serialize};
 use std::fs;
+use std::io::Read;
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Debug)]
@@ -42,13 +43,16 @@ pub fn renombrar(de: &Path, a: &Path) -> std::io::Result<()> {
 }
 
 /// Escribe en un archivo temporal y lo renombra: un corte de luz nunca deja el archivo a medias.
-pub fn escribir(destino: &Path, datos: &[u8]) -> Result<()> {
+pub fn escribir(destino: &Path, datos: &[u8]) -> Result<()> { volcar(destino, &mut &*datos) }
+
+/// Como `escribir`, pero desde un lector, sin cargarlo entero en memoria.
+pub fn volcar(destino: &Path, datos: &mut dyn Read) -> Result<()> {
     let carpeta = destino.parent().context("Ruta sin carpeta")?;
     fs::create_dir_all(carpeta).with_context(|| format!("No se pudo crear {}", carpeta.display()))?;
     let mut nombre = destino.file_name().context("Ruta sin nombre")?.to_os_string();
     nombre.push(".nuevo");
     let temporal = carpeta.join(nombre);
-    fs::write(&temporal, datos).with_context(|| format!("No se pudo escribir {}", temporal.display()))?;
+    fs::File::create(&temporal).and_then(|mut f| std::io::copy(datos, &mut f)).with_context(|| format!("No se pudo escribir {}", temporal.display()))?;
     renombrar(&temporal, destino).with_context(|| format!("No se pudo reemplazar {}", destino.display()))
 }
 

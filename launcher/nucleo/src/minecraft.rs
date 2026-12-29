@@ -1,5 +1,4 @@
 //! Instala Java, Minecraft y Forge con los archivos oficiales de Mojang y el instalador de Forge.
-use crate::oficial;
 use crate::red::{Archivo, Hash, Red};
 use crate::rutas::{escribir, leer_json, Rutas};
 use crate::{aviso, Avisar};
@@ -142,7 +141,7 @@ struct Obra<'a> {
     mc: PathBuf,
     java: PathBuf,
     descargas: PathBuf,
-    /// `.minecraft` oficial, de donde se copia lo que ya esté bajado.
+    /// `.minecraft` del launcher oficial, si existe: lo que ya esté bajado ahí se copia en vez de descargarlo.
     oficial: Option<PathBuf>,
     a_fondo: bool,
     avisar: &'a Avisar,
@@ -279,29 +278,31 @@ impl Obra<'_> {
     }
 }
 
-/// Deja listo Minecraft con Forge. Con `para_oficial` basta con Forge: el resto lo baja el launcher oficial.
-/// Si ya está todo, no usa la red.
-pub async fn preparar(rutas: &Rutas, red: &Red, base: &str, forge: &str, para_oficial: bool, a_fondo: bool, avisar: &Avisar) -> Result<Instalacion> {
+fn carpeta_oficial() -> Option<PathBuf> {
+    let r = match SISTEMA { "windows" => dirs::data_dir()?.join(".minecraft"), "osx" => dirs::data_dir()?.join("minecraft"), _ => dirs::home_dir()?.join(".minecraft") };
+    r.exists().then_some(r)
+}
+
+/// Deja listo Minecraft con Forge. Si ya está todo, no usa la red.
+pub async fn preparar(rutas: &Rutas, red: &Red, base: &str, forge: &str, a_fondo: bool, avisar: &Avisar) -> Result<Instalacion> {
     fs::create_dir_all(rutas.descargas())?;
     let mc = rutas.minecraft();
-    let o = Obra { red, mc: mc.clone(), java: rutas.java(), descargas: rutas.descargas(), oficial: oficial::carpeta().filter(|c| c.exists()), a_fondo, avisar };
+    let o = Obra { red, mc: mc.clone(), java: rutas.java(), descargas: rutas.descargas(), oficial: carpeta_oficial(), a_fondo, avisar };
     aviso(avisar, "Comprobando Minecraft", "");
     let v = o.vanilla(base).await?;
     let java = o.java(v.java_version.as_ref().map_or("java-runtime-gamma", |j| &j.component)).await?;
     let cliente = v.downloads.get("client").context("La versión no trae el cliente")?;
     let mut lista = vec![o.archivo(&format!("versions/{base}/{base}.jar"), cliente)];
-    if !para_oficial { lista.extend(o.librerias(&v)?); }
+    lista.extend(o.librerias(&v)?);
     red.bajar(lista, "Descargando Minecraft", 16, a_fondo, avisar).await?;
     let id = o.forge(base, forge, &java).await?;
-    if !para_oficial {
-        red.bajar(o.librerias(&Version::leer(&mc, &id)?)?, "Descargando Forge", 8, a_fondo, avisar).await?;
-        o.recursos(&v).await?;
-        // Forge espera el cliente con el nombre de su propia versión, como hace el launcher oficial.
-        let (de, a) = (ruta_version(&mc, base, "jar"), ruta_version(&mc, &id, "jar"));
-        if fs::metadata(&a).map_or(0, |m| m.len()) != cliente.size {
-            let _ = fs::remove_file(&a);
-            if fs::hard_link(&de, &a).is_err() { fs::copy(&de, &a)?; }
-        }
+    red.bajar(o.librerias(&Version::leer(&mc, &id)?)?, "Descargando Forge", 8, a_fondo, avisar).await?;
+    o.recursos(&v).await?;
+    // Forge espera el cliente con el nombre de su propia versión, como hace el launcher oficial.
+    let (de, a) = (ruta_version(&mc, base, "jar"), ruta_version(&mc, &id, "jar"));
+    if fs::metadata(&a).map_or(0, |m| m.len()) != cliente.size {
+        let _ = fs::remove_file(&a);
+        if fs::hard_link(&de, &a).is_err() { fs::copy(&de, &a)?; }
     }
     Ok(Instalacion { base: base.into(), id, java })
 }

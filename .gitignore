@@ -26,4 +26,4 @@ username-cache.json
 *-volumes.properties
 # Launcher
 /launcher/target/
-/launcher/app/gen/
+/launcher/capturas/

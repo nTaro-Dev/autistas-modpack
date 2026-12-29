@@ -69,6 +69,17 @@ impl Hash {
 
 pub fn sha1_de(datos: &[u8]) -> String { hex(&sha1::Sha1::digest(datos)) }
 
+/// SHA-1 de cualquier lector, por partes: un mod de 50 MB no pasa entero por la memoria.
+pub fn sha1_lector(mut f: impl Read) -> std::io::Result<String> {
+    let (mut c, mut buf) = (sha1::Sha1::default(), vec![0; 1 << 16]);
+    loop {
+        match f.read(&mut buf)? {
+            0 => return Ok(hex(&c.finalize())),
+            n => c.update(&buf[..n]),
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Archivo {
     pub url: String,

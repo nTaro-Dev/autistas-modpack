@@ -4,7 +4,6 @@ pub mod cuenta;
 pub mod github;
 pub mod lanzar;
 pub mod minecraft;
-pub mod oficial;
 pub mod opciones;
 pub mod paquete;
 pub mod red;

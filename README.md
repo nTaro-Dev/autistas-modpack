@@ -4,16 +4,17 @@ Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Crea
 
 ## Launcher (lo más fácil)
 
-`Autistas-Launcher.exe` instala el modpack y lo mantiene al día: en cada actualización baja solo los mods que cambiaron. Está en las [releases](https://github.com/nTaro-Dev/autistas-modpack/releases) que empiezan por «Launcher».
+`Autistas-Launcher.exe` instala el modpack, lo mantiene al día y abre el juego. No necesita el launcher oficial de Minecraft ni instalarse: es un solo archivo de unos 4 MB. En cada actualización baja solo los mods que cambiaron. Está en las [releases](https://github.com/nTaro-Dev/autistas-modpack/releases) que empiezan por «Launcher».
 
 1. Ábrelo. Si Windows avisa de que no conoce la aplicación, pulsa *Más información* y *Ejecutar de todas formas*: el programa no está firmado.
-2. Pulsa **Instalar**. Trae su propio Java y Forge, no hay que instalar nada más.
-3. Pulsa **Jugar**. Se abre el launcher oficial de Minecraft: elige la instalación «Autistas». Tienes que haberlo abierto antes al menos una vez.
+2. Pulsa **Entrar** e inicia sesión con Microsoft. Si la cuenta no tiene Minecraft: Java Edition, el botón cambia a **Comprar** y lleva a la página oficial.
+3. Pulsa **Instalar** y después **Jugar**. Trae su propio Java y Forge.
 
 - Tus mundos, capturas, teclas y los mods que añadas tú se conservan al actualizar.
 - Si el pack cambia una configuración que tú también habías cambiado, se instala la del pack y la tuya queda en *Ajustes → Respaldos*.
-- Todo vive en `%APPDATA%\AutistasLauncher`, separado de tu `.minecraft`. Desinstalar el launcher no borra esa carpeta.
+- Todo vive en `%APPDATA%\AutistasLauncher`, separado de tu `.minecraft`. Para desinstalarlo, borra esa carpeta (guarda antes `juego\saves` si quieres tus mundos) y el `.exe`.
 - Para traer un mundo que ya tenías, copia su carpeta a `saves` (*Ajustes → Juego*).
+- Sin internet puedes jugar en tus mundos con la última cuenta comprobada.
 
 ## Instalar el cliente a mano
 
@@ -130,24 +131,23 @@ sh gradle.sh runGameTestServer   # pruebas de regalos y trueques
 
 ## Desarrollar el launcher
 
-Está en `launcher/`: `nucleo/` (Rust) actualiza, instala y arranca; `app/` es la ventana ([Tauri](https://tauri.app)) y `ui/` su interfaz, sin paso de compilación.
+Está en `launcher/`, todo en Rust: `nucleo/` comprueba la cuenta, actualiza, instala y arranca; `app/` es la ventana. La dibuja el propio programa en memoria, sin navegador ni GPU, para gastar la mínima RAM.
 
 ```
 cd launcher
-cargo test -p nucleo --lib                      # pruebas rápidas, sin internet
-cd app && npx @tauri-apps/cli@2 build           # instalador en launcher/target/release/bundle/nsis
+cargo test --workspace --lib --bins             # pruebas rápidas, sin internet
+cargo build --release -p autistas-launcher      # el ejecutable queda en target/release
+AUTISTAS_CAPTURAS=/tmp cargo test -p autistas-launcher capturas   # todas las pantallas en PNG
 ```
+
+**Activar el inicio de sesión (obligatorio, una vez).** Mojang exige registrar y aprobar cada launcher:
+
+1. En [Azure](https://portal.azure.com), *Registros de aplicaciones → Nuevo registro*, solo para cuentas personales de Microsoft. Después, en *Autenticación*, activa *Permitir flujos de clientes públicos*.
+2. Pide el permiso en <https://aka.ms/mce-reviewappid> con el *Id. de aplicación (cliente)*. Hasta que lo aprueben, al entrar saldrá «Mojang todavía no aprobó la aplicación».
+3. Escribe ese identificador en `launcher/aplicacion-azure.txt`. No es un secreto.
 
 **Publicar una versión del modpack:** nada nuevo. El launcher lee la release más reciente que tenga un `.mrpack`, así que basta con subir el de `package.py` como hasta ahora. Las marcadas como *pre-release* se ignoran: sirven para probar.
 
-**Publicar una versión del launcher:** sube `version` en `launcher/Cargo.toml` y empuja la etiqueta `launcher-vX.Y.Z` con el mismo número. GitHub compila el `.exe` y crea la release. Quien tenga uno anterior verá el aviso dentro del launcher.
-
-**Entrar con Microsoft sin el launcher oficial:** el código está hecho, pero Mojang exige aprobar cada aplicación.
-
-1. En [Azure](https://portal.azure.com), *Registros de aplicaciones → Nuevo*, solo para cuentas personales de Microsoft. En *Autenticación*, activa *Permitir flujos de clientes públicos*.
-2. Pide el permiso en <https://aka.ms/mce-reviewappid> con el identificador de la aplicación.
-3. Cuando lo aprueben, guarda ese identificador en GitHub como variable `AUTISTAS_CLIENT_ID` (*Settings → Secrets and variables → Actions → Variables*) y publica otra versión del launcher.
-
-Solo entran cuentas que tengan Minecraft: Java Edition.
+**Publicar una versión del launcher:** sube `version` en `launcher/Cargo.toml` y empuja la etiqueta `launcher-vX.Y.Z` con el mismo número. GitHub lo compila, lo prueba y crea la release. Quien tenga uno anterior verá el aviso dentro del launcher.
 
 Cada mod y resource pack pertenece a su autor y conserva su licencia. Varios no permiten redistribuirlos: no publiques los zips sin revisarlas.
