@@ -26,6 +26,8 @@ KEYS = {
     "figura.config.action_wheel_button": "o", "figura.config.popup_button": "f12", "gui.xaero_open_map": "m", "gui.xaero_waypoints_key": "right.bracket",
     "gui.xaero_new_waypoint": "apostrophe", "gui.xaero_enlarge_map": "equal", "gui.xaero_open_settings": "unknown", "gui.xaero_minimap_settings": "unknown",
     "iris.keybind.toggleShaders": "f7", "iris.keybind.shaderPackSelection": "f8", "iris.keybind.reload": "unknown",
+    # Quark: sus teclas de serie (K, Z, F12 y R) chocan con Epic Fight, TaCZ y Figura
+    "quark.keybind.lock_rotation": "home", "quark.keybind.change_hotbar": "end", "quark.keybind.camera_mode": "unknown", "quark.keybind.variant_selector": "unknown",
     "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",
 }
 OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",

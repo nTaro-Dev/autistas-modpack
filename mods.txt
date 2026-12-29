@@ -29,7 +29,7 @@ both mr:slice-and-dice
 both mr:createaddition
 # --- almacenamiento y comodidad
 both mr:iron-chests
-both cf:1674115 8829694   # Double Iron Chests 1.1.6
+both cf:1674115 8829694   # Double Iron Chests 1.1.6 (MIT). CurseForge no deja bajarlo por API: ponlo a mano en cache/
 both mr:carry-on
 both mr:iron-furnaces 4.1.6   # la 4.1.8 es beta
 both mr:quark   # trae Zeta como dependencia

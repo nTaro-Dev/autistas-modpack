@@ -2,24 +2,6 @@
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
 
-## Novedades de la 2.3
-
-Si ya tienes la 2.2, añade estos mods a tu carpeta `mods`. **Sin ellos no se puede entrar a un servidor con la 2.3.**
-
-| Mod | Versión | Dónde |
-|---|---|---|
-| [Iron Chests](https://modrinth.com/mod/iron-chests) | 1.20.1-14.4.4 | Cliente y servidor |
-| [Double Iron Chests](https://www.curseforge.com/minecraft/mc-mods/double-iron-chests/files/8829694) | 1.20.1-1.1.6 | Cliente y servidor |
-| [Carry On](https://modrinth.com/mod/carry-on) | 2.1.6 | Cliente y servidor |
-| [Iron Furnaces](https://modrinth.com/mod/iron-furnaces) | 4.1.6 | Cliente y servidor |
-| [Quark](https://modrinth.com/mod/quark) y [Zeta](https://modrinth.com/mod/zeta) | 4.0-462 y 1.0-31 | Cliente y servidor |
-| Autistas: guardia con Tinkers (`guardia.py`) | 1.0.0 | Cliente y servidor |
-| [ServerCore](https://modrinth.com/mod/servercore) | 1.5.2 | Solo servidor |
-
-- **Double Iron Chests se baja aparte**, desde su página: su autor no permite incluirlo en otros paquetes.
-- **Bloquear con Tinkers:** espada, cuchilla, hachas, martillos y guadaña ya usan la guardia de Epic Fight. Antes, el puente entre los dos mods la reservaba a herramientas con la mejora *Blocking*. Las que usan el clic derecho para otra cosa (jabalina, shuriken, swasher) siguen igual.
-- **Dos datapacks en el servidor:** el bambú se quema en el horno y da carbón vegetal, y 1 carne podrida se convierte en 2 de cuero.
-
 ## Instalar el cliente
 
 `Autistas-Cliente.zip` trae todo: mods, configuración, teclas, resource packs y el instalador de Forge.
@@ -42,6 +24,7 @@ Extrae `Autistas-Servidor.zip` en una carpeta nueva y abre `iniciar.bat` (Window
 - Para generar terreno por adelantado y evitar tirones: `chunky radius 1500` y luego `chunky start`.
 - Para el chat de voz, abre también el puerto **UDP 24454** en el router o en tu hosting. Se cambia en `config/voicechat/voicechat-server.properties`.
 - Cliente y servidor deben usar la misma versión del pack.
+- Si traes un mundo de una versión anterior, haz una copia y pon su contenido dentro de `world`, sin borrar `world/datapacks`.
 
 **Jugadores no premium:** el servidor viene solo para cuentas premium (`online-mode=true`). Si lo abres con `online-mode=false`, cualquiera puede entrar con el nombre de otro, así que usa lista blanca o un mod de contraseñas. El mod de skins ya está puesto: busca la skin por el nombre y nunca cambia la de una cuenta premium. Cada jugador puede elegir otra con `/skin`.
 
@@ -76,6 +59,7 @@ Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te 
 | J / . / [ / \ | Tumbarse / inspeccionar / interactuar / zoom | TaCZ |
 | , | Guardar el arma de fuego | Epic Arsenal |
 | Agacharse + clic der. (manos vacías) | Levantar cofres y animales | Carry On |
+| Fin / Inicio | Cambiar de barra rápida / fijar la rotación de los bloques | Quark |
 | B / U | Mochila / accesorios | Traveler's Backpack, Curios |
 | − / F10 | Cambiar herramienta / habilidad de la mochila | Traveler's Backpack |
 | Bloq Mayús (mantener) | Hablar por voz | Simple Voice Chat |
@@ -94,11 +78,13 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - Zombis, esqueletos, brujas, illagers, piglins y las variantes nuevas pueden lanzar hechizos de Iron's Spells.
 - Improved Mobs reparte armas de Epic Fight a los mobs, mejores según sube la dificultad.
 - Los cuchillos de Farmer's Delight y las armas de Iron's Spells tienen estilos de Epic Fight.
+- Con la espada, la cuchilla, las hachas, los martillos y la guadaña de Tinkers se puede bloquear, sin la mejora *Blocking*.
 - Create fabrica munición de TaCZ, esencia arcana y engranajes de BuildCraft. La fundición de Tinkers acepta esos engranajes.
 - Los aldeanos de MCA aprecian como regalo la magia (bibliotecarios y clérigos) y las armas de Epic Fight (guardias).
 
 - Falling Trees tira también los árboles de Terralith y los de slime de Tinkers, incluidos baobabs y árboles gigantes.
 - Reforged (Tiered) da una cualidad al azar a armas, herramientas, arcos, escudos y armaduras, también a las de Epic Fight, Weapons of Miracles, Iron's Spells, Farmer's Delight y Create. Para cambiarla, usa en un yunque el martillo que venden los aldeanos herreros.
+- En el servidor, el bambú se quema en el horno y da carbón vegetal, y 1 carne podrida se convierte en 2 de cuero (datapacks en `world/datapacks`).
 - Al morir, tus cosas quedan en una tumba (Corail Tombstone). Reapareces con una llave que te guía hasta ella.
 
 ## Avisos normales
