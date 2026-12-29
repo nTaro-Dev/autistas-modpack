@@ -12,7 +12,8 @@ public static class V {
   [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out Caja r);
   [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref System.Drawing.Point p);
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
-  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr tras, int x, int y, int w, int a, uint f);
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
   [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, UIntPtr e);
 }
@@ -44,9 +45,11 @@ $p = Start-Process $Exe -PassThru
 Start-Sleep 10
 if ($p.HasExited) { throw "El launcher se cerró solo con el código $($p.ExitCode)" }
 $p.Refresh(); $h = $p.MainWindowHandle
-[void][V]::SetForegroundWindow($h); Start-Sleep 1
+# Siempre encima, para que la consola de la compilación no la tape en las capturas.
+[void][V]::SetWindowPos($h, [IntPtr](-1), 0, 0, 0, 0, 3); Start-Sleep 1
 Capturar "1-inicio"; Medir "Abierto"
 [void][V]::ShowWindow($h, 6); Start-Sleep 3
+if (-not [V]::IsIconic($h)) { throw "La ventana no se minimizó" }
 Medir "Minimizado (así queda mientras juegas)"
 [void][V]::ShowWindow($h, 9); Start-Sleep 2
 Capturar "2-restaurado"

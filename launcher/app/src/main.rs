@@ -291,7 +291,8 @@ impl ApplicationHandler<Evento> for App {
         match ev {
             WindowEvent::CloseRequested => bucle.exit(),
             WindowEvent::RedrawRequested => { self.pintar(); }
-            WindowEvent::Resized(t) if t.width == 0 || t.height == 0 => self.liberar(),
+            // Una ventana sin bordes minimizada no siempre mide 0×0 en Windows: hay que preguntarlo.
+            WindowEvent::Resized(t) if t.width == 0 || t.height == 0 || self.ventana.as_ref().is_some_and(|v| v.is_minimized() == Some(true)) => self.liberar(),
             WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. } | WindowEvent::Occluded(false) => self.repintar(),
             WindowEvent::CursorMoved { position: p, .. } => {
                 let ancho = self.ventana.as_ref().map_or(W, |v| v.inner_size().width.max(1) as f32);
