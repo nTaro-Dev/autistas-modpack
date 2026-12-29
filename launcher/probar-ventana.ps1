@@ -53,10 +53,11 @@ if (-not [V]::IsIconic($h)) { throw "La ventana no se minimizó" }
 Medir "Minimizado (así queda mientras juegas)"
 [void][V]::ShowWindow($h, 9); Start-Sleep 2
 Capturar "2-restaurado"
-# Pulsa el botón grande.
-[void][V]::SetCursorPos($origen.X + [int](224 * $escala), $origen.Y + [int](436 * $escala)); Start-Sleep -Milliseconds 300
+# Pulsa la pestaña Ajustes: el botón grande pediría un inicio de sesión de verdad.
+[void][V]::SetCursorPos($origen.X + [int](710 * $escala), $origen.Y + [int](32 * $escala)); Start-Sleep -Milliseconds 300
 [V]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 100; [V]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
-Start-Sleep 3
-Capturar "3-boton"
+Start-Sleep 1
+Capturar "3-ajustes"
+if ((Get-FileHash "$Salida/2-restaurado.png").Hash -eq (Get-FileHash "$Salida/3-ajustes.png").Hash) { throw "La ventana no responde al ratón" }
 [void]$p.CloseMainWindow()
 if (-not $p.WaitForExit(5000)) { throw "El launcher no se cerró" }
