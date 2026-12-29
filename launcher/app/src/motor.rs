@@ -1,10 +1,10 @@
 //! Trabajo en segundo plano: red, instalación, cuenta y juego. Avisa a la ventana con eventos.
-use nucleo::cuenta::{id_aplicacion, Acceso, Caducada, Cuenta, Entrada, Pendiente};
+use nucleo::cuenta::{id_aplicacion, Acceso, Caducada, Cuenta, Entrada, Pendiente, APROBADA};
 use nucleo::github::{self, Novedades, Publicacion};
 use nucleo::red::Red;
 use nucleo::rutas::Rutas;
 use nucleo::sincronizar::{reponer, sincronizar, Estado, Resumen};
-use nucleo::{aviso, lanzar, minecraft, Avisar, Progreso};
+use nucleo::{aviso, lanzar, minecraft, oficial, Avisar, Progreso};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
@@ -20,6 +20,7 @@ pub enum Evento {
     Acceso(Result<Titular, String>),
     Caducada,
     Cara([u32; 64]),
+    OficialAbierto,
     JuegoAbierto,
     JuegoEnMarcha,
     JuegoCerrado { bien: bool, causa: String, informe: Option<PathBuf> },
@@ -98,11 +99,27 @@ impl Base {
             _ => anyhow::bail!("No hay conexión con GitHub. Revisa tu internet y vuelve a intentarlo"),
         };
         let e = Estado::cargar(&self.rutas).ok_or_else(|| anyhow::anyhow!("No se pudo guardar la instalación"))?;
-        minecraft::preparar(&self.rutas, &self.red, &e.minecraft, &e.forge, reparar, avisar).await?;
+        minecraft::preparar(&self.rutas, &self.red, &e.minecraft, &e.forge, self.con_oficial(), reparar, avisar).await?;
         Ok(resumen)
     }
 
+    /// Modo temporal: sin sesión iniciada y sin la aprobación de Mojang, el juego se abre con el launcher oficial.
+    fn con_oficial(&self) -> bool { !APROBADA && Cuenta::cargar(&self.rutas).is_none() }
+
+    async fn jugar_con_oficial(&self, ram_mb: u64, avisar: &Avisar) -> anyhow::Result<()> {
+        let e = Estado::cargar(&self.rutas).ok_or_else(|| anyhow::anyhow!("Primero instala el modpack"))?;
+        if !e.intacto(&self.rutas.instancia()) { reponer(&self.rutas, &self.red, &e, avisar).await?; }
+        let inst = minecraft::preparar(&self.rutas, &self.red, &e.minecraft, &e.forge, true, false, avisar).await?;
+        aviso(avisar, "Preparando el launcher oficial", "");
+        let carpeta = oficial::carpeta().ok_or_else(|| anyhow::anyhow!("No se encontró la carpeta de Minecraft"))?;
+        oficial::instalar(&self.rutas, &carpeta, &inst, ram_mb, include_bytes!("../recursos/perfil.png"))?;
+        oficial::abrir()?;
+        self.decir(Evento::OficialAbierto);
+        Ok(())
+    }
+
     async fn jugar(self: &Arc<Self>, ram_mb: u64, avisar: &Avisar) -> anyhow::Result<()> {
+        if self.con_oficial() { return self.jugar_con_oficial(ram_mb, avisar).await; }
         aviso(avisar, "Comprobando tu cuenta", "");
         let sesion = match self.entrada()?.sesion(&self.rutas).await? {
             Acceso::Listo(_, s) => s,
@@ -113,7 +130,7 @@ impl Base {
         };
         let e = Estado::cargar(&self.rutas).ok_or_else(|| anyhow::anyhow!("Primero instala el modpack"))?;
         if !e.intacto(&self.rutas.instancia()) { reponer(&self.rutas, &self.red, &e, avisar).await?; }
-        let inst = minecraft::preparar(&self.rutas, &self.red, &e.minecraft, &e.forge, false, avisar).await?;
+        let inst = minecraft::preparar(&self.rutas, &self.red, &e.minecraft, &e.forge, false, false, avisar).await?;
         aviso(avisar, "Abriendo Minecraft", "");
         let inicio = SystemTime::now();
         let mut hijo = lanzar::arrancar(&self.rutas, &inst, ram_mb, &sesion)?;

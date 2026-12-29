@@ -4,17 +4,18 @@ Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Crea
 
 ## Launcher (lo más fácil)
 
-`Autistas-Launcher.exe` instala el modpack, lo mantiene al día y abre el juego. No necesita el launcher oficial de Minecraft ni instalarse: es un solo archivo de unos 4 MB. En cada actualización baja solo los mods que cambiaron. Está en las [releases](https://github.com/nTaro-Dev/autistas-modpack/releases) que empiezan por «Launcher».
+`Autistas-Launcher.exe` instala el modpack y lo mantiene al día: en cada actualización baja solo los mods que cambiaron. Es un solo archivo de unos 4 MB, sin instalación. Está en las [releases](https://github.com/nTaro-Dev/autistas-modpack/releases) que empiezan por «Launcher».
 
 1. Ábrelo. Si Windows avisa de que no conoce la aplicación, pulsa *Más información* y *Ejecutar de todas formas*: el programa no está firmado.
-2. Pulsa **Entrar** e inicia sesión con Microsoft. Si la cuenta no tiene Minecraft: Java Edition, el botón cambia a **Comprar** y lleva a la página oficial.
-3. Pulsa **Instalar** y después **Jugar**. Trae su propio Java y Forge.
+2. Pulsa **Instalar**. Trae su propio Java y Forge.
+3. Pulsa **Jugar**. De momento se abre el launcher oficial de Minecraft: elige la instalación «Autistas». Tienes que haberlo abierto antes al menos una vez.
+
+Hace falta tener Minecraft: Java Edition. Cuando Mojang apruebe este launcher, se iniciará sesión con Microsoft y el juego se abrirá directamente, sin el oficial. Quien quiera probarlo ya tiene el botón en *Ajustes → Cuenta*, aunque puede dar error.
 
 - Tus mundos, capturas, teclas y los mods que añadas tú se conservan al actualizar.
 - Si el pack cambia una configuración que tú también habías cambiado, se instala la del pack y la tuya queda en *Ajustes → Respaldos*.
 - Todo vive en `%APPDATA%\AutistasLauncher`, separado de tu `.minecraft`. Para desinstalarlo, borra esa carpeta (guarda antes `juego\saves` si quieres tus mundos) y el `.exe`.
 - Para traer un mundo que ya tenías, copia su carpeta a `saves` (*Ajustes → Juego*).
-- Sin internet puedes jugar en tus mundos con la última cuenta comprobada.
 
 ## Instalar el cliente a mano
 
@@ -140,11 +141,9 @@ cargo build --release -p autistas-launcher      # el ejecutable queda en target/
 AUTISTAS_CAPTURAS=/tmp cargo test -p autistas-launcher capturas   # todas las pantallas en PNG
 ```
 
-**Activar el inicio de sesión (obligatorio, una vez).** Mojang exige registrar y aprobar cada launcher:
+**Inicio de sesión propio.** Mojang exige aprobar cada launcher. La aplicación de Azure ya está creada (*Autiss Launcher*, solo cuentas personales, con *Allow public client flows* activado) y su identificador, que no es un secreto, está en `launcher/aplicacion-azure.txt`. El permiso se pide en <https://aka.ms/mce-reviewappid>.
 
-1. En [Azure](https://portal.azure.com), *Registros de aplicaciones → Nuevo registro*, solo para cuentas personales de Microsoft. Después, en *Autenticación*, activa *Permitir flujos de clientes públicos*.
-2. Pide el permiso en <https://aka.ms/mce-reviewappid> con el *Id. de aplicación (cliente)*. Hasta que lo aprueben, al entrar saldrá «Mojang todavía no aprobó la aplicación».
-3. Escribe ese identificador en `launcher/aplicacion-azure.txt`. No es un secreto.
+Mientras no llega, quien no haya iniciado sesión juega a través del launcher oficial. Cuando lo aprueben, pon `APROBADA` en `true` en `launcher/nucleo/src/cuenta.rs` y publica otra versión: iniciar sesión pasa a ser obligatorio y, si la cuenta no tiene el juego, el botón lleva a comprarlo.
 
 **Publicar una versión del modpack:** nada nuevo. El launcher lee la release más reciente que tenga un `.mrpack`, así que basta con subir el de `package.py` como hasta ahora. Las marcadas como *pre-release* se ignoran: sirven para probar.
 

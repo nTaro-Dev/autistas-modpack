@@ -109,7 +109,7 @@ impl App {
                 self.e.ver(Vista::Novedades);
             }
             Accion::Hacer(t) => {
-                (self.e.error, self.e.medida, self.e.resumen) = (None, None, None);
+                (self.e.error, self.e.medida, self.e.resumen, self.e.oficial_abierto) = (None, None, None, false);
                 self.e.ocupado = Some(Progreso { fase: "Preparando".into(), ..Default::default() });
                 self.motor.trabajar(t, self.e.nov.as_ref().map(|n| n.pack.clone()), self.e.ajustes.ram_mb);
             }
@@ -268,6 +268,7 @@ impl ApplicationHandler<Evento> for App {
                 (self.e.titular, self.e.cara) = (None, None);
             }
             Evento::Cara(c) => self.e.cara = Some(c),
+            Evento::OficialAbierto => self.e.oficial_abierto = true,
             Evento::JuegoAbierto => self.e.jugando = true,
             Evento::JuegoEnMarcha => {
                 if let Some(v) = &self.ventana { v.set_minimized(true); }

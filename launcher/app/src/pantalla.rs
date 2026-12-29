@@ -72,6 +72,9 @@ pub struct Estado {
     /// Fase, momento y bytes de la última medida, y velocidad en bytes por segundo.
     pub medida: Option<(String, Instant, u64, f64)>,
     pub jugando: bool,
+    /// Mojang aún no aprobó la aplicación: sin sesión se juega con el launcher oficial.
+    pub temporal: bool,
+    pub oficial_abierto: bool,
     pub error: Option<(String, Option<(&'static str, Accion)>)>,
     pub resumen: Option<(Resumen, &'static str)>,
     pub informe: Option<PathBuf>,
@@ -100,7 +103,7 @@ fn mb(b: u64) -> String { if b >= 1_000_000_000 { format!("{:.1} GB", b as f64 /
 impl Estado {
     pub fn nuevo(ajustes: Ajustes, ram_max: u64) -> Self {
         Self {
-            instalado: None, nov: None, notas: vec![], sin_red: None, titular: None, esperando: None, comprobando: false, cara: None, ocupado: None, medida: None, jugando: false,
+            instalado: None, nov: None, notas: vec![], sin_red: None, titular: None, esperando: None, comprobando: false, cara: None, ocupado: None, medida: None, jugando: false, temporal: !nucleo::cuenta::APROBADA, oficial_abierto: false,
             error: None, resumen: None, informe: None, ajustes, ram_max, vista: Vista::Novedades, bajado: 0.0, tope_bajado: 0.0, zonas: vec![], encima: None, foco: None, nacido: Instant::now(),
         }
     }
@@ -135,6 +138,8 @@ impl Estado {
         self.ajustes.ram_mb = RAM_MIN + pasos * 512;
     }
 
+    fn con_oficial(&self) -> bool { self.temporal && self.titular.is_none() }
+
     pub fn principal(&self) -> Principal {
         let p = |texto, accion, estado: &str, detalle: &str| Principal { texto, accion, estado: estado.into(), detalle: detalle.into(), extra: None };
         if self.jugando { return p("Jugando", None, "Minecraft está abierto.", ""); }
@@ -148,9 +153,11 @@ impl Estado {
             return p("Cancelar", Some(Accion::Cancelar), &o.fase, &detalle);
         }
         if self.comprobando { return p("Un momento", None, "Comprobando tu cuenta", ""); }
-        // Primero la cuenta: sin Minecraft comprado no se instala ni se juega.
+        // Primero la cuenta: sin Minecraft comprado no se instala ni se juega. En el modo temporal lo comprueba el launcher oficial.
+        let oficial = self.con_oficial();
         match &self.titular {
             None if self.esperando.is_some() => return p("Cancelar", Some(Accion::CancelarEntrada), "Esperando a que inicies sesión", "Sigue los pasos en la página de Microsoft."),
+            None if oficial => {}
             None => return p("Entrar", Some(Accion::Entrar), "Inicia sesión con Microsoft", "Hace falta una cuenta que tenga Minecraft: Java Edition."),
             Some(Titular::SinJuego(_)) => return Principal { extra: Some(("Ya lo compré, comprobar otra vez".into(), Accion::Comprobar)), ..p("Comprar", Some(Accion::Web(COMPRAR.into())), "Esta cuenta no tiene Minecraft", "Se abre la página oficial de Minecraft.") },
             Some(Titular::SinNombre(_)) => return Principal { extra: Some(("Ya lo elegí, comprobar otra vez".into(), Accion::Comprobar)), ..p("Elegir nombre", Some(Accion::Web(NOMBRE.into())), "Falta tu nombre de jugador", "Se elige una vez en la página oficial de Minecraft.") },
@@ -160,7 +167,7 @@ impl Estado {
         let actualizar = Some(Accion::Hacer(Tarea::Actualizar));
         let jugar = Accion::Hacer(Tarea::Jugar);
         match (&self.instalado, &self.nov) {
-            (None, Some(_)) => p("Instalar", actualizar, &format!("Versión {}", nueva.unwrap_or("")), "La primera vez baja alrededor de 1,2 GB. Después, solo lo que cambie."),
+            (None, Some(_)) => p("Instalar", actualizar, &format!("Versión {}", nueva.unwrap_or("")), if oficial { "La primera vez baja alrededor de 600 MB. Después, solo lo que cambie." } else { "La primera vez baja alrededor de 1,2 GB. Después, solo lo que cambie." }),
             (None, None) => match &self.sin_red {
                 Some(e) => p("Reintentar", Some(Accion::Buscar), "No se pudo consultar GitHub", e),
                 None => p("Un momento", None, "Buscando el modpack", ""),
@@ -169,9 +176,11 @@ impl Estado {
                 extra: Some((format!("Jugar con la {}", i.version), jugar)),
                 ..p("Actualizar", actualizar, &format!("De la {} a la {}", i.version, nueva.unwrap_or("")), "Solo se baja lo que cambió. Tus mundos y ajustes se quedan.")
             },
+            _ if oficial && self.oficial_abierto => p("Jugar", Some(jugar), "Launcher oficial abierto", "Elige allí la instalación «Autistas» y pulsa Jugar. Si no aparece, cierra ese launcher y prueba otra vez."),
             (Some(i), n) => {
-                let detalle = if self.sin_red.is_some() { "Sin conexión con GitHub: no se sabe si hay una versión nueva." } else { "" };
-                p("Jugar", Some(jugar), &format!("Versión {}{}", i.version, if n.is_some() { ", al día" } else { "" }), detalle)
+                let detalle = if self.sin_red.is_some() { "Sin conexión con GitHub: no se sabe si hay una versión nueva." } else if oficial { "Se abre con el launcher oficial de Minecraft." } else { "" };
+                let extra = oficial.then(|| ("¿No tienes Minecraft? Cómpralo aquí".into(), Accion::Web(COMPRAR.into())));
+                Principal { extra, ..p("Jugar", Some(jugar), &format!("Versión {}{}", i.version, if n.is_some() { ", al día" } else { "" }), detalle) }
             }
         }
     }
@@ -435,7 +444,10 @@ impl Pintor<'_, '_> {
             }
             x += self.l.texto(Letra::Negrita, 17.0, x, linea_base(Letra::Negrita, 17.0, y, 38.0), 0.0, TINTA, nombre) + 14.0;
             self.enlace(x, y + 7.0, 15.0, Letra::Normal, [TINTA, ROJO], "Cerrar sesión", Accion::Salir);
-        } else { self.boton(X, y, "Iniciar sesión con Microsoft", Some(Accion::Entrar)); }
+        } else {
+            self.boton(X, y, "Iniciar sesión con Microsoft", Some(Accion::Entrar));
+            if e.temporal { y = self.normal(X, y + 46.0, ANCHO, 14.0, GRIS, "Opcional por ahora: Mojang aún no aprobó este launcher y puede dar error. Mientras tanto se juega con el launcher oficial.") - 40.0; }
+        }
         y = self.titulo(y + 62.0, "Memoria para el juego");
         let gb = e.ajustes.ram_mb as f32 / 1024.0;
         let px = RAM_X[0] + (e.ajustes.ram_mb - RAM_MIN) as f32 / (e.ram_max - RAM_MIN).max(1) as f32 * (RAM_X[1] - RAM_X[0]);
@@ -461,7 +473,7 @@ impl Pintor<'_, '_> {
         };
         y = self.normal(X, y + 44.0, ANCHO, 14.0, GRIS, &propios);
         y = self.titulo(y + 22.0, "Si algo falla");
-        let puede = e.instalado.is_some() && e.ocupado.is_none() && !e.jugando && matches!(e.titular, Some(Titular::Listo(_)));
+        let puede = e.instalado.is_some() && e.ocupado.is_none() && !e.jugando && (e.con_oficial() || matches!(e.titular, Some(Titular::Listo(_))));
         self.boton(X, y, "Reparar la instalación", puede.then_some(Accion::Hacer(Tarea::Reparar)));
         y = self.normal(X, y + 46.0, ANCHO, 14.0, GRIS, "Comprueba todos los archivos y repone los dañados. Tus mundos y ajustes se quedan como están.");
         self.l.caja(X, y + 18.0, X + ANCHO, y + 21.0, TINTA);
@@ -548,13 +560,14 @@ mod pruebas {
         e.instalado = instalada.map(|v| Instalado { version: v.into(), huella: v.into(), propios: 1 });
         e
     }
+    fn aprobado(titular: Option<Titular>, instalada: Option<&str>) -> Estado { Estado { temporal: false, ..estado(titular, instalada) } }
     fn listo() -> Option<Titular> { Some(Titular::Listo("Taro".into())) }
 
     #[test]
     fn sin_minecraft_comprado_no_se_instala_ni_se_juega() {
         for instalada in [None, Some("2.2.0"), Some("2.3.0")] {
             for (t, texto) in [(None, "Entrar"), (Some(Titular::SinJuego(Pendiente("".into()))), "Comprar"), (Some(Titular::SinNombre(Pendiente("".into()))), "Elegir nombre")] {
-                let mut e = estado(t, instalada);
+                let mut e = aprobado(t, instalada);
                 assert_eq!(e.principal().texto, texto);
                 // Tampoco por ninguna otra parte de la ventana.
                 for v in [Vista::Novedades, Vista::Ajustes, Vista::Cuenta] {
@@ -565,6 +578,16 @@ mod pruebas {
             }
         }
         assert_eq!(estado(Some(Titular::SinJuego(Pendiente("".into()))), None).principal().accion, Some(Accion::Web(COMPRAR.into())));
+    }
+
+    #[test]
+    fn mientras_mojang_no_aprueba_se_juega_con_el_oficial() {
+        for (instalada, texto) in [(None, "Instalar"), (Some("2.2.0"), "Actualizar"), (Some("2.3.0"), "Jugar")] {
+            let e = Estado { temporal: true, ..estado(None, instalada) };
+            assert_eq!(e.principal().texto, texto);
+        }
+        // Si alguien entra con una cuenta sin el juego, se le sigue pidiendo comprarlo.
+        assert_eq!(Estado { temporal: true, ..estado(Some(Titular::SinJuego(Pendiente("".into()))), Some("2.3.0")) }.principal().texto, "Comprar");
     }
 
     #[test]
@@ -589,7 +612,10 @@ mod pruebas {
         let escala: f32 = std::env::var("AUTISTAS_ESCALA").map_or(1.0, |s| s.parse().unwrap());
         let mut casos = vec![];
         let mut pon = |n: &'static str, e: Estado| casos.push((n, e));
-        pon("1-entrar", estado(None, None));
+        pon("1-entrar", aprobado(None, None));
+        pon("11-oficial", Estado { temporal: true, ..estado(None, Some("2.3.0")) });
+        pon("12-oficial-abierto", Estado { temporal: true, oficial_abierto: true, ..estado(None, Some("2.3.0")) });
+        pon("13-oficial-ajustes", Estado { temporal: true, vista: Vista::Ajustes, ..estado(None, Some("2.3.0")) });
         let mut e = estado(None, None);
         (e.esperando, e.vista) = (Some(("HK7PQ2XM".into(), "https://www.microsoft.com/link".into())), Vista::Cuenta);
         pon("2-codigo", e);

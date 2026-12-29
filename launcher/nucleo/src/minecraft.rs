@@ -1,4 +1,5 @@
 //! Instala Java, Minecraft y Forge con los archivos oficiales de Mojang y el instalador de Forge.
+use crate::oficial;
 use crate::red::{Archivo, Hash, Red};
 use crate::rutas::{escribir, leer_json, Rutas};
 use crate::{aviso, Avisar};
@@ -278,24 +279,20 @@ impl Obra<'_> {
     }
 }
 
-fn carpeta_oficial() -> Option<PathBuf> {
-    let r = match SISTEMA { "windows" => dirs::data_dir()?.join(".minecraft"), "osx" => dirs::data_dir()?.join("minecraft"), _ => dirs::home_dir()?.join(".minecraft") };
-    r.exists().then_some(r)
-}
-
-/// Deja listo Minecraft con Forge. Si ya está todo, no usa la red.
-pub async fn preparar(rutas: &Rutas, red: &Red, base: &str, forge: &str, a_fondo: bool, avisar: &Avisar) -> Result<Instalacion> {
+/// Deja listo Minecraft con Forge. Con `para_oficial` basta con Forge: el resto lo baja el launcher oficial. Si ya está todo, no usa la red.
+pub async fn preparar(rutas: &Rutas, red: &Red, base: &str, forge: &str, para_oficial: bool, a_fondo: bool, avisar: &Avisar) -> Result<Instalacion> {
     fs::create_dir_all(rutas.descargas())?;
     let mc = rutas.minecraft();
-    let o = Obra { red, mc: mc.clone(), java: rutas.java(), descargas: rutas.descargas(), oficial: carpeta_oficial(), a_fondo, avisar };
+    let o = Obra { red, mc: mc.clone(), java: rutas.java(), descargas: rutas.descargas(), oficial: oficial::carpeta().filter(|c| c.exists()), a_fondo, avisar };
     aviso(avisar, "Comprobando Minecraft", "");
     let v = o.vanilla(base).await?;
     let java = o.java(v.java_version.as_ref().map_or("java-runtime-gamma", |j| &j.component)).await?;
     let cliente = v.downloads.get("client").context("La versión no trae el cliente")?;
     let mut lista = vec![o.archivo(&format!("versions/{base}/{base}.jar"), cliente)];
-    lista.extend(o.librerias(&v)?);
+    if !para_oficial { lista.extend(o.librerias(&v)?); }
     red.bajar(lista, "Descargando Minecraft", 16, a_fondo, avisar).await?;
     let id = o.forge(base, forge, &java).await?;
+    if para_oficial { return Ok(Instalacion { base: base.into(), id, java }); }
     red.bajar(o.librerias(&Version::leer(&mc, &id)?)?, "Descargando Forge", 8, a_fondo, avisar).await?;
     o.recursos(&v).await?;
     // Forge espera el cliente con el nombre de su propia versión, como hace el launcher oficial.
