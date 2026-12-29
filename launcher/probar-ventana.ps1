@@ -1,6 +1,8 @@
 # Abre el launcher en Windows, comprueba que la ventana se dibuja, responde y se recupera al minimizarla, y mide su memoria.
 param([string]$Exe, [string]$Salida = ".", [int]$MaximoMB = 40)
 $ErrorActionPreference = "Stop"
+# El motivo de un fallo queda a la vista en la página de la compilación.
+trap { Write-Host "::error title=Ventana::$_"; exit 1 }
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms
 Add-Type @"
 using System; using System.Runtime.InteropServices;
@@ -30,8 +32,8 @@ function Capturar($nombre) {
   [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($o, [System.Drawing.Point]::Empty, $b.Size)
   $b.Save("$Salida/$nombre.png")
   $script:origen = $o; $script:escala = $r.X1 / 1040
-  # Un punto del corte rojo y otro del papel: si no están, no se ha dibujado.
-  foreach ($c in @(@(0.355, 0.97, 195, 18, 47), @(0.95, 0.5, 242, 239, 230))) {
+  # Un punto del corte rojo y otro del margen del papel, donde nunca hay texto: si no están, no se ha dibujado.
+  foreach ($c in @(@(0.355, 0.97, 195, 18, 47), @(0.985, 0.5, 242, 239, 230))) {
     $q = $b.GetPixel([int]($r.X1 * $c[0]), [int]($r.Y1 * $c[1]))
     if ([math]::Abs($q.R - $c[2]) + [math]::Abs($q.G - $c[3]) + [math]::Abs($q.B - $c[4]) -gt 12) { throw "${nombre}: la ventana no se ve bien en $($c[0]), $($c[1]): $q" }
   }
