@@ -1,6 +1,24 @@
-# Autistas 2.2 · Forge 1.20.1 (47.4.29)
+# Autistas 2.3 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
+
+## Novedades de la 2.3
+
+Si ya tienes la 2.2, añade estos mods a tu carpeta `mods`. **Sin ellos no se puede entrar a un servidor con la 2.3.**
+
+| Mod | Versión | Dónde |
+|---|---|---|
+| [Iron Chests](https://modrinth.com/mod/iron-chests) | 1.20.1-14.4.4 | Cliente y servidor |
+| [Double Iron Chests](https://www.curseforge.com/minecraft/mc-mods/double-iron-chests/files/8829694) | 1.20.1-1.1.6 | Cliente y servidor |
+| [Carry On](https://modrinth.com/mod/carry-on) | 2.1.6 | Cliente y servidor |
+| [Iron Furnaces](https://modrinth.com/mod/iron-furnaces) | 4.1.6 | Cliente y servidor |
+| [Quark](https://modrinth.com/mod/quark) y [Zeta](https://modrinth.com/mod/zeta) | 4.0-462 y 1.0-31 | Cliente y servidor |
+| Autistas: guardia con Tinkers (`guardia.py`) | 1.0.0 | Cliente y servidor |
+| [ServerCore](https://modrinth.com/mod/servercore) | 1.5.2 | Solo servidor |
+
+- **Double Iron Chests se baja aparte**, desde su página: su autor no permite incluirlo en otros paquetes.
+- **Bloquear con Tinkers:** espada, cuchilla, hachas, martillos y guadaña ya usan la guardia de Epic Fight. Antes, el puente entre los dos mods la reservaba a herramientas con la mejora *Blocking*. Las que usan el clic derecho para otra cosa (jabalina, shuriken, swasher) siguen igual.
+- **Dos datapacks en el servidor:** el bambú se quema en el horno y da carbón vegetal, y 1 carne podrida se convierte en 2 de cuero.
 
 ## Instalar el cliente
 
@@ -57,6 +75,7 @@ Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te 
 | Z / Y | Accesorios / modo de disparo | TaCZ |
 | J / . / [ / \ | Tumbarse / inspeccionar / interactuar / zoom | TaCZ |
 | , | Guardar el arma de fuego | Epic Arsenal |
+| Agacharse + clic der. (manos vacías) | Levantar cofres y animales | Carry On |
 | B / U | Mochila / accesorios | Traveler's Backpack, Curios |
 | − / F10 | Cambiar herramienta / habilidad de la mochila | Traveler's Backpack |
 | Bloq Mayús (mantener) | Hablar por voz | Simple Voice Chat |
@@ -102,11 +121,12 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 python resolve.py      # agrega o quita mods sin tocar las versiones ya probadas (--actualizar las sube todas)
 python fetch.py        # descarga y revisa dependencias
 python packs.py        # resource packs
-sh construir.sh        # arte, interfaz manga, datapack y mod
+sh construir.sh        # arte, interfaz manga, datapack y mods propios
+python guardia.py      # solo el mini mod de guardia con Tinkers (guardia/)
 python package.py      # zips en entrega/
 sh gradle.sh runGameTestServer   # pruebas de regalos y trueques
 ```
 
-`package.py` necesita la carpeta `server/` con Forge instalado (`java -jar forge-1.20.1-47.4.29-installer.jar --installServer server`). `patches/PatchEfmca.java` corrige el puente MCA + Epic Fight para servidores dedicados.
+`package.py` necesita la carpeta `server/` con Forge instalado (`java -jar forge-1.20.1-47.4.29-installer.jar --installServer server`). Los datapacks del servidor están al final de `package.py`. `patches/PatchEfmca.java` corrige el puente MCA + Epic Fight para servidores dedicados.
 
 Cada mod y resource pack pertenece a su autor y conserva su licencia. Varios no permiten redistribuirlos: no publiques los zips sin revisarlas.

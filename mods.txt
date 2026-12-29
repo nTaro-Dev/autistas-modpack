@@ -27,6 +27,12 @@ both cf:1845958   # Mob Spellcasters (mobs con hechizos de Iron's via datapack)
 both mr:epic-fight-skill-tree
 both mr:slice-and-dice
 both mr:createaddition
+# --- almacenamiento y comodidad
+both mr:iron-chests
+both cf:1674115 8829694   # Double Iron Chests 1.1.6
+both mr:carry-on
+both mr:iron-furnaces 4.1.6   # la 4.1.8 es beta
+both mr:quark   # trae Zeta como dependencia
 # --- vida / exploracion
 both mr:naturalist
 both mr:waystones
@@ -83,6 +89,7 @@ client mr:rubidium-extra
 client mr:memoryleakfix
 server mr:chunky
 server mr:spark
+server mr:servercore
 # --- interfaz
 both mr:jei 15.20.0.132   # las 15.7x rompen 3 paginas de Tinkers en JEI
 both mr:jade

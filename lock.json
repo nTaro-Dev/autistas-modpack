@@ -128,6 +128,24 @@
   "why": "lista"
  },
  {
+  "key": "mr:joEfVgkn",
+  "slug": "carry-on",
+  "title": "Carry On",
+  "version": "2.1.6",
+  "channel": "release",
+  "date": "2026-12-21",
+  "file": "carryon-forge-1.20.1-2.1.6.jar",
+  "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/ZB4PFIjQ/carryon-forge-1.20.1-2.1.6.jar",
+  "sha1": "9a2accc1c12fb72e9c295b3a8b9fc32eb7eea19d",
+  "sha512": "836e4da2686e3c2883ce5c8238877720a3dfc939e1af589af420450365f24bd33afcc1a3c2a96d8636f0110a75be4d3854cd055bdf73f9a5809daa7a731a4ca2",
+  "size": 554941,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:fALzjamp",
   "slug": "chunky",
   "title": "Chunky",
@@ -314,6 +332,27 @@
   "deps": [],
   "side": "both",
   "why": "irons-spells-n-spellbooks"
+ },
+ {
+  "key": "cf:1674115",
+  "slug": "double-iron-chests",
+  "title": "Double Iron Chests",
+  "version": "doublechests-1.20.1-1.1.6.jar",
+  "channel": "release",
+  "date": "2026-09-07",
+  "file": "doublechests-1.20.1-1.1.6.jar",
+  "url": null,
+  "sha1": "17154cd472bc6e73acf56b263853880e18e33fcf",
+  "size": 145539,
+  "fileID": 8829694,
+  "client": "?",
+  "server": "?",
+  "deps": [],
+  "cfdeps": [
+   228756
+  ],
+  "side": "both",
+  "why": "lista"
  },
  {
   "key": "mr:tpehi7ww",
@@ -670,6 +709,42 @@
   "deps": [
    "mr:P2rffivS"
   ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:P3iIrPH3",
+  "slug": "iron-chests",
+  "title": "Iron Chests",
+  "version": "1.20.1-14.4.4",
+  "channel": "release",
+  "date": "2023-12-09",
+  "file": "ironchest-1.20.1-14.4.4.jar",
+  "url": "https://cdn.modrinth.com/data/P3iIrPH3/versions/YjbOtYwN/ironchest-1.20.1-14.4.4.jar",
+  "sha1": "4b2dd0f581e40f8bd6f6e63b2d84c06dfde2c4eb",
+  "sha512": "5d41daa11bbc5c98c98faf6641993a47bce92c56204cec745686396e4f912b67abbc29f9fefcc5fd89422c37c3b34c191bfcc6479b28d7a07886cd279c0d6d99",
+  "size": 311290,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:yPlaLxD1",
+  "slug": "iron-furnaces",
+  "title": "Iron Furnaces",
+  "version": "4.1.6",
+  "channel": "release",
+  "date": "2024-03-05",
+  "file": "ironfurnaces-1.20.1-4.1.6.jar",
+  "url": "https://cdn.modrinth.com/data/yPlaLxD1/versions/fGEswUMR/ironfurnaces-1.20.1-4.1.6.jar",
+  "sha1": "ce28ca1679c9c353b8e4391b45499f16b19b6648",
+  "sha512": "1ccccbc2b81f6580424e63e910df53c68bd5ef1fa952a57536b73b88a45466e5105585e0db1e1fa9ad2e764da092341bad1deb474d781edcff83f54e3c432402",
+  "size": 609038,
+  "client": "required",
+  "server": "required",
+  "deps": [],
   "side": "both",
   "why": "lista"
  },
@@ -1172,6 +1247,26 @@
   "why": "illager-invasion"
  },
  {
+  "key": "mr:qnQsVE2z",
+  "slug": "quark",
+  "title": "Quark",
+  "version": "1.20.1-4.0-462",
+  "channel": "release",
+  "date": "2025-04-16",
+  "file": "Quark-4.0-462.jar",
+  "url": "https://cdn.modrinth.com/data/qnQsVE2z/versions/DijQLauD/Quark-4.0-462.jar",
+  "sha1": "9b0fb82995622a0070c00827c698c43b49d9d14b",
+  "sha512": "585b182ccd51066e841141c9bc74fe8b820df86119828b7542b56771c3fcaf8bcc92f9d67f4e87736e82a45bb9166f71c015b95e230f964215290707b6475eed",
+  "size": 14935230,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:MVARlG2f"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:2gvRmQXx",
   "slug": "radium",
   "title": "Radium",
@@ -1262,6 +1357,24 @@
   "deps": [],
   "side": "client",
   "why": "controlling"
+ },
+ {
+  "key": "mr:4WWQxlQP",
+  "slug": "servercore",
+  "title": "ServerCore",
+  "version": "1.5.2+1.20.1",
+  "channel": "release",
+  "date": "2024-11-22",
+  "file": "servercore-forge-1.5.2+1.20.1.jar",
+  "url": "https://cdn.modrinth.com/data/4WWQxlQP/versions/rx1c7m6q/servercore-forge-1.5.2%2B1.20.1.jar",
+  "sha1": "75c6418edc76da55ec89f417e8c43c9d1873fceb",
+  "sha512": "650f54dcf6d44e26cbc180ca5779857574692f02ff2a55146ed085db1665dde7fb578c75d655e3de064ed56599bc6d38dd547f5f123381c0a54867b98f805b0c",
+  "size": 1508496,
+  "client": "unsupported",
+  "server": "required",
+  "deps": [],
+  "side": "server",
+  "why": "lista"
  },
  {
   "key": "mr:kepjj2sy",
@@ -1911,5 +2024,23 @@
   ],
   "side": "both",
   "why": "lista"
+ },
+ {
+  "key": "mr:MVARlG2f",
+  "slug": "zeta",
+  "title": "Zeta",
+  "version": "1.20.1-1.0-31",
+  "channel": "release",
+  "date": "2025-12-15",
+  "file": "Zeta-1.0-31.jar",
+  "url": "https://cdn.modrinth.com/data/MVARlG2f/versions/mSER3jBI/Zeta-1.0-31.jar",
+  "sha1": "8c4a8ef0444b53ff408d5b89126285031081d92f",
+  "sha512": "0b14233864d8fdad148c33971731d8e9638d2cdceab8977162448598d78b74beb838913d445e065f6e0bf0d5cf36b8b843fc576ce47ab9899b3f2d7c713eefef",
+  "size": 1006518,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "quark"
  }
 ]
