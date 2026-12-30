@@ -47,8 +47,16 @@ impl Publicacion {
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct Novedades {
     pub pack: Publicacion,
-    /// Versión y página de un launcher más nuevo que este.
-    pub launcher: Option<(String, String)>,
+    pub launcher: Option<NuevoLauncher>,
+}
+
+/// Un launcher más nuevo que este.
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct NuevoLauncher {
+    pub version: String,
+    pub pagina: String,
+    /// Enlace, tamaño y SHA-256 del ejecutable. Sin hash publicado no se instala solo.
+    pub exe: Option<(String, u64, String)>,
 }
 
 fn numeros(v: &str) -> Vec<u64> { v.split('.').map(|p| p.chars().take_while(char::is_ascii_digit).collect::<String>().parse().unwrap_or(0)).collect() }
@@ -58,9 +66,12 @@ fn elegir(releases: Vec<Release>, version_launcher: &str) -> Result<Novedades> {
     publicas.sort_by(|a, b| b.published_at.cmp(&a.published_at));
     let launcher = publicas
         .iter()
-        .filter_map(|r| Some((r.tag_name.strip_prefix(ETIQUETA_LAUNCHER)?.to_string(), r.html_url.clone())))
-        .max_by_key(|(v, _)| numeros(v))
-        .filter(|(v, _)| numeros(v) > numeros(version_launcher));
+        .filter_map(|r| {
+            let exe = r.assets.iter().find(|a| a.name.ends_with(".exe")).and_then(|a| Some((a.browser_download_url.clone(), a.size, a.digest.as_ref()?.strip_prefix("sha256:")?.to_string())));
+            Some(NuevoLauncher { version: r.tag_name.strip_prefix(ETIQUETA_LAUNCHER)?.to_string(), pagina: r.html_url.clone(), exe })
+        })
+        .max_by_key(|l| numeros(&l.version))
+        .filter(|l| numeros(&l.version) > numeros(version_launcher));
     let pack = publicas
         .into_iter()
         .filter(|r| !r.tag_name.starts_with(ETIQUETA_LAUNCHER))
@@ -105,7 +116,7 @@ mod pruebas {
         ])).unwrap();
         let n = elegir(r, "1.9.0").unwrap();
         assert_eq!(n.pack.etiqueta, "v2.4.0");
-        assert_eq!(n.launcher.unwrap().0, "1.10.0");
+        assert_eq!(n.launcher.unwrap(), NuevoLauncher { version: "1.10.0".into(), pagina: "https://x/launcher-v1.10.0".into(), exe: None }, "sin hash no se instala solo");
     }
 
     #[test]

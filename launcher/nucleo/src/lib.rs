@@ -3,6 +3,7 @@ pub mod ajustes;
 pub mod cuenta;
 pub mod github;
 pub mod lanzar;
+pub mod launcher;
 pub mod minecraft;
 pub mod oficial;
 pub mod opciones;

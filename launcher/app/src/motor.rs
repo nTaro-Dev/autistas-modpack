@@ -1,10 +1,10 @@
 //! Trabajo en segundo plano: red, instalación, cuenta y juego. Avisa a la ventana con eventos.
 use nucleo::cuenta::{id_aplicacion, Acceso, Caducada, Cuenta, Entrada, Pendiente, APROBADA};
-use nucleo::github::{self, Novedades, Publicacion};
+use nucleo::github::{self, Novedades, NuevoLauncher, Publicacion};
 use nucleo::red::Red;
 use nucleo::rutas::Rutas;
 use nucleo::sincronizar::{reponer, sincronizar, Estado, Resumen};
-use nucleo::{aviso, lanzar, minecraft, oficial, Avisar, Progreso};
+use nucleo::{aviso, lanzar, launcher, minecraft, oficial, Avisar, Progreso};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
@@ -21,6 +21,8 @@ pub enum Evento {
     Caducada,
     Cara([u32; 64]),
     OficialAbierto,
+    /// Ejecutable nuevo ya instalado: hay que abrirlo y cerrar este.
+    LauncherListo(PathBuf),
     JuegoAbierto,
     JuegoEnMarcha,
     JuegoCerrado { bien: bool, causa: String, informe: Option<PathBuf> },
@@ -178,6 +180,14 @@ impl Motor {
             };
             if r.as_ref().is_err_and(|e| e.is::<Caducada>()) { b.decir(Evento::Caducada); }
             b.decir(Evento::Terminado(r.map_err(texto)));
+        }));
+    }
+    pub fn actualizar_launcher(&mut self, n: NuevoLauncher) {
+        let b = self.base.clone();
+        self.trabajo = Some(self.hilos.spawn(async move {
+            let b2 = b.clone();
+            let avisar: Avisar = Arc::new(move |p| b2.decir(Evento::Progreso(p)));
+            b.decir(match launcher::actualizar(&b.rutas, &b.red, &n, &avisar).await { Ok(r) => Evento::LauncherListo(r), Err(e) => Evento::Terminado(Err(texto(e))) });
         }));
     }
     pub fn cancelar(&mut self) { if let Some(t) = self.trabajo.take() { t.abort(); } }

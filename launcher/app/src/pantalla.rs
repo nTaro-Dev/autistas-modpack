@@ -30,6 +30,7 @@ pub enum Accion {
     Comprobar,
     Salir,
     Hacer(Tarea),
+    ActualizarLauncher,
     Cancelar,
     Buscar,
     Ver(Vista),
@@ -379,10 +380,12 @@ impl Pintor<'_, '_> {
 
     fn novedades(&mut self, mut y: f32) -> f32 {
         let e = self.e;
-        if let Some((v, url)) = e.nov.as_ref().and_then(|n| n.launcher.as_ref()) {
-            let encima = self.zona([X, y, X + ANCHO, y + 40.0], Accion::Web(url.clone()));
+        if let Some(n) = e.nov.as_ref().and_then(|n| n.launcher.as_ref()).filter(|_| e.ocupado.is_none() && !e.jugando) {
+            // Fuera de Windows no se publica ejecutable: se abre la página.
+            let (accion, t) = if cfg!(windows) && n.exe.is_some() { (Accion::ActualizarLauncher, "Actualizar ahora") } else { (Accion::Web(n.pagina.clone()), "Descargarlo") };
+            let encima = self.zona([X, y, X + ANCHO, y + 40.0], accion);
             self.l.caja(X, y, X + ANCHO, y + 40.0, if encima { ROJO } else { TINTA });
-            self.l.texto(Letra::Negrita, 14.0, X + 14.0, linea_base(Letra::Negrita, 14.0, y, 40.0), 0.0, PAPEL, &format!("Hay un launcher nuevo, el {v}. Descargarlo"));
+            self.l.texto(Letra::Negrita, 14.0, X + 14.0, linea_base(Letra::Negrita, 14.0, y, 40.0), 0.0, PAPEL, &format!("Hay un launcher nuevo, el {}. {t}", n.version));
             y += 58.0;
         }
         if let Some((r, titulo)) = &e.resumen { y = self.resumen(y, r, titulo); }

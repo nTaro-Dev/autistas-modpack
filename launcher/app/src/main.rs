@@ -113,6 +113,11 @@ impl App {
                 self.e.ocupado = Some(Progreso { fase: "Preparando".into(), ..Default::default() });
                 self.motor.trabajar(t, self.e.nov.as_ref().map(|n| n.pack.clone()), self.e.ajustes.ram_mb);
             }
+            Accion::ActualizarLauncher => if let Some(n) = self.e.nov.as_ref().and_then(|n| n.launcher.clone()) {
+                (self.e.error, self.e.medida) = (None, None);
+                self.e.ocupado = Some(Progreso { fase: "Descargando el launcher nuevo".into(), ..Default::default() });
+                self.motor.actualizar_launcher(n);
+            },
             Accion::Cancelar => {
                 self.motor.cancelar();
                 self.e.ocupado = None;
@@ -215,7 +220,7 @@ impl ApplicationHandler<Evento> for App {
         bucle.set_control_flow(if visible && self.e.late() { ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(50)) } else { ControlFlow::Wait });
     }
 
-    fn user_event(&mut self, _: &ActiveEventLoop, ev: Evento) {
+    fn user_event(&mut self, bucle: &ActiveEventLoop, ev: Evento) {
         match ev {
             Evento::Novedades(Ok(n)) => {
                 self.e.notas = marcado::leer(&n.pack.notas);
@@ -269,6 +274,13 @@ impl ApplicationHandler<Evento> for App {
             }
             Evento::Cara(c) => self.e.cara = Some(c),
             Evento::OficialAbierto => self.e.oficial_abierto = true,
+            Evento::LauncherListo(exe) => match std::process::Command::new(exe).arg(sistema::RELEVO).spawn() {
+                Ok(_) => return bucle.exit(),
+                Err(e) => {
+                    self.e.ocupado = None;
+                    self.gritar(format!("El launcher nuevo está instalado, pero no se pudo abrir: {e}. Ciérralo y ábrelo tú"), None);
+                }
+            },
             Evento::JuegoAbierto => self.e.jugando = true,
             Evento::JuegoEnMarcha => {
                 if let Some(v) = &self.ventana { v.set_minimized(true); }
@@ -331,6 +343,7 @@ impl ApplicationHandler<Evento> for App {
 fn main() -> anyhow::Result<()> {
     let rutas = Rutas::del_usuario()?;
     let Some(_cerrojo) = sistema::unico(&rutas.raiz) else { return Ok(()) };
+    std::thread::spawn(nucleo::launcher::limpiar);
     let bucle = EventLoop::<Evento>::with_user_event().build()?;
     let mut e = Estado::nuevo(Ajustes::cargar(&rutas), ram_max());
     e.titular = Cuenta::cargar(&rutas).map(|c| Titular::Listo(c.nombre));
