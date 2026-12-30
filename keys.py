@@ -31,6 +31,9 @@ KEYS = {
     # ParCool: Alt esquiva como en Epic Fight (en modo combate manda el de Epic Fight); X se agacha y se desliza (TaCZ usa la X solo con un arma de fuego en la mano)
     "key.parcool.fast_move": "left.control", "key.parcool.dodge": "left.alt", "key.parcool.breakfall": "left.alt", "key.parcool.horizontal_wall_run": "left.alt",
     "key.parcool.crawl": "x", "key.parcool.hide_in_block": "x", "key.parcool.open_setting_skilltree": "delete", "key.parcool.enable": "unknown",
+    # Parties: de serie usa Alt, Inicio y F7, ya ocupadas. Ctrl derecho (mantener) muestra el cursor y el menu del grupo; Intro, el rastreador de companeros
+    "key.parties.alt_screen": "right.control", "key.parties.toggle_party_tracker": "enter", "key.parties.position_hud": "unknown", "key.parties.config_screen": "unknown",
+    "key.parties.tutorial_next": "unknown", "key.parties.tutorial_prev": "unknown",
     # Aviones: de serie, R baja del avion en pleno vuelo y B abre tambien la mochila
     "key.immersive_aircraft.dismount": "backspace", "key.immersive_aircraft.boost": "left.control",
     "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",

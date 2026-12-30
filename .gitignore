@@ -2,9 +2,11 @@
 /cache/
 /client/*
 !/client/config/
+!/client/defaultconfigs/
 !/client/options.txt
 /server/*
 !/server/config/
+!/server/defaultconfigs/
 /extra_mods/autistas-*.jar
 /entrega/
 /limpio/

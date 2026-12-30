@@ -1,0 +1,3 @@
+[other]
+	#Make actions needing fast-run available with normal sprint
+	enable_actions_with_sprint = true

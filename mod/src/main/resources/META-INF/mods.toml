@@ -120,7 +120,7 @@ ordering="AFTER"
 side="BOTH"
 
 [[dependencies.sinergia]]
-modId="reforged"
+modId="tiered"
 mandatory=false
 versionRange="*"
 ordering="AFTER"

@@ -99,6 +99,16 @@ put("data/c/tags/items/shields.json", {"values": ["#forge:tools/shields"]})
 for parte, forge in (("head", "helmets"), ("chest", "chestplates"), ("leg", "leggings"), ("foot", "boots")):
     put(f"data/minecraft/tags/items/{parte}_armor.json", {"values": [f"#forge:armors/{forge}"]})
 
+# --- 4c. Reforged pide atributos de 1.20.5 para el alcance: en 1.20.1 no existen y las cualidades Extended y Berserk salian vacias.
+z = jar("tiered")
+for n in z.namelist():
+    if n.startswith("data/tiered/tiered_modifiers/tiers/") and b"interaction_range" in z.read(n):
+        F[n] = z.read(n).decode().replace("minecraft:player.block_interaction_range", "forge:block_reach").replace("minecraft:player.entity_interaction_range", "forge:entity_reach")
+# Los martillos para cambiar de cualidad solo se conseguian por 64 esmeraldas y de uno en uno: ahora tambien se fabrican.
+for martillo, centro in (("armorers", "leather"), ("toolsmiths", "flint"), ("weaponsmiths", "gold_ingot")):
+    put(f"data/sinergia/recipes/{martillo}_hammer.json", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["BCB", " S ", " S "],
+        "key": {"B": item("minecraft:iron_block"), "C": item("minecraft:" + centro), "S": item("minecraft:stick")}, "result": item(f"tiered:{martillo}_hammer")})
+
 # --- 5. Regalos de MCA: magia para bibliotecarios y clerigos, armas de Epic Fight para guardias
 put("data/irons_spellbooks/gifts/magia.json", {
     "conditions": [{"age_group": "child", "satisfaction_boost": -10}, {"profession": "minecraft:librarian", "satisfaction_boost": 25},
@@ -124,7 +134,7 @@ for p, c in F.items():
     (out / p).parent.mkdir(parents=True, exist_ok=True)
     (out / p).write_text(c, encoding="utf-8")
 # Orden AFTER: el datapack se aplica encima del de cada mod. Opcionales, para poder quitar mods sin romper el arranque.
-mods = "epicfight irons_spellbooks create tconstruct tacz buildcraftcore farmersdelight mca mobspells naturalist variantsandventures illagerinvasion mutantmonsters friendsandfoes terralith fallingtrees reforged wom".split()
+mods = "epicfight irons_spellbooks create tconstruct tacz buildcraftcore farmersdelight mca mobspells naturalist variantsandventures illagerinvasion mutantmonsters friendsandfoes terralith fallingtrees tiered wom".split()
 toml = (out / "META-INF/mods.toml").read_text(encoding="utf-8").split("\n[[dependencies")[0].rstrip() + "\n"
 toml += "".join(f'\n[[dependencies.sinergia]]\nmodId="{m}"\nmandatory=false\nversionRange="*"\nordering="AFTER"\nside="BOTH"\n' for m in mods)
 (out / "META-INF/mods.toml").write_text(toml, encoding="utf-8")

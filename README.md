@@ -1,4 +1,4 @@
-# Autistas 2.4 · Forge 1.20.1 (47.4.29)
+# Autistas 2.5 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create y aldeas de MCA, conectados entre sí y con interfaz manga.
 
@@ -24,7 +24,9 @@ Extrae `Autistas-Servidor.zip` en una carpeta nueva y abre `iniciar.bat` (Window
 - Para generar terreno por adelantado y evitar tirones: `chunky radius 1500` y luego `chunky start`.
 - Para el chat de voz, abre también el puerto **UDP 24454** en el router o en tu hosting. Se cambia en `config/voicechat/voicechat-server.properties`.
 - Cliente y servidor deben usar la misma versión del pack.
-- Si traes un mundo de una versión anterior, haz una copia y pon su contenido dentro de `world`, sin borrar `world/datapacks`.
+- Si traes un mundo de una versión anterior, haz una copia y pon su contenido dentro de `world`, sin borrar `world/datapacks`. Después, para que se apliquen los arreglos de la 2.5:
+  - Antes de abrir, copia `defaultconfigs/parcool-server.toml` en `world/serverconfig` y reemplaza el que haya.
+  - Con el servidor abierto, escribe en su consola `datapack disable "mod:sinergia"` y luego `datapack enable "mod:sinergia" last`. Solo hace falta una vez.
 
 **Jugadores no premium:** el servidor viene solo para cuentas premium (`online-mode=true`). Si lo abres con `online-mode=false`, cualquiera puede entrar con el nombre de otro, así que usa lista blanca o un mod de contraseñas. El mod de skins ya está puesto: busca la skin por el nombre y nunca cambia la de una cuenta premium. Cada jugador puede elegir otra con `/skin`.
 
@@ -41,11 +43,28 @@ Con **P** se abre el panel social. También hay comandos:
 
 Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te hiera un mob u otro jugador. Si alguien cambia su oferta en un trueque, ambos deben aceptar de nuevo.
 
+## Grupos (party)
+
+Al ir en grupo ves la vida de tus compañeros en pantalla, repartes la experiencia con quien esté a menos de 64 bloques y no os hacéis daño entre vosotros. Caben 5 jugadores.
+
+| Comando | Qué hace |
+|---|---|
+| `/party invite jugador` | Invita (y crea el grupo si no lo tienes). La invitación caduca en 60 s |
+| `/party accept` · `/party decline` | Responde a la invitación |
+| `/party leave` · `/party disband` | Salir / disolver el grupo |
+| `/party kick jugador` · `/party promote jugador` | Expulsar / ceder el liderazgo |
+| `/party friendlyfire on` · `off` | Permitir o no el daño entre compañeros |
+| `/party help` | Guía dentro del juego |
+
+`/p` y `/parties` hacen lo mismo que `/party`.
+
 ## Teclas
 
 | Tecla | Acción | Mod |
 |---|---|---|
 | P | Panel social | Autistas |
+| Intro | Ver dónde están tus compañeros de grupo | Parties |
+| Ctrl der. (mantener) | Cursor y menú para mover o cambiar los marcos del grupo | Parties |
 | Clic izq. / der. | Atacar / bloquear (con arma de fuego: disparar / apuntar) | Epic Fight, TaCZ |
 | Mantener clic izq. | Habilidad del arma | Epic Fight |
 | Alt izq. / Espacio | Esquivar / movilidad | Epic Fight, ParCool |
@@ -53,7 +72,7 @@ Las peticiones caducan en 60 s. No hay TPA durante los 10 s siguientes a que te 
 | Clic der. (mantener) | Colgarse de un borde o deslizarse por una pared | ParCool |
 | Ctrl izq. + X | Deslizarse; X sola, arrastrarse | ParCool |
 | Alt izq. en el aire | Correr por la pared, o rodar al caer | ParCool |
-| Supr | Ajustes y habilidades de parkour | ParCool |
+| Supr | Ajustes de parkour | ParCool |
 | G / H | Fijar objetivo / modo combate o minería | Epic Fight |
 | K / N | Habilidades / árbol de habilidades | Epic Fight |
 | F5 / F4 | Cambiar de cámara / cambiar de hombro | Shoulder Surfing |
@@ -90,11 +109,12 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - Los aldeanos de MCA aprecian como regalo la magia (bibliotecarios y clérigos) y las armas de Epic Fight (guardias).
 
 - Falling Trees tira también los árboles de Terralith y los de slime de Tinkers, incluidos baobabs y árboles gigantes.
-- Reforged (Tiered) da una cualidad al azar a armas, herramientas, arcos, escudos y armaduras, también a las de Epic Fight, Weapons of Miracles, Iron's Spells, Farmer's Delight y Create. Para cambiarla, usa en un yunque el martillo que venden los aldeanos herreros.
-- ParCool usa las animaciones de Epic Fight en modo combate (H). En ese modo, Alt esquiva con Epic Fight.
+- Reforged (Tiered) da una cualidad al azar a armas, herramientas, arcos, escudos y armaduras, también a las de Epic Fight, Weapons of Miracles, Iron's Spells, Farmer's Delight y Create. Para cambiarla, ponla en un yunque junto a su martillo (de armero, de herramientas o de armas): sale otra al azar, aunque el objeto esté gastado. El martillo se fabrica con 2 bloques de hierro, 2 palos y cuero, pedernal u oro, y también lo venden los aldeanos herreros.
+- ParCool usa las animaciones de Epic Fight en modo combate (H). En ese modo, Alt esquiva con Epic Fight. Todos los movimientos están disponibles desde el principio, sin comprarlos con niveles.
 - Create: New Age añade electricidad a Create y funciona junto a Create Crafts & Additions.
+- Create: Power Grid simula una red eléctrica de verdad: voltaje, corriente, pérdidas, generadores, transformadores, cables y circuitos. Power Chip encapsula esos circuitos en un chip, Diesel Generators añade motores y refinado de petróleo, y Pantographs & Wires, catenarias y pantógrafos para los trenes. Dentro del juego, mantén W sobre un objeto para ver cómo se usa.
 - Los animales repetidos entre Alex's Mobs y Naturalist están unificados.
-- `autistas-3d.zip` da volumen a las herramientas de Tinkers, con sus materiales, y a unos 1800 objetos de otros mods. Con él, las mejoras de Tinkers no se dibujan sobre la herramienta: míralas en su descripción. Si prefieres el estilo plano, quita ese paquete en *Opciones → Paquetes de recursos*.
+- `autistas-3d.zip` da volumen a las herramientas de Tinkers, con sus materiales, y a unos 1900 objetos de otros mods. Con él, las mejoras de Tinkers no se dibujan sobre la herramienta: míralas en su descripción. Si prefieres el estilo plano, quita ese paquete en *Opciones → Paquetes de recursos*.
 - En el servidor, el bambú se quema en el horno y da carbón vegetal, y 1 carne podrida se convierte en 2 de cuero (datapacks en `world/datapacks`).
 - Al morir, tus cosas quedan en una tumba (Corail Tombstone). Reapareces con una llave que te guía hasta ella.
 
@@ -110,6 +130,8 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - No subas Reforged a la 1.1.0: su librería UnionLib 13 cierra el servidor con este pack.
 - No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite. El de ParCool pide la 20.15.5, pero funciona con la 20.15.4: `autistas-versiones` se lo indica a Forge.
 - No añadas Valkyrien Skies ni Clockwork: chocan con Radium al abrir el mundo, y un bloque de Clockwork impide guardarlo. Create Aeronautics solo existe para NeoForge 1.21.1.
+- Create: Electro Energetics tampoco existe para Forge 1.20.1; en su lugar va Power Grid. No añadas Power Grid - LEDs 0.1.0: cierra los servidores dedicados.
+- En el log del servidor salen `Native backend failed to load` y `An error occurred building event handler` de Power Grid: no afectan.
 - No actives `enable_sky_angle_caching_in_worldrenderer` en `config/badoptimizations.txt`: choca con Citadel, la librería de Alex's Mobs.
 
 ## Modificar el pack
@@ -121,6 +143,7 @@ python resolve.py      # agrega o quita mods sin tocar las versiones ya probadas
 python fetch.py        # descarga y revisa dependencias
 python packs.py        # resource packs
 sh construir.sh        # arte, interfaz manga, datapack y mods propios
+python sinergia.py     # mete el datapack en el mod propio sin recompilarlo (sin Gradle)
 python guardia.py      # solo el mini mod de guardia con Tinkers (guardia/)
 python versiones.py    # solo el que permite ParCool con Epic Fight 20.15.4 (versiones/)
 python tresd.py        # solo el resource pack 3D, a partir de las texturas de cada mod

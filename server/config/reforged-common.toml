@@ -18,5 +18,5 @@
 #
 #Default: false
 #-------------------------------------------
-"Boolean: Can Broken Items Be Reforged" = false
+"Boolean: Can Broken Items Be Reforged" = true
 

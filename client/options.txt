@@ -324,3 +324,11 @@ key_key.parcool.open_setting_skilltree:key.keyboard.delete
 key_key.parcool.enable:key.keyboard.unknown
 key_key.immersive_aircraft.dismount:key.keyboard.backspace
 key_key.immersive_aircraft.boost:key.keyboard.left.control
+key_key.parties.config_screen:key.keyboard.unknown
+key_key.parties.alt_screen:key.keyboard.right.control
+key_key.parties.position_hud:key.keyboard.unknown
+key_key.parties.toggle_party_tracker:key.keyboard.enter
+key_key.parties.tutorial_next:key.keyboard.unknown
+key_key.parties.tutorial_prev:key.keyboard.unknown
+key_key.dragonlib.overlay_interaction_mode:key.keyboard.unknown
+key_powergrid.keyinfo.alternate_wire_placement:key.keyboard.left.control

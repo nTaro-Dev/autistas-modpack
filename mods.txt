@@ -29,6 +29,10 @@ both mr:slice-and-dice
 both mr:createaddition
 both mr:create-new-age
 both mr:immersive-aircraft   # Create Aeronautics solo existe para NeoForge 1.21.1; Clockwork + Valkyrien Skies tumban el servidor (Radium y su canon de entregas)
+both mr:power-grid   # Create: Electro Energetics solo existe para NeoForge 1.21.1; Power Grid simula la misma electricidad (voltaje, corriente, perdidas) en Forge 1.20.1
+both mr:create-power-chip
+both mr:create-diesel-generators
+both mr:create-pantographs-and-wires   # catenarias y pantografos; beta
 both mr:parcool
 both mr:official-epic-x-parcool
 # --- almacenamiento y comodidad
@@ -57,6 +61,7 @@ both mr:towns-and-towers
 both mr:structory-towers
 client mr:ambientsounds
 # --- social y progresion
+both cf:358243 10584263   # Parties: /party; autoriza su uso en modpacks
 both mr:simple-voice-chat
 both mr:tiered 1.20.1-1.0.12-Forge   # Reforged: la rama Forge 1.20.1 de Tiered (Tiered More solo existe para 1.21.1)
 both mr:unionlib 1.20.1-12.1.1-Forge   # la 13.x (Reforged 1.1.0) cierra el servidor: choca con otro mod en Item.getPlayerPOVHitResult
