@@ -9,13 +9,16 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.entity.player.PlayerContainerEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import yesman.epicfight.network.EpicFightNetworkManager;
 import yesman.epicfight.network.server.SPInitSkills;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 
-/** Arreglos entre mods del pack. Todo corre en el servidor; lo del cliente esta en los mixins. */
+/** Arreglos entre mods del pack. Lo de aqui corre en el servidor; lo del cliente esta en Vista y en los mixins. */
 @Mod("autistas_arreglos")
 public class Arreglos {
     public Arreglos() {
@@ -23,6 +26,7 @@ public class Arreglos {
         MinecraftForge.EVENT_BUS.addListener(this::abrirYunque);
         MinecraftForge.EVENT_BUS.addListener(this::reaparecer);
         MinecraftForge.EVENT_BUS.addListener(this::cambiarDimension);
+        if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("firstperson")) Vista.registrar();
     }
 
     /** Reforged solo manda sus cualidades al entrar. Si el cliente las pierde, sus objetos quedan sin nombre y el yunque cerraba el juego. */

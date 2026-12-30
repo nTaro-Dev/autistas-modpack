@@ -2,7 +2,7 @@
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
-VER, FORGE = "2.6.0", "47.4.29"
+VER, FORGE = "2.6.1", "47.4.29"
 lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8")); rp = json.loads((ROOT / "rp.json").read_text())
 extra = {p.name: p for p in (ROOT / "extra_mods").glob("*.jar")}
 PROPIOS = ["autistas-3d.zip", "autistas-manga.zip"]   # resource packs del pack: tresd.py y manga_ui.py

@@ -1,4 +1,4 @@
-# Autistas 2.6 · Forge 1.20.1 (47.4.29)
+# Autistas 2.6.1 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create, Mekanism y Applied Energistics 2, y aldeas de MCA, conectados entre sí y con interfaz manga.
 
@@ -118,7 +118,7 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - Create: Power Grid simula una red eléctrica de verdad: voltaje, corriente, pérdidas, generadores, transformadores, cables y circuitos. Power Chip encapsula esos circuitos en un chip, Diesel Generators añade motores y refinado de petróleo, y Pantographs & Wires, catenarias y pantógrafos para los trenes. Dentro del juego, mantén W sobre un objeto para ver cómo se usa.
 - **Energía FE:** Mekanism, Powah, Flux Networks, Applied Energistics 2, Create Crafts & Additions, Create: New Age y el inversor de Power Grid usan la misma energía (Forge Energy) y se conectan entre sí. Flux Networks la lleva sin cables, incluso a otra dimensión.
 - **Menas enteras:** al romper una mena con un pico cae toda la veta, también las de Mekanism, Powah, Create, New Age, Tinkers e Iron's Spells. Tarda más y gasta más pico cuanto mayor sea. Agáchate para romper solo un bloque. Se ajusta en `config/serilum/oreharvester.json`.
-- En primera persona ves tu cuerpo, también con las animaciones de Epic Fight. Con un arma de fuego se usan las manos de TaCZ.
+- En primera persona ves tu cuerpo, también con las animaciones de Epic Fight y con avatares de Figura (la cabeza del avatar se oculta para no tapar la vista). Con un arma de fuego se usan las manos de TaCZ.
 - SecurityCraft añade puertas con clave, cámaras, láseres y bloques reforzados. Sus bloques reforzados solo los rompe su dueño.
 - Los animales repetidos entre Alex's Mobs y Naturalist están unificados.
 - `autistas-3d.zip` da volumen a las herramientas de Tinkers, con sus materiales, y a unos 2500 objetos de otros mods. Con él, las mejoras de Tinkers no se dibujan sobre la herramienta: míralas en su descripción. Si prefieres el estilo plano, quita ese paquete en *Opciones → Paquetes de recursos*.
@@ -136,7 +136,8 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - La intro se quita con `intro = false` en `config/sinergia-client.toml`.
 - Las menas nuevas (Mekanism, Powah) y los meteoritos de Applied Energistics 2 solo aparecen en terreno que nadie haya visitado.
 - Si al entrar sale `Unexpected custom data from client`, has abierto un perfil de Forge sin los mods del pack: ábrelo desde la instancia de Autistas.
-- `autistas-arreglos` evita que el yunque cierre el juego con objetos de Reforged y que se pierdan las habilidades de Epic Fight al cambiar de dimensión. No lo quites.
+- `autistas-arreglos` evita que el yunque cierre el juego con objetos de Reforged y que se pierdan las habilidades de Epic Fight al cambiar de dimensión, y une First-person Model, Epic Fight y Figura. No lo quites.
+- Si un avatar de Figura te sigue tapando la vista, su cabeza no se llama `Head` en Blockbench: renombra ese grupo.
 - No subas Reforged a la 1.1.0: su librería UnionLib 13 cierra el servidor con este pack.
 - No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite. El de ParCool pide la 20.15.5, pero funciona con la 20.15.4: `autistas-versiones` se lo indica a Forge.
 - No añadas Valkyrien Skies ni Clockwork: chocan con Radium al abrir el mundo, y un bloque de Clockwork impide guardarlo. Create Aeronautics solo existe para NeoForge 1.21.1.
