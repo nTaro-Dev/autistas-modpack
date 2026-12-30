@@ -9,6 +9,7 @@ anyhow = "1.0.105"
 base64 = "0.23.1"
 dirs = "7.0.0"
 futures-util = "0.3.34"
+getrandom = "0.3"
 humantime = "2.4.0"
 # Dos listas de certificados: la de Windows (antivirus y redes que revisan el trafico) y la de Mozilla. Windows no instala una raiz hasta que un
 # programa suyo la pide: sin la segunda, en una PC nueva falla cdn.modrinth.com con UnknownIssuer.
@@ -17,7 +18,7 @@ serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.157", features = ["preserve_order"] }
 sha1 = "0.11.0"
 sha2 = "0.11.3"
-tokio = { version = "1.55.1", features = ["fs", "io-util", "process", "rt-multi-thread", "macros", "sync", "time"] }
+tokio = { version = "1.55.1", features = ["fs", "io-util", "process", "net", "rt-multi-thread", "macros", "sync", "time"] }
 zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
 
 [dev-dependencies]

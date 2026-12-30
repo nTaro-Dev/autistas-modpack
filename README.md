@@ -140,7 +140,7 @@ cargo build --release -p autistas-launcher      # el ejecutable queda en target/
 AUTISTAS_CAPTURAS=/tmp cargo test -p autistas-launcher capturas   # todas las pantallas en PNG
 ```
 
-**Inicio de sesión.** Mojang exige aprobar cada launcher, y este ya lo está (*Autiss Launcher* en Azure). Su identificador, que no es un secreto, está en `launcher/aplicacion-azure.txt`. No borres esa aplicación ni la cambies por otra: habría que pedir la aprobación de nuevo en <https://aka.ms/mce-reviewappid>.
+**Inicio de sesión.** Mojang exige aprobar cada launcher, y este ya lo está (*Autiss Launcher* en Azure). Su identificador, que no es un secreto, está en `launcher/aplicacion-azure.txt`. En *Authentication* tiene registrada la dirección `http://localhost` (*Mobile and desktop applications*), a la que vuelve el navegador al terminar; el método de código de dispositivo no sirve, porque Microsoft lo rechaza con «first party application». No borres esa aplicación ni la cambies por otra: habría que pedir la aprobación de nuevo en <https://aka.ms/mce-reviewappid>.
 
 **Publicar una versión del modpack:** nada nuevo. El launcher lee la release más reciente que tenga un `.mrpack`, así que basta con subir el de `package.py` como hasta ahora. Las marcadas como *pre-release* se ignoran: sirven para probar.
 

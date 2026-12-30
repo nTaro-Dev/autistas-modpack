@@ -15,8 +15,8 @@ pub enum Evento {
     Novedades(Result<Novedades, String>),
     Progreso(Progreso),
     Terminado(Result<Option<Resumen>, String>),
-    /// Código y página para iniciar sesión.
-    Codigo(Result<(String, String), String>),
+    /// Página de Microsoft que hay que abrir para iniciar sesión.
+    Pagina(Result<String, String>),
     Acceso(Result<Titular, String>),
     Caducada,
     Cara([u32; 64]),
@@ -195,11 +195,11 @@ impl Motor {
     pub fn entrar(&mut self) {
         let b = self.base.clone();
         self.en_entrada(async move {
-            let e = match b.entrada() { Ok(e) => e, Err(e) => return b.decir(Evento::Codigo(Err(texto(e)))) };
-            match e.pedir_codigo().await {
-                Err(x) => b.decir(Evento::Codigo(Err(texto(x)))),
+            let e = match b.entrada() { Ok(e) => e, Err(e) => return b.decir(Evento::Pagina(Err(texto(e)))) };
+            match e.empezar().await {
+                Err(x) => b.decir(Evento::Pagina(Err(texto(x)))),
                 Ok(c) => {
-                    b.decir(Evento::Codigo(Ok((c.user_code.clone(), c.enlace()))));
+                    b.decir(Evento::Pagina(Ok(c.enlace.clone())));
                     b.acceso(e.esperar(&c).await).await;
                 }
             }

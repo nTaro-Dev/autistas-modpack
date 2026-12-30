@@ -66,7 +66,8 @@ pub struct Estado {
     pub notas: Vec<Bloque>,
     pub sin_red: Option<String>,
     pub titular: Option<Titular>,
-    pub esperando: Option<(String, String)>,
+    /// Página de Microsoft abierta en el navegador.
+    pub esperando: Option<String>,
     pub comprobando: bool,
     pub cara: Option<[u32; 64]>,
     pub ocupado: Option<Progreso>,
@@ -490,12 +491,11 @@ impl Pintor<'_, '_> {
     fn cuenta(&mut self, mut y: f32) -> f32 {
         let e = self.e;
         match (&e.titular, &e.esperando) {
-            (None, Some((codigo, pagina))) => {
+            (None, Some(pagina)) => {
                 y = self.grande(y, "Inicia sesión");
-                y = self.normal(X, y + 12.0, ANCHO, 15.0, TINTA, "Sigue los pasos en la página de Microsoft que se abrió en tu navegador. Si te pide un código, es este:");
-                self.l.texto(Letra::Titulo, 58.0, X, linea_base(Letra::Titulo, 58.0, y + 14.0, 70.0), 0.0, TINTA, codigo);
-                self.boton(X, y + 100.0, "Abrir la página otra vez", Some(Accion::Web(pagina.clone())));
-                self.normal(X, y + 152.0, ANCHO, 14.0, GRIS, "Esta ventana seguirá sola cuando termines. Tu contraseña nunca pasa por el launcher.")
+                y = self.normal(X, y + 12.0, ANCHO, 15.0, TINTA, "Se abrió una página de Microsoft en tu navegador. Elige la cuenta que tiene Minecraft y acepta.");
+                self.boton(X, y + 16.0, "Abrir la página otra vez", Some(Accion::Web(pagina.clone())));
+                self.normal(X, y + 68.0, ANCHO, 14.0, GRIS, "Esta ventana seguirá sola cuando termines. Tu contraseña nunca pasa por el launcher.")
             }
             (Some(Titular::SinJuego(_)), _) => {
                 y = self.grande(y, "Esta cuenta no tiene Minecraft");
@@ -620,8 +620,8 @@ mod pruebas {
         pon("12-oficial-abierto", Estado { temporal: true, oficial_abierto: true, ..estado(None, Some("2.3.0")) });
         pon("13-oficial-ajustes", Estado { temporal: true, vista: Vista::Ajustes, ..estado(None, Some("2.3.0")) });
         let mut e = estado(None, None);
-        (e.esperando, e.vista) = (Some(("HK7PQ2XM".into(), "https://www.microsoft.com/link".into())), Vista::Cuenta);
-        pon("2-codigo", e);
+        (e.esperando, e.vista) = (Some("https://login.microsoftonline.com".into()), Vista::Cuenta);
+        pon("2-navegador", e);
         let mut e = estado(Some(Titular::SinJuego(Pendiente("".into()))), None);
         e.vista = Vista::Cuenta;
         pon("3-comprar", e);

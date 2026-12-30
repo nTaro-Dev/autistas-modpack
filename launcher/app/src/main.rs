@@ -244,13 +244,13 @@ impl ApplicationHandler<Evento> for App {
                     Err(t) => self.gritar(t, None),
                 }
             }
-            Evento::Codigo(Ok((codigo, pagina))) => {
+            Evento::Pagina(Ok(pagina)) => {
                 self.e.comprobando = false;
-                self.e.esperando = Some((codigo, pagina.clone()));
+                self.e.esperando = Some(pagina.clone());
                 self.e.ver(Vista::Cuenta);
                 self.abrir(pagina);
             }
-            Evento::Codigo(Err(t)) => {
+            Evento::Pagina(Err(t)) => {
                 self.e.comprobando = false;
                 self.gritar(t, None);
             }

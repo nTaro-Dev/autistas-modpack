@@ -1,13 +1,18 @@
-//! Inicio de sesión con Microsoft (código de dispositivo → Xbox Live → XSTS → Minecraft) y comprobación de que la cuenta tiene el juego.
+//! Inicio de sesión con Microsoft en el navegador (código con PKCE → Xbox Live → XSTS → Minecraft) y comprobación de que la cuenta tiene el juego.
 //! Hace falta el identificador de una aplicación de Azure aprobada por Mojang (ver README).
 use crate::lanzar::Sesion;
 use crate::red::{sin_conexion, Red};
 use crate::rutas::{escribir, Rutas};
-use anyhow::{bail, Context, Result};
+use anyhow::{anyhow, bail, Context, Result};
+use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use sha2::Digest;
+use std::collections::HashMap;
 use std::fs;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::{TcpListener, TcpStream};
 
 const PERMISOS: &str = "XboxLive.signin offline_access";
 
@@ -38,20 +43,59 @@ impl Default for Servicios {
     }
 }
 
-#[derive(Clone, Debug, Deserialize)]
-pub struct Codigo {
-    pub user_code: String,
-    pub verification_uri: String,
-    device_code: String,
-    expires_in: u64,
-    interval: u64,
+/// Inicio de sesión en marcha: la página que se abre en el navegador y el puerto de este PC al que vuelve al terminar.
+pub struct Espera {
+    pub enlace: String,
+    puertos: Vec<TcpListener>,
+    vuelta: String,
+    /// Demuestra a Microsoft que quien canjea el código es quien lo pidió (PKCE).
+    secreto: String,
+    /// Marca que debe traer la respuesta: descarta visitas ajenas al puerto.
+    marca: String,
 }
 
-impl Codigo {
-    /// Página donde se escribe el código. La de Microsoft admite traerlo ya puesto.
-    pub fn enlace(&self) -> String {
-        if self.verification_uri.ends_with("microsoft.com/link") { format!("{}?otc={}", self.verification_uri, self.user_code) } else { self.verification_uri.clone() }
+fn azar() -> Result<String> {
+    let mut b = [0u8; 32];
+    getrandom::fill(&mut b).map_err(|e| anyhow!("El sistema no dio números al azar: {e}"))?;
+    Ok(URL_SAFE_NO_PAD.encode(b))
+}
+
+fn reto(secreto: &str) -> String { URL_SAFE_NO_PAD.encode(sha2::Sha256::digest(secreto.as_bytes())) }
+
+async fn aceptar(p: &[TcpListener]) -> std::io::Result<TcpStream> {
+    match p {
+        [a, b] => tokio::select! { r = a.accept() => r, r = b.accept() => r },
+        _ => p[0].accept().await,
+    }.map(|(s, _)| s)
+}
+
+/// Contesta al navegador. Devuelve el código, el motivo del fallo, o nada si la visita no era la esperada.
+async fn atender(mut s: TcpStream, marca: &str) -> Option<Result<String>> {
+    let (mut b, mut t) = ([0; 4096], Vec::new());
+    while !t.windows(4).any(|v| v == b"\r\n\r\n") && t.len() < 1 << 16 {
+        match tokio::time::timeout(Duration::from_secs(20), s.read(&mut b)).await {
+            Ok(Ok(n)) if n > 0 => t.extend_from_slice(&b[..n]),
+            _ => return None,
+        }
     }
+    let ruta = String::from_utf8_lossy(&t).split_whitespace().nth(1)?.to_string();
+    let datos: HashMap<String, String> = reqwest::Url::parse("http://localhost").ok()?.join(&ruta).ok()?.query_pairs().into_owned().collect();
+    let r = match (datos.get("state").map(String::as_str) == Some(marca), datos.get("code"), datos.get("error").map(String::as_str)) {
+        (true, Some(c), _) => Some(Ok(c.clone())),
+        (true, _, Some("access_denied")) => Some(Err(anyhow!("Cancelaste el inicio de sesión"))),
+        (true, _, Some(e)) => Some(Err(anyhow!("Microsoft no aceptó el inicio de sesión: {}", datos.get("error_description").map_or(e, String::as_str)))),
+        _ => None,
+    };
+    let (estado, titulo, texto) = match &r {
+        Some(Ok(_)) => ("200 OK", "Listo", "Ya puedes cerrar esta pestaña y volver al launcher."),
+        Some(Err(_)) => ("200 OK", "No se pudo entrar", "Vuelve al launcher para ver el motivo."),
+        None => ("404 Not Found", "Nada por aquí", "Esta página solo la usa el launcher."),
+    };
+    // El guion borra el código de la barra de direcciones y del historial.
+    let html = format!("<!doctype html><html lang=es><meta charset=utf-8><title>Autistas Launcher</title><style>body{{margin:0;min-height:100vh;display:grid;place-content:center;background:#0b0b0e;color:#f2efe6;font:18px/1.5 'Segoe UI',sans-serif;text-align:center}}h1{{font:400 64px/1 Impact,sans-serif;margin:0 0 12px;transform:skewX(-14.8deg)}}</style><h1>{titulo}</h1><p>{texto}</p><script>history.replaceState(null,'','/')</script></html>");
+    let _ = s.write_all(format!("HTTP/1.1 {estado}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{html}", html.len()).as_bytes()).await;
+    let _ = s.shutdown().await;
+    r
 }
 
 /// Cuenta que aún no puede jugar. Solo vive en memoria, para volver a comprobarla sin repetir el inicio de sesión.
@@ -107,30 +151,39 @@ impl Entrada<'_> {
         enviar(self.red.cliente().post(format!("{}/{ruta}", self.servicios.microsoft)).form(campos)).await
     }
 
-    /// Primer paso: el código que el jugador escribe en microsoft.com/link.
-    pub async fn pedir_codigo(&self) -> Result<Codigo> {
-        let (estado, v) = self.formulario("devicecode", &[("client_id", &self.cliente), ("scope", PERMISOS)]).await?;
-        if estado != 200 { bail!("Microsoft rechazó la aplicación del launcher: {}", v["error_description"].as_str().and_then(|d| d.split(" Trace ID").next()).unwrap_or("sin detalles")); }
-        Ok(serde_json::from_value(v)?)
+    /// Primer paso: prepara la página de Microsoft y el puerto donde esperar la respuesta.
+    pub async fn empezar(&self) -> Result<Espera> {
+        let v4 = TcpListener::bind(("127.0.0.1", 0)).await.context("No se pudo abrir un puerto local para iniciar sesión")?;
+        let puerto = v4.local_addr()?.port();
+        // Según el PC, «localhost» es la dirección IPv4 o la IPv6.
+        let puertos = std::iter::once(v4).chain(TcpListener::bind(("::1", puerto)).await).collect();
+        let (vuelta, secreto, marca) = (format!("http://localhost:{puerto}"), azar()?, azar()?);
+        let enlace = reqwest::Url::parse_with_params(&format!("{}/authorize", self.servicios.microsoft), [
+            ("client_id", self.cliente.as_str()), ("response_type", "code"), ("redirect_uri", &vuelta), ("scope", PERMISOS), ("state", &marca),
+            ("code_challenge", &reto(&secreto)), ("code_challenge_method", "S256"), ("prompt", "select_account"),
+        ])?.to_string();
+        Ok(Espera { enlace, puertos, vuelta, secreto, marca })
     }
 
     /// Segundo paso: espera a que el jugador acepte en el navegador.
-    pub async fn esperar(&self, c: &Codigo) -> Result<Acceso> {
-        let (limite, mut pausa) = (Instant::now() + Duration::from_secs(c.expires_in), Duration::from_secs(c.interval));
-        while Instant::now() < limite {
-            tokio::time::sleep(pausa).await;
-            let campos = [("grant_type", "urn:ietf:params:oauth:grant-type:device_code"), ("client_id", &self.cliente), ("device_code", &c.device_code)];
-            let (estado, v) = self.formulario("token", &campos).await?;
-            if estado == 200 { return self.minecraft(serde_json::from_value(v)?).await; }
-            match v["error"].as_str().unwrap_or("") {
-                "authorization_pending" => {}
-                "slow_down" => pausa += Duration::from_secs(5),
-                "authorization_declined" | "access_denied" => bail!("Cancelaste el inicio de sesión"),
-                "expired_token" => break,
-                otro => bail!("Microsoft no aceptó el inicio de sesión: {otro}"),
+    pub async fn esperar(&self, e: &Espera) -> Result<Acceso> {
+        let (envia, mut recibe) = tokio::sync::mpsc::channel(1);
+        let visitas = async {
+            loop {
+                tokio::select! {
+                    // El navegador abre a veces conexiones que no usa: cada una se atiende por su cuenta.
+                    s = aceptar(&e.puertos) => {
+                        let (s, marca, envia) = (s?, e.marca.clone(), envia.clone());
+                        tokio::spawn(async move { if let Some(r) = atender(s, &marca).await { let _ = envia.send(r).await; } });
+                    }
+                    Some(r) = recibe.recv() => return r,
+                }
             }
-        }
-        bail!("El código caducó. Vuelve a iniciar sesión")
+        };
+        let codigo = tokio::time::timeout(Duration::from_secs(900), visitas).await.map_err(|_| anyhow!("Se acabó el tiempo. Vuelve a iniciar sesión"))??;
+        let (estado, v) = self.formulario("token", &[("grant_type", "authorization_code"), ("client_id", &self.cliente), ("code", &codigo), ("redirect_uri", &e.vuelta), ("code_verifier", &e.secreto), ("scope", PERMISOS)]).await?;
+        if estado != 200 { bail!("Microsoft no aceptó el inicio de sesión: {}", v["error_description"].as_str().and_then(|d| d.split(" Trace ID").next()).unwrap_or("sin detalles")); }
+        self.minecraft(serde_json::from_value(v)?).await
     }
 
     /// Repite la comprobación con una cuenta que ya inició sesión.
@@ -240,7 +293,6 @@ fn descifrar(d: &[u8]) -> Result<Vec<u8>> { Ok(d.to_vec()) }
 mod pruebas {
     use super::*;
     use std::sync::{Arc, Mutex};
-    use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
     /// Servidor HTTP mínimo: contesta por orden a cada ruta y guarda lo que recibió.
     async fn servidor(respuestas: Vec<(&'static str, u16, Value)>) -> (Servicios, Arc<Mutex<Vec<String>>>) {
@@ -282,28 +334,54 @@ mod pruebas {
 
     fn perfil() -> (u16, Value) { (200, json!({"id": "abc", "name": "Taro", "skins": [{"state": "ACTIVE", "url": "http://textures.minecraft.net/texture/1"}]})) }
 
+    /// Hace de navegador: abre la página, y Microsoft lo devuelve al puerto local con `respuesta`.
+    async fn navegar(enlace: &str, respuesta: &str) -> String {
+        let u = reqwest::Url::parse(enlace).unwrap();
+        let q: HashMap<_, _> = u.query_pairs().into_owned().collect();
+        let r = respuesta.replace("MARCA", &q["state"]);
+        reqwest::get(format!("{}/?{r}", q["redirect_uri"].replace("localhost", "127.0.0.1"))).await.unwrap().text().await.unwrap()
+    }
+
     #[tokio::test]
-    async fn entra_con_codigo_y_luego_renueva() {
+    async fn entra_por_el_navegador_y_luego_renueva() {
         let red = Red::nueva().unwrap();
         let t = tempfile::tempdir().unwrap();
         let rutas = Rutas { raiz: t.path().into() };
-        let mut r = vec![
-            ("/devicecode", 200, json!({"user_code": "ABCD", "verification_uri": "https://microsoft.com/link", "device_code": "d", "expires_in": 60, "interval": 0})),
-            ("/token", 400, json!({"error": "authorization_pending"})),
-        ];
-        r.extend(cadena(&["product_minecraft", "game_minecraft"], perfil()));
+        let mut r = cadena(&["product_minecraft", "game_minecraft"], perfil());
         r.extend(cadena(&["product_minecraft", "game_minecraft"], perfil()));
         let (servicios, recibido) = servidor(r).await;
         let e = Entrada { red: &red, servicios, cliente: "app".into() };
-        let c = e.pedir_codigo().await.unwrap();
-        assert_eq!(c.user_code, "ABCD");
-        let Acceso::Listo(cuenta, s) = e.esperar(&c).await.unwrap() else { panic!("tiene el juego") };
+        let c = e.empezar().await.unwrap();
+        let enlace = c.enlace.clone();
+        let _callada = TcpStream::connect(("127.0.0.1", c.puertos[0].local_addr().unwrap().port())).await.unwrap();
+        let navegador = async {
+            assert!(navegar(&enlace, "code=robado&state=otra").await.contains("Nada por aquí"), "sin la marca no cuenta");
+            assert!(navegar(&enlace, "code=M.C5%2B1&state=MARCA").await.contains("volver al launcher"));
+        };
+        let (r, ()) = tokio::join!(e.esperar(&c), navegador);
+        let Acceso::Listo(cuenta, s) = r.unwrap() else { panic!("tiene el juego") };
         assert_eq!((s.nombre.as_str(), s.token.as_str(), cuenta.piel.as_deref()), ("Taro", "mc", Some("https://textures.minecraft.net/texture/1")));
         cuenta.guardar(&rutas).unwrap();
         assert!(matches!(e.sesion(&rutas).await.unwrap(), Acceso::Listo(_, s) if s.uuid == "abc"));
         let todo = recibido.lock().unwrap().join("\n");
+        assert!(todo.contains("grant_type=authorization_code") && todo.contains("code=M.C5%2B1") && todo.contains(&format!("code_verifier={}", c.secreto)) && c.enlace.contains(&reto(&c.secreto)));
         assert!(todo.contains(r#""RpsTicket":"d=ms""#) && todo.contains("XBL3.0 x=hash;xsts") && todo.contains("refresh_token=renovar2") && todo.to_lowercase().contains("authorization: bearer mc"));
     }
+
+    #[tokio::test]
+    async fn cancelar_o_fallar_en_el_navegador_se_explica() {
+        let red = Red::nueva().unwrap();
+        for (respuesta, texto) in [("error=access_denied&state=MARCA", "Cancelaste"), ("error=server_error&error_description=algo+raro&state=MARCA", "algo raro")] {
+            let e = Entrada { red: &red, servicios: Default::default(), cliente: "app".into() };
+            let c = e.empezar().await.unwrap();
+            let enlace = c.enlace.clone();
+            let (r, _) = tokio::join!(e.esperar(&c), navegar(&enlace, respuesta));
+            assert!(r.err().unwrap().to_string().contains(texto));
+        }
+    }
+
+    #[test]
+    fn reto_pkce_del_estandar() { assert_eq!(reto("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"), "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"); }
 
     #[tokio::test]
     async fn sin_comprar_no_entra_y_al_comprarlo_si() {
@@ -315,8 +393,10 @@ mod pruebas {
         r.extend(cadena(&["product_minecraft"], (404, json!({"error": "NOT_FOUND"}))));
         let (servicios, _) = servidor(r).await;
         let e = Entrada { red: &red, servicios, cliente: "app".into() };
-        let c = Codigo { user_code: String::new(), verification_uri: String::new(), device_code: "d".into(), expires_in: 60, interval: 0 };
-        let Acceso::SinJuego(p) = e.esperar(&c).await.unwrap() else { panic!("no tiene el juego") };
+        let c = e.empezar().await.unwrap();
+        let enlace = c.enlace.clone();
+        let (r, _) = tokio::join!(e.esperar(&c), navegar(&enlace, "code=c&state=MARCA"));
+        let Acceso::SinJuego(p) = r.unwrap() else { panic!("no tiene el juego") };
         assert!(matches!(e.renovar(&p).await.unwrap(), Acceso::Listo(..)));
         assert!(matches!(e.renovar(&p).await.unwrap(), Acceso::SinNombre(_)));
     }
