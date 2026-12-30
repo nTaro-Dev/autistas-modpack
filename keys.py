@@ -36,6 +36,11 @@ KEYS = {
     "key.parties.tutorial_next": "unknown", "key.parties.tutorial_prev": "unknown",
     # Aviones: de serie, R baja del avion en pleno vuelo y B abre tambien la mochila
     "key.immersive_aircraft.dismount": "backspace", "key.immersive_aircraft.boost": "left.control",
+    # Mekanism: de serie usa N, V, G, J, B, H y la barra invertida, todas ocupadas. Pasan al teclado numerico; Mayus+N describe la maquina, solo en el inventario
+    "key.mekanism.mode": "keypad.9", "key.mekanism.head_mode": "keypad.divide", "key.mekanism.chest_mode": "keypad.multiply", "key.mekanism.legs_mode": "keypad.subtract", "key.mekanism.feet_mode": "keypad.decimal",
+    "key.mekanism.description": "n:SHIFT", "key.mekanism.module_tweaker": "keypad.enter", "key.mekanism.key_boost": "left.control", "key.mekanism.key_hud": "unknown",
+    # Primera persona con cuerpo: de serie, F6 (el menu de voz)
+    "key.firstperson.toggle": "keypad.6",
     "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",
 }
 OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",
@@ -43,6 +48,7 @@ OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "fa
         "biomeBlendRadius": "1", "mipmapLevels": "2", "renderClouds": '"fast"',
         "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-3d.zip", "file/autistas-manga.zip"]),
         "darkMojangStudiosBackground": "true", "guiScale": "0", "fov": "0.0"}
+# Las de SecurityCraft solo actuan mirando por una camara y la de GuideME solo sobre un objeto del inventario.
 # Misma tecla a proposito: Create usa una sola para sus dos menus; agacharse/tooltip y salto/movilidad de Epic Fight son complementarios.
 SHARED = {"left.shift", "right.alt", "space", "left.alt", "left.control", "x", "key.mouse.left", "key.mouse.right"}
 
@@ -54,7 +60,7 @@ for l in lines:
     if n in OPTS: v = OPTS[n]
     if n[4:] in KEYS: v = K(KEYS[n[4:]])
     res.append(f"{n}:{v}")
-    if n.startswith("key_") and not n.startswith(("key_key.jei", "key_key.ponder")) and "unknown" not in v: use[v].append(n[4:])
+    if n.startswith("key_") and not n.startswith(("key_key.jei", "key_key.ponder", "key_key.securitycraft", "key_key.guideme")) and "unknown" not in v: use[v].append(n[4:])
 res += [f"{k}:{v}" for k, v in OPTS.items() if k not in names]
 bad = {k: v for k, v in use.items() if len(v) > 1 and k.replace("key.keyboard.", "") not in SHARED}
 P.write_text("\n".join(res) + "\n", encoding="utf-8")

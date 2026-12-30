@@ -112,6 +112,17 @@ def tinkers(m, nombre, d, herr):
     return r
 
 
+def cadena(m, d):
+    """(raiz, texturas, posiciones) siguiendo los padres hasta item/generated o item/handheld; None si por el camino ya hay otra forma."""
+    tx, disp, p = dict(d.get("textures", {})), dict(d.get("display", {})), str(d.get("parent", ""))
+    for _ in range(8):
+        q = p.removeprefix("minecraft:")
+        if q in ("item/generated", "item/handheld"): return q, tx, disp
+        x = m.json(ruta(p, "models", ".json")) if p else None
+        if not isinstance(x, dict) or "elements" in x or "loader" in x: return None
+        tx = {**x.get("textures", {}), **tx}; disp = {**x.get("display", {}), **disp}; p = str(x.get("parent", ""))
+
+
 def main():
     m, sale, cont = Mods(), {}, collections.Counter()
     # Modelos que otro hereda con textura propia: si cambian de forma, el hijo saldria con la silueta del padre
@@ -125,18 +136,22 @@ def main():
             herr = nombre.split("/")[1] if nombre.startswith("tool/") else nombre
             if herr in TINKERS and d.get("parts") and "ammo" not in d and "charged" not in nombre and (r := tinkers(m, nombre, d, herr)): sale[f] = r; cont["tinkers"] += 1
             continue
-        padre = str(d.get("parent", "")).removeprefix("minecraft:"); tx = d.get("textures", {})
-        if "loader" in d or "elements" in d or padre not in ("item/generated", "item/handheld") or FUERA.search(nombre): continue
-        if ns == "tconstruct" and nombre.startswith("tool/") or [k for k in tx if k != "particle"] != ["layer0"]: continue
+        if "loader" in d or "elements" in d or FUERA.search(nombre) or not (r := cadena(m, d)): continue
+        padre, tx, disp = r; ls = sorted(k for k in tx if re.fullmatch(r"layer\d", k))
+        if not ls or ls != [f"layer{i}" for i in range(len(ls))] or ns == "tconstruct" and nombre.startswith("tool/"): continue
         if f in padres: cont["heredado"] += 1; continue
-        s = m.alfa(ruta(tx["layer0"], "textures", ".png"))
-        if not s or not s[1]: continue
-        filo = padre == "item/handheld" or bool(FILOS.search(nombre))
-        el = elementos(volumen(s[1], "filo" if filo else "objeto"), s[0], "#layer0", 0)
-        if len(el) > 170: cont["demasiado detalle"] += 1; continue
-        r = {"parent": f"{NS}:item/" + ("mano" if padre == "item/handheld" else "plano"), "textures": {"particle": "#layer0", "layer0": tx["layer0"]}, "elements": el}
-        for k in ("display", "overrides"):
-            if k in d: r[k] = d[k]
+        ss = [m.alfa(ruta(tx[k], "textures", ".png")) for k in ls]
+        if any(not s or not s[1] for s in ss): continue
+        filo = padre == "item/handheld" or bool(FILOS.search(nombre)); el, debajo = [], {}
+        for i, s in enumerate(ss):   # cada capa conserva su tinte (pociones, cubos, orbes) y sobresale de la de abajo
+            alt = volumen(s[1], "filo" if filo else "objeto", debajo={(x, y): debajo.get((x * 32 // s[0], y * 32 // s[0]), 0) for x, y in s[1]} if i else None)
+            el += elementos(alt, s[0], "#" + ls[i], i)
+            for (x, y), h in alt.items():
+                for q in [(x, y)] if s[0] == 32 else [(2 * x + a, 2 * y + b) for a in (0, 1) for b in (0, 1)]: debajo[q] = max(h, debajo.get(q, 0))
+        if len(el) > (170 if len(ls) == 1 else 260): cont["demasiado detalle"] += 1; continue
+        r = {"parent": f"{NS}:item/" + ("mano" if padre == "item/handheld" else "plano"), "textures": {"particle": "#layer0", **{k: tx[k] for k in ls}}, "elements": el}
+        if disp: r["display"] = disp
+        if "overrides" in d: r["overrides"] = d["overrides"]
         sale[f] = r; cont[ns] += 1
     # Las posiciones en la mano de item/generated e item/handheld, sin heredar de ellos: si no, el juego ignora los elementos
     mano = lambda r, t, s: {"rotation": r, "translation": t, "scale": [s] * 3}

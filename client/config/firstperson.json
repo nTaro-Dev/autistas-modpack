@@ -1,0 +1,27 @@
+{
+  "configVersion": 2,
+  "enabledByDefault": true,
+  "xOffset": 0,
+  "sneakXOffset": 0,
+  "sitXOffset": 0,
+  "renderStuckFeatures": true,
+  "vanillaHandsMode": "OFF",
+  "dynamicMode": true,
+  "vanillaHandsSkipSwimming": true,
+  "autoVanillaHands": [
+    "antiqueatlas:antique_atlas",
+    "twilightforest:filled_magic_map",
+    "twilightforest:filled_maze_map",
+    "twilightforest:filled_ore_map",
+    "create:potato_cannon",
+    "create:extendo_grip",
+    "create:handheld_worldshaper",
+    "map_atlases:atlas",
+    "tacz:modern_kinetic_gun",
+    "minecraft:filled_map"
+  ],
+  "autoToggleModItems": [
+    "exposure:camera"
+  ],
+  "hiddenLayers": []
+}

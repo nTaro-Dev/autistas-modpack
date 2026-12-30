@@ -1,5 +1,25 @@
 [
  {
+  "key": "mr:XxWD5pD3",
+  "slug": "ae2",
+  "title": "Applied Energistics 2",
+  "version": "15.4.12",
+  "channel": "release",
+  "date": "2026-10-28",
+  "file": "appliedenergistics2-forge-15.4.12.jar",
+  "url": "https://cdn.modrinth.com/data/XxWD5pD3/versions/QRpVsqDI/appliedenergistics2-forge-15.4.12.jar",
+  "sha1": "4e81984691e35c729880a11f72deb52dcc74d41f",
+  "sha512": "16c00668c82fc77d166f2917e38e940ef85bb80b05307c0da5d8ecd9f1de9dfb01c7d8fab32da84df1707c4eb3b5993634e794143243694ab66ae59289530457",
+  "size": 8501298,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:Ck4E7v7R"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:2cMuAZAp",
   "slug": "alexs-mobs",
   "title": "Alex's Mobs",
@@ -223,6 +243,24 @@
   "why": "alexs-mobs"
  },
  {
+  "key": "mr:9s6osm5g",
+  "slug": "cloth-config",
+  "title": "Cloth Config API",
+  "version": "11.1.165+forge",
+  "channel": "release",
+  "date": "2026-12-13",
+  "file": "cloth-config-11.1.165-forge.jar",
+  "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/XDxq18VI/cloth-config-11.1.165-forge.jar",
+  "sha1": "9649282f21d2c8c5a9b7be819b42a68f16fb4194",
+  "sha512": "63b799f6a435851c623caabc9d5209716a81151e7f2f06ff5947dce7e74ffad9da9cf952c9256c23ec4e15e29dbd7d982cb0c8367b1e8ef319aeee496126ff9d",
+  "size": 1182234,
+  "client": "optional",
+  "server": "optional",
+  "deps": [],
+  "side": "both",
+  "why": "powah"
+ },
+ {
   "key": "mr:Wnxd13zP",
   "slug": "clumps",
   "title": "Clumps",
@@ -239,6 +277,24 @@
   "deps": [],
   "side": "both",
   "why": "lista"
+ },
+ {
+  "key": "mr:e0M1UDsY",
+  "slug": "collective",
+  "title": "Collective",
+  "version": "1.20.1-9.13-fabric+forge+neo",
+  "channel": "release",
+  "date": "2026-12-30",
+  "file": "collective-1.20.1-9.13.jar",
+  "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/gUZxHvG8/collective-1.20.1-9.13.jar",
+  "sha1": "f8a6981ccd7b9d31ce947fd0559b4fffda41af0b",
+  "sha512": "26b4c88a4bc187658034509fa11440b4501128b60ed8f204e46f7100f33ec6ee0907dbffdbcecb065c173409cb90ab23ea73859ada88f4cd8eccc84411a9db79",
+  "size": 1266867,
+  "client": "optional",
+  "server": "optional",
+  "deps": [],
+  "side": "both",
+  "why": "ore-harvester"
  },
  {
   "key": "mr:xv94TkTM",
@@ -590,6 +646,27 @@
   "why": "lista"
  },
  {
+  "key": "mr:JDx0T9PY",
+  "slug": "ef-fpm",
+  "title": "EpicFight x First Person Model",
+  "version": "1.3",
+  "channel": "release",
+  "date": "2026-05-27",
+  "file": "Epicfight-FPM-Fix-1.20.1-1.3.jar",
+  "url": "https://cdn.modrinth.com/data/JDx0T9PY/versions/oHmvprps/Epicfight-FPM-Fix-1.20.1-1.3.jar",
+  "sha1": "ea354cabb230aa28a11bddae05fd863daab292ae",
+  "sha512": "df98fa41ce9f2e08c72d11e0b620a202e4da3c952b87d22ce35157f3570e3694add96c8bdc5bdde2808a398889aa99e7ad259e299ca0d462612be2152ef65c3e",
+  "size": 14926,
+  "client": "required",
+  "server": "unsupported",
+  "deps": [
+   "mr:vu3NZ5Ma",
+   "mr:H5XMjpHi"
+  ],
+  "side": "client",
+  "why": "lista"
+ },
+ {
   "key": "mr:hi2dSXTu",
   "slug": "elevatormod",
   "title": "ElevatorMod",
@@ -836,6 +913,26 @@
   "why": "lista"
  },
  {
+  "key": "mr:H5XMjpHi",
+  "slug": "first-person-model",
+  "title": "First-person Model",
+  "version": "2.8.0",
+  "channel": "release",
+  "date": "2026-12-11",
+  "file": "firstperson-forge-2.8.0-mc1.20.1.jar",
+  "url": "https://cdn.modrinth.com/data/H5XMjpHi/versions/JZeQnkgC/firstperson-forge-2.8.0-mc1.20.1.jar",
+  "sha1": "6e42883f86871830bd09e1795b2b85bc31cfb162",
+  "sha512": "f4d8df22259427157cdee04301f760f9b073f5a9ae29966892fe278d34ea87aa64cdeac633766c26b81188215bcde27460758446224d37d7e60efdcba8c9a1eb",
+  "size": 1725896,
+  "client": "required",
+  "server": "unsupported",
+  "deps": [
+   "mr:MPCX6s5C"
+  ],
+  "side": "client",
+  "why": "lista"
+ },
+ {
   "key": "mr:BzOTnuqM",
   "slug": "fish-of-thieves",
   "title": "Fish of Thieves",
@@ -852,6 +949,25 @@
   "deps": [
    "mr:1eAoo2KR"
   ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "cf:248020",
+  "slug": "flux-networks",
+  "title": "Flux Networks",
+  "version": "Flux-Networks-1.20.1-7.2.1",
+  "channel": "release",
+  "date": "2024-04-04",
+  "file": "FluxNetworks-1.20.1-7.2.1.15.jar",
+  "url": "https://edge.forgecdn.net/files/5234/697/FluxNetworks-1.20.1-7.2.1.15.jar",
+  "sha1": "65cea2d3da2a6d6fd274ef1dad37a516466be22c",
+  "size": 515573,
+  "fileID": 5234697,
+  "client": "?",
+  "server": "?",
+  "deps": [],
+  "cfdeps": [],
   "side": "both",
   "why": "lista"
  },
@@ -912,6 +1028,24 @@
   "deps": [],
   "side": "both",
   "why": "irons-spells-n-spellbooks"
+ },
+ {
+  "key": "mr:Ck4E7v7R",
+  "slug": "guideme",
+  "title": "GuideME",
+  "version": "20.1.15",
+  "channel": "release",
+  "date": "2026-06-06",
+  "file": "guideme-20.1.15.jar",
+  "url": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/i7Tp1AHw/guideme-20.1.15.jar",
+  "sha1": "3d432fc99cefcfd17a12635d2d220f09a069f1c7",
+  "sha512": "c08f2ab76b4442a5fcdd19c7ddc6e2a4c74469fd96844d2f868f2fb18517aced97bf40032c3036f7ca4b094de1ded9e3dab57924a49f3a3d499b61a0ecc2a9cc",
+  "size": 9414827,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "ae2"
  },
  {
   "key": "mr:jSV9w0J5",
@@ -1239,6 +1373,44 @@
   "why": "lista"
  },
  {
+  "key": "mr:Ce6I4WUE",
+  "slug": "mekanism",
+  "title": "Mekanism",
+  "version": "10.4.16.80",
+  "channel": "release",
+  "date": "2025-05-21",
+  "file": "Mekanism-1.20.1-10.4.16.80.jar",
+  "url": "https://cdn.modrinth.com/data/Ce6I4WUE/versions/uxe1WQp4/Mekanism-1.20.1-10.4.16.80.jar",
+  "sha1": "b7f12ae710888b01746507a0aa8cb375f5897158",
+  "sha512": "a838bb3fa5550ba3589a81005fde2ca04b5d33417ae65a8060bbc46ba948dec2d16ab0871a55e73e0ca39651b33814eb508b5b85d337e6ed8874b79383f3e6f0",
+  "size": 12558456,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:OFVYKsAk",
+  "slug": "mekanism-generators",
+  "title": "Mekanism Generators",
+  "version": "10.4.16.80",
+  "channel": "release",
+  "date": "2025-05-21",
+  "file": "MekanismGenerators-1.20.1-10.4.16.80.jar",
+  "url": "https://cdn.modrinth.com/data/OFVYKsAk/versions/Th4Czz4N/MekanismGenerators-1.20.1-10.4.16.80.jar",
+  "sha1": "53fa707fd204ca1dd099a08995c2197145ff9a36",
+  "sha512": "f377ddd719cc5df6b09c81b16467da5ca6645237270c6f81556304585ebaee79030613783418a7b100ed6695857d17ce2d83ecfd123abf309e78ea3c0c2d1d12",
+  "size": 1054586,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:Ce6I4WUE"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
   "key": "mr:NRjRiSSD",
   "slug": "memoryleakfix",
   "title": "Memory Leak Fix",
@@ -1412,6 +1584,24 @@
   "why": "lista"
  },
  {
+  "key": "mr:MPCX6s5C",
+  "slug": "not-enough-animations",
+  "title": "Not Enough Animations",
+  "version": "1.12.8",
+  "channel": "release",
+  "date": "2026-12-09",
+  "file": "notenoughanimations-forge-1.12.8-mc1.20.1.jar",
+  "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/ZexkJKYT/notenoughanimations-forge-1.12.8-mc1.20.1.jar",
+  "sha1": "2fbb5816449fa3762d9e0f47801f6e147201d257",
+  "sha512": "6019b5040b9dbd477d769f79a29d4a793d1c2d1e00a7efd804b252ef94294f1dbd434c0252cee5d50fecb265f1a9dfc7636da7eaab084083f7c3c0b005e67b9e",
+  "size": 1877968,
+  "client": "required",
+  "server": "unsupported",
+  "deps": [],
+  "side": "client",
+  "why": "first-person-model"
+ },
+ {
   "key": "mr:LPjGiSO4",
   "slug": "nullscape",
   "title": "Nullscape",
@@ -1466,6 +1656,26 @@
   "deps": [
    "mr:Fsvx2bdR",
    "mr:vu3NZ5Ma"
+  ],
+  "side": "both",
+  "why": "lista"
+ },
+ {
+  "key": "mr:Xiv4r347",
+  "slug": "ore-harvester",
+  "title": "Ore Harvester",
+  "version": "1.20.1-2.3-fabric+forge+neo",
+  "channel": "release",
+  "date": "2026-12-17",
+  "file": "oreharvester-1.20.1-2.3.jar",
+  "url": "https://cdn.modrinth.com/data/Xiv4r347/versions/PGd3IvhL/oreharvester-1.20.1-2.3.jar",
+  "sha1": "65937d635c348c96d4aaed8b74aff99e86a0a8d3",
+  "sha512": "e39b676693626e62e222739086d62928162f137f12b595f25b52083023adce31fb418adc00705ef06f43ec97490d4b8d751d0efa4806ee24371cd5aaa83f6cca",
+  "size": 73863,
+  "client": "unsupported",
+  "server": "required",
+  "deps": [
+   "mr:e0M1UDsY"
   ],
   "side": "both",
   "why": "lista"
@@ -1550,14 +1760,14 @@
   "key": "cf:358243",
   "slug": "parties",
   "title": "Parties: RPG Party System & Team UI",
-  "version": "Parties 2.5.1 - Forge 1.20.1",
+  "version": "Parties 2.5.2 - Forge 1.20.1",
   "channel": "release",
-  "date": "2026-12-24",
-  "file": "Parties-1.20.1-2.5.1-forge.jar",
-  "url": "https://edge.forgecdn.net/files/10584/263/Parties-1.20.1-2.5.1-forge.jar",
-  "sha1": "c40427e9b89c2663d1078e5ded25840d01e44687",
-  "size": 2252638,
-  "fileID": 10584263,
+  "date": "2026-12-30",
+  "file": "Parties-1.20.1-2.5.2-forge.jar",
+  "url": "https://edge.forgecdn.net/files/10728/485/Parties-1.20.1-2.5.2-forge.jar",
+  "sha1": "6180334f604ac9fcba818de96e688a3ec3ef53d9",
+  "size": 2253594,
+  "fileID": 10728485,
   "client": "?",
   "server": "?",
   "deps": [],
@@ -1582,6 +1792,27 @@
   "deps": [],
   "side": "both",
   "why": "irons-spells-n-spellbooks"
+ },
+ {
+  "key": "mr:KZO4S4DO",
+  "slug": "powah",
+  "title": "Powah!",
+  "version": "5.0.11-forge",
+  "channel": "release",
+  "date": "2025-07-30",
+  "file": "Powah-5.0.11.jar",
+  "url": "https://cdn.modrinth.com/data/KZO4S4DO/versions/xDOvxyqP/Powah-5.0.11.jar",
+  "sha1": "f6dca27edc5de2e33de36969622c0ce3060ccd72",
+  "sha512": "c9cf605e5598cfeda4392fe546f5cd541be8ac6fc02525cc23b0780aff7b8c40bb6a6fa572c70aea94428e7f69ff7cf64a1abded03e311c20c150d2f6c30fe6f",
+  "size": 2393933,
+  "client": "required",
+  "server": "required",
+  "deps": [
+   "mr:9s6osm5g",
+   "mr:lhGA9TYQ"
+  ],
+  "side": "both",
+  "why": "lista"
  },
  {
   "key": "mr:eWiBLJ9R",
@@ -1733,6 +1964,24 @@
   "deps": [],
   "side": "client",
   "why": "controlling"
+ },
+ {
+  "key": "mr:v8jzRtAt",
+  "slug": "security-craft",
+  "title": "SecurityCraft",
+  "version": "v1.10.2.1",
+  "channel": "release",
+  "date": "2026-06-28",
+  "file": "[1.20.1] SecurityCraft v1.10.2.1.jar",
+  "url": "https://cdn.modrinth.com/data/v8jzRtAt/versions/PhNy7dJx/%5B1.20.1%5D%20SecurityCraft%20v1.10.2.1.jar",
+  "sha1": "6184ca6af68a0a4e8ca4dd28a542b5d1a6c2e3ab",
+  "sha512": "587aa59ec4cdada8537d91c6353526f189aff9ece4df2d29cd5b1f0942c099713b319c0890016f2b75218aab243ec5a45f411f97c5df0f5b383b521883096208",
+  "size": 4995865,
+  "client": "required",
+  "server": "required",
+  "deps": [],
+  "side": "both",
+  "why": "lista"
  },
  {
   "key": "mr:4WWQxlQP",

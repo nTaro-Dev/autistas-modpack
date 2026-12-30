@@ -2,7 +2,7 @@
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
-VER, FORGE = "2.5.0", "47.4.29"
+VER, FORGE = "2.6.0", "47.4.29"
 lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8")); rp = json.loads((ROOT / "rp.json").read_text())
 extra = {p.name: p for p in (ROOT / "extra_mods").glob("*.jar")}
 PROPIOS = ["autistas-3d.zip", "autistas-manga.zip"]   # resource packs del pack: tresd.py y manga_ui.py
@@ -102,6 +102,10 @@ DATAPACKS = {
         {"type": "minecraft:smelting", "category": "misc", "ingredient": {"item": "minecraft:bamboo"}, "result": "minecraft:charcoal", "experience": 0.15, "cookingtime": 200}),
     "autistas-carne-cuero": ("Autistas: 1 carne podrida se convierte en 2 de cuero", "cuero_de_carne_podrida",
         {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "minecraft:rotten_flesh"}], "result": {"item": "minecraft:leather", "count": 2}}),
+    # Ida y vuelta al mismo precio: con la receta normal (4 hilos = 1 lana) se sacaria hilo infinito.
+    "autistas-lana-hilo": ("Autistas: 1 lana = 9 hilos, en los dos sentidos", "hilo_de_lana",
+        {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"tag": "minecraft:wool"}], "result": {"item": "minecraft:string", "count": 9}},
+        {"minecraft/recipes/white_wool_from_string": {"type": "minecraft:crafting_shaped", "category": "building", "key": {"#": {"item": "minecraft:string"}}, "pattern": ["###", "###", "###"], "result": {"item": "minecraft:white_wool"}, "show_notification": True}}),
 }
 with zipfile.ZipFile(OUT / "Autistas-Servidor.zip", "w", zipfile.ZIP_DEFLATED) as z:
     S = ROOT / "server"
@@ -111,9 +115,10 @@ with zipfile.ZipFile(OUT / "Autistas-Servidor.zip", "w", zipfile.ZIP_DEFLATED) a
         if m["side"] != "client" and m["file"] not in extra: z.write(ROOT / "cache" / m["file"], "mods/" + m["file"])
     for n, p in extra.items(): z.write(p, "mods/" + n)
     config(z, S / "config", "config"); config(z, S / "defaultconfigs", "defaultconfigs")
-    for n, (desc, receta, obj) in DATAPACKS.items():
+    for n, (desc, receta, obj, *mas) in DATAPACKS.items():
         z.writestr(f"world/datapacks/{n}/pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": desc}}))
         z.writestr(f"world/datapacks/{n}/data/autistas/recipes/{receta}.json", json.dumps(obj, indent=1))
+        for ruta, o in (mas[0] if mas else {}).items(): z.writestr(f"world/datapacks/{n}/data/{ruta}.json", json.dumps(o, indent=1))
     z.writestr("iniciar.sh", SH); z.writestr("iniciar.bat", BAT.replace("\n", "\r\n")); z.writestr("user_jvm_args.txt", JVM)
     z.writestr("eula.txt", "eula=true\n"); z.writestr("server.properties", PROPS)
     z.write(ROOT / "README.md", "LEEME.md")

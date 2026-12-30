@@ -33,6 +33,12 @@ both mr:power-grid   # Create: Electro Energetics solo existe para NeoForge 1.21
 both mr:create-power-chip
 both mr:create-diesel-generators
 both mr:create-pantographs-and-wires   # catenarias y pantografos; beta
+# --- energia FE (Forge Energy): se conectan entre si y con los mods electricos de Create
+both mr:mekanism
+both mr:mekanism-generators
+both mr:powah
+both cf:248020   # Flux Networks: FE sin cables
+both mr:ae2   # Applied Energistics 2; trae GuideME
 both mr:parcool
 both mr:official-epic-x-parcool
 # --- almacenamiento y comodidad
@@ -41,6 +47,8 @@ both cf:1674115 8829694   # Double Iron Chests 1.1.6 (MIT). CurseForge no deja b
 both mr:carry-on
 both mr:iron-furnaces 4.1.6   # la 4.1.8 es beta
 both mr:quark   # trae Zeta como dependencia
+both mr:security-craft
+both mr:ore-harvester   # rompe la mena entera; trae Collective
 # --- vida / exploracion
 both mr:naturalist
 both mr:alexs-mobs
@@ -61,7 +69,7 @@ both mr:towns-and-towers
 both mr:structory-towers
 client mr:ambientsounds
 # --- social y progresion
-both cf:358243 10584263   # Parties: /party; autoriza su uso en modpacks
+both cf:358243 10728485   # Parties: /party; autoriza su uso en modpacks
 both mr:simple-voice-chat
 both mr:tiered 1.20.1-1.0.12-Forge   # Reforged: la rama Forge 1.20.1 de Tiered (Tiered More solo existe para 1.21.1)
 both mr:unionlib 1.20.1-12.1.1-Forge   # la 13.x (Reforged 1.1.0) cierra el servidor: choca con otro mod en Item.getPlayerPOVHitResult
@@ -87,6 +95,8 @@ both mr:structure-layout-optimizer
 # --- camara
 client mr:shoulder-surfing-reloaded
 client cf:1531224   # arregla Shoulder Surfing con hechizos y Epic Fight
+client mr:first-person-model   # trae Not Enough Animations
+client mr:ef-fpm   # Epic Fight x First Person Model
 # --- estabilidad del servidor
 both mr:neruina
 server mr:simple-backups

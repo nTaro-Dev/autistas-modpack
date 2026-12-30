@@ -109,6 +109,10 @@ for martillo, centro in (("armorers", "leather"), ("toolsmiths", "flint"), ("wea
     put(f"data/sinergia/recipes/{martillo}_hammer.json", {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["BCB", " S ", " S "],
         "key": {"B": item("minecraft:iron_block"), "C": item("minecraft:" + centro), "S": item("minecraft:stick")}, "result": item(f"tiered:{martillo}_hammer")})
 
+# --- 4d. Menas que su mod no marca como tales: asi Ore Harvester (y cualquier otro mod) las reconoce.
+for t in ("blocks", "items"):
+    put(f"data/forge/tags/{t}/ores.json", {"values": [opcional("create_new_age:thorium_ore"), opcional("irons_spellbooks:arcane_debris")]})
+
 # --- 5. Regalos de MCA: magia para bibliotecarios y clerigos, armas de Epic Fight para guardias
 put("data/irons_spellbooks/gifts/magia.json", {
     "conditions": [{"age_group": "child", "satisfaction_boost": -10}, {"profession": "minecraft:librarian", "satisfaction_boost": 25},

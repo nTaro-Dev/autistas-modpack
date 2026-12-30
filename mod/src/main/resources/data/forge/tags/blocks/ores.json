@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "create_new_age:thorium_ore",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:arcane_debris",
+   "required": false
+  }
+ ]
+}
