@@ -144,6 +144,6 @@ AUTISTAS_CAPTURAS=/tmp cargo test -p autistas-launcher capturas   # todas las pa
 
 **Publicar una versión del modpack:** nada nuevo. El launcher lee la release más reciente que tenga un `.mrpack`, así que basta con subir el de `package.py` como hasta ahora. Las marcadas como *pre-release* se ignoran: sirven para probar.
 
-**Publicar una versión del launcher:** sube `version` en `launcher/Cargo.toml` y empuja la etiqueta `launcher-vX.Y.Z` con el mismo número. GitHub lo compila, lo prueba y crea la release. Quien tenga uno anterior verá el aviso dentro del launcher y lo actualiza con un clic (desde la 1.0.0 hay que descargarlo a mano una última vez).
+**Publicar una versión del launcher:** sube `version` en `launcher/Cargo.toml` y empuja la etiqueta `launcher-vX.Y.Z` con el mismo número, o créala en GitHub con *Draft a new release* marcando *pre-release*. GitHub lo compila, lo prueba y publica el `.exe`. Quien tenga uno anterior verá el aviso dentro del launcher y lo actualiza con un clic (desde la 1.0.0 hay que descargarlo a mano una última vez).
 
 Cada mod y resource pack pertenece a su autor y conserva su licencia. Varios no permiten redistribuirlos: no publiques los zips sin revisarlas.

@@ -66,10 +66,13 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: Autistas-Launcher
-      # --latest=false: la «última release» del repositorio sigue siendo la del modpack.
-      - run: >
-          gh release create "$GITHUB_REF_NAME" Autistas-Launcher.exe --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false
-          --title "Launcher ${GITHUB_REF_NAME#launcher-v}"
-          --notes "Descarga **Autistas-Launcher.exe** y ábrelo: no hay que instalarlo. Necesitas una cuenta de Microsoft con Minecraft: Java Edition."
+      # La etiqueta puede venir de git o del botón «Publish release» de GitHub, que ya deja creada la release (como pre-release, para que
+      # los launchers no la vean hasta que tenga el .exe). --latest=false: la «última release» sigue siendo la del modpack.
+      - run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false --title "Launcher ${GITHUB_REF_NAME#launcher-v}" --notes "$NOTAS"
+          gh release upload "$GITHUB_REF_NAME" Autistas-Launcher.exe --clobber
+          gh release edit "$GITHUB_REF_NAME" --prerelease=false --latest=false --title "Launcher ${GITHUB_REF_NAME#launcher-v}" --notes "$NOTAS"
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTAS: "Descarga **Autistas-Launcher.exe** y ábrelo: no hay que instalarlo. Necesitas una cuenta de Microsoft con Minecraft: Java Edition."
