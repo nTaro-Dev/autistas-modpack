@@ -11,9 +11,9 @@ use std::time::{Duration, Instant};
 
 const PERMISOS: &str = "XboxLive.signin offline_access";
 
-/// ¿Aprobó ya Mojang la aplicación? Mientras no, quien no haya iniciado sesión juega a través del launcher oficial, que comprueba la compra por su cuenta.
-/// Al ponerlo en `true`, iniciar sesión vuelve a ser obligatorio y el modo temporal desaparece.
-pub const APROBADA: bool = false;
+/// Mojang aprobó la aplicación el 30 de diciembre de 2026: iniciar sesión es obligatorio.
+/// En `false`, quien no haya iniciado sesión juega a través del launcher oficial, que comprueba la compra por su cuenta.
+pub const APROBADA: bool = true;
 
 /// Identificador público de la aplicación de Azure. No es un secreto.
 pub fn id_aplicacion() -> Option<&'static str> { Some(include_str!("../../aplicacion-azure.txt").trim()).filter(|s| !s.is_empty()) }
