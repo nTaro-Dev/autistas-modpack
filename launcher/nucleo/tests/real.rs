@@ -1,6 +1,7 @@
 //! Pruebas contra GitHub, Modrinth, Mojang y Forge de verdad (bajan más de 1 GB). Se piden a mano y en orden:
 //! AUTISTAS_PRUEBA=/carpeta cargo test -p nucleo --test real -- --ignored --nocapture actualiza
 //! AUTISTAS_PRUEBA=/carpeta cargo test -p nucleo --test real -- --ignored --nocapture arranca
+//! La de `certificados` es rapida y no baja nada.
 use nucleo::github::{self, Publicacion};
 use nucleo::rutas::{escribir, Rutas};
 use nucleo::sincronizar::{sincronizar, Estado};
@@ -52,6 +53,22 @@ async fn actualiza() {
 
     let otra = sincronizar(&rutas, &red, &n.pack, &avisar).await.unwrap();
     assert!(otra.nuevos.is_empty() && otra.actualizados.is_empty() && otra.descargado == 0, "repetir no hace nada");
+}
+
+/// Cada servidor se reconoce sin los certificados de la PC: Windows no trae todas las raices hasta que un programa suyo las pide.
+#[tokio::test]
+#[ignore]
+async fn certificados() {
+    let c = reqwest::Client::builder().tls_built_in_native_certs(false).connect_timeout(Duration::from_secs(15)).build().unwrap();
+    let mut fallos = vec![];
+    for s in ["cdn.modrinth.com", "api.github.com", "github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com", "piston-meta.mojang.com", "piston-data.mojang.com", "libraries.minecraft.net",
+        "resources.download.minecraft.net", "maven.minecraftforge.net", "login.microsoftonline.com", "user.auth.xboxlive.com", "xsts.auth.xboxlive.com", "api.minecraftservices.com"] {
+        match c.head(format!("https://{s}/")).send().await {
+            Ok(r) => println!("{s}: {}", r.status()),
+            Err(e) => fallos.push(format!("{s}: {e:?}")),
+        }
+    }
+    assert!(fallos.is_empty(), "{fallos:#?}");
 }
 
 /// Abre el juego (necesita pantalla o Xvfb), espera a que Forge termine de cargar y lo cierra.
