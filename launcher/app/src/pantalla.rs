@@ -74,7 +74,7 @@ pub struct Estado {
     /// Fase, momento y bytes de la última medida, y velocidad en bytes por segundo.
     pub medida: Option<(String, Instant, u64, f64)>,
     pub jugando: bool,
-    /// Mojang aún no aprobó la aplicación: sin sesión se juega con el launcher oficial.
+    /// Mojang aún no activó este launcher: sin sesión se juega con el launcher oficial.
     pub temporal: bool,
     pub oficial_abierto: bool,
     pub error: Option<(String, Option<(&'static str, Accion)>)>,
@@ -450,7 +450,7 @@ impl Pintor<'_, '_> {
             self.enlace(x, y + 7.0, 15.0, Letra::Normal, [TINTA, ROJO], "Cerrar sesión", Accion::Salir);
         } else {
             self.boton(X, y, "Iniciar sesión con Microsoft", Some(Accion::Entrar));
-            if e.temporal { y = self.normal(X, y + 46.0, ANCHO, 14.0, GRIS, "Opcional por ahora: Mojang aún no aprobó este launcher y puede dar error. Mientras tanto se juega con el launcher oficial.") - 40.0; }
+            if e.temporal { y = self.normal(X, y + 46.0, ANCHO, 14.0, GRIS, "Mojang aún no activó el inicio de sesión de este launcher. Puedes volver a probar aquí; mientras tanto se juega con el oficial.") - 40.0; }
         }
         y = self.titulo(y + 62.0, "Memoria para el juego");
         let gb = e.ajustes.ram_mb as f32 / 1024.0;

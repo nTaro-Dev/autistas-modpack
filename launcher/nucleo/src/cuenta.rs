@@ -133,6 +133,19 @@ impl std::fmt::Display for Caducada {
 }
 impl std::error::Error for Caducada {}
 
+/// Mojang rechaza el launcher, no la cuenta: aún no lo activó. Lleva el motivo que da su servidor.
+#[derive(Debug)]
+pub struct SinActivar(pub String);
+impl std::fmt::Display for SinActivar {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { write!(f, "Mojang todavía no activó el inicio de sesión de este launcher ({})", self.0) }
+}
+impl std::error::Error for SinActivar {}
+
+/// ¿Lo rechazó Mojang en las últimas 12 horas? Evita repetir el inicio de sesión en cada arranque solo para comprobarlo.
+pub fn rechazado_hace_poco(rutas: &Rutas) -> bool {
+    fs::metadata(rutas.sin_activar()).and_then(|m| m.modified()).is_ok_and(|t| t.elapsed().map_or(true, |d| d < Duration::from_secs(12 * 3600)))
+}
+
 async fn enviar(r: reqwest::RequestBuilder) -> Result<(u16, Value)> {
     let r = r.header("Accept", "application/json").send().await.context("No se pudo conectar con el servicio de cuentas")?;
     let estado = r.status().as_u16();
@@ -214,7 +227,7 @@ impl Entrada<'_> {
         };
         let (estado, mc) = enviar(http.post(format!("{}/authentication/login_with_xbox", s.minecraft)).json(&json!({"identityToken": format!("XBL3.0 x={uhs};{ficha}")}))).await?;
         let Some(token) = mc["access_token"].as_str() else {
-            if estado == 403 { bail!("Mojang todavía no aprobó la aplicación de este launcher"); }
+            if estado == 403 { return Err(SinActivar(mc["errorMessage"].as_str().unwrap_or("error 403").to_string()).into()); }
             bail!("Minecraft no aceptó la cuenta ({estado})")
         };
         let (estado, licencias) = enviar(http.get(format!("{}/entitlements/mcstore", s.minecraft)).bearer_auth(token)).await?;
@@ -399,6 +412,22 @@ mod pruebas {
         let Acceso::SinJuego(p) = r.unwrap() else { panic!("no tiene el juego") };
         assert!(matches!(e.renovar(&p).await.unwrap(), Acceso::Listo(..)));
         assert!(matches!(e.renovar(&p).await.unwrap(), Acceso::SinNombre(_)));
+    }
+
+    #[tokio::test]
+    async fn si_mojang_rechaza_el_launcher_se_distingue_y_se_explica() {
+        let red = Red::nueva().unwrap();
+        let mut r = cadena(&[], perfil());
+        r.truncate(3);
+        r.push(("/authentication/login_with_xbox", 403, json!({"errorMessage": "Invalid app registration"})));
+        let (servicios, _) = servidor(r).await;
+        let e = Entrada { red: &red, servicios, cliente: "app".into() }.renovar(&Pendiente("r".into())).await.err().unwrap();
+        assert!(e.is::<SinActivar>() && e.to_string().contains("Invalid app registration"));
+        let t = tempfile::tempdir().unwrap();
+        let rutas = Rutas { raiz: t.path().into() };
+        assert!(!rechazado_hace_poco(&rutas));
+        escribir(&rutas.sin_activar(), b"").unwrap();
+        assert!(rechazado_hace_poco(&rutas));
     }
 
     #[tokio::test]

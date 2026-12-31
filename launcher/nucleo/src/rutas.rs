@@ -27,6 +27,8 @@ impl Rutas {
     /// `options.txt` tal como venía en el pack instalado: sirve para saber qué cambiaste tú.
     pub fn opciones_base(&self) -> PathBuf { self.raiz.join("options.base.txt") }
     pub fn ajustes(&self) -> PathBuf { self.raiz.join("ajustes.json") }
+    /// Existe mientras Mojang rechaza el inicio de sesión de este launcher.
+    pub fn sin_activar(&self) -> PathBuf { self.raiz.join("mojang-pendiente.txt") }
     pub fn cuenta(&self) -> PathBuf { self.raiz.join("cuenta.dat") }
     pub fn registro(&self) -> PathBuf { self.raiz.join("salida-juego.txt") }
 }

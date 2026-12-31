@@ -12,7 +12,7 @@ mod sistema;
 use lienzo::Lienzo;
 use motor::{Evento, Motor, Titular};
 use nucleo::ajustes::{ram_max, Ajustes, RAM_MIN};
-use nucleo::cuenta::Cuenta;
+use nucleo::cuenta::{rechazado_hace_poco, Cuenta, APROBADA};
 use nucleo::rutas::Rutas;
 use nucleo::sincronizar::{mods_propios, Estado as Instalacion};
 use nucleo::Progreso;
@@ -268,6 +268,13 @@ impl ApplicationHandler<Evento> for App {
                 }
                 self.al_frente();
             }
+            Evento::SinActivar(motivo) => {
+                (self.e.comprobando, self.e.esperando, self.e.temporal) = (false, None, true);
+                (self.e.titular, self.e.cara) = (None, None);
+                self.e.ver(Vista::Novedades);
+                self.gritar(format!("{motivo}. Mientras tanto, el juego se abre con el launcher oficial"), None);
+                self.al_frente();
+            }
             Evento::Caducada => {
                 Cuenta::borrar(&self.rutas);
                 (self.e.titular, self.e.cara) = (None, None);
@@ -346,9 +353,10 @@ fn main() -> anyhow::Result<()> {
     std::thread::spawn(nucleo::launcher::limpiar);
     let bucle = EventLoop::<Evento>::with_user_event().build()?;
     let mut e = Estado::nuevo(Ajustes::cargar(&rutas), ram_max());
+    e.temporal = !APROBADA || rechazado_hace_poco(&rutas);
     e.titular = Cuenta::cargar(&rutas).map(|c| Titular::Listo(c.nombre));
     let mut app = App {
-        motor: Motor::nuevo(rutas.clone(), bucle.create_proxy())?,
+        motor: Motor::nuevo(rutas.clone(), bucle.create_proxy(), e.temporal)?,
         rutas, e, ventana: None, superficie: None, fondo: Default::default(), raton: (-1.0, -1.0), apretado: None, teclas: Default::default(),
     };
     app.leer_instalado();

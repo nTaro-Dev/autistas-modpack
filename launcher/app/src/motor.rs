@@ -1,11 +1,12 @@
 //! Trabajo en segundo plano: red, instalación, cuenta y juego. Avisa a la ventana con eventos.
-use nucleo::cuenta::{id_aplicacion, Acceso, Caducada, Cuenta, Entrada, Pendiente, APROBADA};
+use nucleo::cuenta::{id_aplicacion, Acceso, Caducada, Cuenta, Entrada, Pendiente, SinActivar};
 use nucleo::github::{self, Novedades, NuevoLauncher, Publicacion};
 use nucleo::red::Red;
-use nucleo::rutas::Rutas;
+use nucleo::rutas::{escribir, Rutas};
 use nucleo::sincronizar::{reponer, sincronizar, Estado, Resumen};
 use nucleo::{aviso, lanzar, launcher, minecraft, oficial, Avisar, Progreso};
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 use tokio::task::JoinHandle;
@@ -19,6 +20,8 @@ pub enum Evento {
     Pagina(Result<String, String>),
     Acceso(Result<Titular, String>),
     Caducada,
+    /// Mojang rechaza el launcher: se pasa al launcher oficial.
+    SinActivar(String),
     Cara([u32; 64]),
     OficialAbierto,
     /// Ejecutable nuevo ya instalado: hay que abrirlo y cerrar este.
@@ -46,6 +49,8 @@ struct Base {
     rutas: Rutas,
     red: Red,
     buzon: EventLoopProxy<Evento>,
+    /// Modo temporal: sin sesión iniciada, el juego se abre con el launcher oficial.
+    temporal: AtomicBool,
 }
 
 pub struct Motor {
@@ -72,6 +77,12 @@ impl Base {
 
     /// Guarda la cuenta si puede jugar y cuenta a la ventana quién es.
     async fn acceso(&self, r: anyhow::Result<Acceso>) {
+        if let Some(e) = r.as_ref().err().filter(|e| e.is::<SinActivar>()) {
+            self.temporal.store(true, Ordering::SeqCst);
+            let _ = escribir(&self.rutas.sin_activar(), e.to_string().as_bytes());
+            return self.decir(Evento::SinActivar(e.to_string()));
+        }
+        if r.is_ok() { let _ = std::fs::remove_file(self.rutas.sin_activar()); }
         let r = r.and_then(|a| Ok(match a {
             Acceso::Listo(c, _) => {
                 c.guardar(&self.rutas)?;
@@ -105,8 +116,7 @@ impl Base {
         Ok(resumen)
     }
 
-    /// Modo temporal: sin sesión iniciada y sin la aprobación de Mojang, el juego se abre con el launcher oficial.
-    fn con_oficial(&self) -> bool { !APROBADA && Cuenta::cargar(&self.rutas).is_none() }
+    fn con_oficial(&self) -> bool { self.temporal.load(Ordering::SeqCst) && Cuenta::cargar(&self.rutas).is_none() }
 
     async fn jugar_con_oficial(&self, ram_mb: u64, avisar: &Avisar) -> anyhow::Result<()> {
         let e = Estado::cargar(&self.rutas).ok_or_else(|| anyhow::anyhow!("Primero instala el modpack"))?;
@@ -123,10 +133,13 @@ impl Base {
     async fn jugar(self: &Arc<Self>, ram_mb: u64, avisar: &Avisar) -> anyhow::Result<()> {
         if self.con_oficial() { return self.jugar_con_oficial(ram_mb, avisar).await; }
         aviso(avisar, "Comprobando tu cuenta", "");
-        let sesion = match self.entrada()?.sesion(&self.rutas).await? {
-            Acceso::Listo(_, s) => s,
-            sin_permiso => {
-                self.acceso(Ok(sin_permiso)).await;
+        let sesion = match self.entrada()?.sesion(&self.rutas).await {
+            Ok(Acceso::Listo(_, s)) => s,
+            Err(e) if !e.is::<SinActivar>() => return Err(e),
+            // La cuenta perdió la licencia, o Mojang rechaza el launcher: la ventana ofrece lo que toque.
+            r => {
+                Cuenta::borrar(&self.rutas);
+                self.acceso(r).await;
                 return Ok(());
             }
         };
@@ -156,9 +169,9 @@ impl Base {
 }
 
 impl Motor {
-    pub fn nuevo(rutas: Rutas, buzon: EventLoopProxy<Evento>) -> anyhow::Result<Self> {
+    pub fn nuevo(rutas: Rutas, buzon: EventLoopProxy<Evento>, temporal: bool) -> anyhow::Result<Self> {
         let hilos = tokio::runtime::Builder::new_multi_thread().worker_threads(2).max_blocking_threads(8).enable_all().build()?;
-        let m = Self { base: Arc::new(Base { rutas, red: Red::nueva()?, buzon }), hilos, trabajo: None, entrada: None };
+        let m = Self { base: Arc::new(Base { rutas, red: Red::nueva()?, buzon, temporal: temporal.into() }), hilos, trabajo: None, entrada: None };
         let b = m.base.clone();
         m.hilos.spawn(async move { b.cara().await });
         Ok(m)

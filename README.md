@@ -8,7 +8,7 @@ Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Crea
 
 1. Ábrelo. Si Windows avisa de que no conoce la aplicación, pulsa *Más información* y *Ejecutar de todas formas*: el programa no está firmado.
 2. Pulsa **Entrar** e inicia sesión con Microsoft. Si la cuenta no tiene Minecraft: Java Edition, el botón cambia a **Comprar** y lleva a la página oficial.
-3. Pulsa **Instalar** y después **Jugar**. Trae su propio Java y Forge, y no necesita el launcher oficial de Minecraft.
+3. Pulsa **Instalar** y después **Jugar**. Trae su propio Java y Forge, y no necesita el launcher oficial de Minecraft. Si Mojang rechaza el inicio de sesión del launcher, el juego se abre con el oficial y se vuelve a intentar a las 12 horas.
 
 - Tus mundos, capturas, teclas y los mods que añadas tú se conservan al actualizar.
 - Si el pack cambia una configuración que tú también habías cambiado, se instala la del pack y la tuya queda en *Ajustes → Respaldos*.
