@@ -25,7 +25,7 @@ public class MenuPrincipal extends TitleScreen {
     private static final String[] CAPA = {"cielo", "islas", "montes", "bosque", "frente"};
     private static final float[] FONDO = {0.25f, 0.55f, 0.8f, 1.15f, 1.7f}, SUBE = {0, 0.35f, 0.55f, 0.85f, 1.2f};
     private static final ResourceLocation[] TEXTURA = new ResourceLocation[CAPA.length];
-    private static final int CONSEJOS = 10;
+    private static final int CONSEJOS = 11;
     private final Personaje.Escena heroe = Personaje.Tema.values()[new Random().nextInt(3)].alAzar();
     private final int primero = new Random().nextInt(CONSEJOS);
     private long inicio = -1;
@@ -70,7 +70,7 @@ public class MenuPrincipal extends TitleScreen {
         int y = f_96544_ - 18;
         g.m_280509_(0, y, f_96543_, f_96544_, 0xC8080E17);
         g.m_280509_(0, y, f_96543_, y + 1, BotonManga.LATON_OSCURO);
-        String v = "Autistas 3.0 · " + SharedConstants.m_183709_().m_132493_() + " · " + ModList.get().size() + " mods";
+        String v = "Autistas 3.1 · " + SharedConstants.m_183709_().m_132493_() + " · " + ModList.get().size() + " mods";
         g.m_280488_(f_96547_, v, 8, y + 6, 0xFFA9B6B8);
         Component c = f_169438_;
         int iz = 8 + f_96547_.m_92895_(v) + 14, de = f_96543_ - f_96547_.m_92852_(c) - 8;

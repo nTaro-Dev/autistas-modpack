@@ -2,7 +2,7 @@
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
-VER, FORGE = "3.0.1", "47.4.29"
+VER, FORGE = "3.1.0", "47.4.29"
 lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8")); rp = json.loads((ROOT / "rp.json").read_text())
 extra = {p.name: p for p in (ROOT / "extra_mods").glob("*.jar")}
 PROPIOS = ["autistas-ligero.zip", "autistas-3d.zip", "autistas-crepusculo.zip"]   # resource packs del pack: ligero.py, tresd.py e interfaz.py
@@ -108,6 +108,9 @@ DATAPACKS = {
         {"minecraft/recipes/white_wool_from_string": {"type": "minecraft:crafting_shaped", "category": "building", "key": {"#": {"item": "minecraft:string"}}, "pattern": ["###", "###", "###"], "result": {"item": "minecraft:white_wool"}, "show_notification": True}}),
 }
 
+# Hitbox de la Antitheus (Weapons of Miracles): la de serie solo cubre la hoja, de 1,1 a 2,3 bloques de la mano. Esta va de la empunadura a la punta y es mas ancha. Epic Fight la envia a los clientes.
+ANTITHEUS = {"attributes": {"common": {"armor_negation": 20.0, "impact": 2.1, "max_strikes": 6}}, "collider": {"number": 5, "size": [0.45, 1.45, 1.8], "center": [0.0, -0.05, -0.8]}, "type": "wom:antitheus"}
+
 # Anuncios en grande: `anuncio Texto` o, sin el mod propio, `data modify storage autistas:anuncio texto set value "Texto"`. El tick lo muestra y lo borra.
 TIT = lambda sub, color, extra="": ["title @a times 10 90 20", 'title @a subtitle ' + sub, 'title @a title {"text":"%s","color":"%s","bold":true}' % (extra or "ANUNCIO", color)]
 SON = "execute as @a at @s run playsound minecraft:%s master @s ~ ~ ~ 1 %s"
@@ -139,6 +142,8 @@ with zipfile.ZipFile(OUT / "Autistas-Servidor.zip", "w", zipfile.ZIP_DEFLATED) a
         z.writestr(f"world/datapacks/{n}/pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": desc}}))
         z.writestr(f"world/datapacks/{n}/data/autistas/recipes/{receta}.json", json.dumps(obj, indent=1))
         for ruta, o in (mas[0] if mas else {}).items(): z.writestr(f"world/datapacks/{n}/data/{ruta}.json", json.dumps(o, indent=1))
+    z.writestr("world/datapacks/autistas-antitheus/pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": "Autistas: la Antitheus golpea con toda el arma"}}))
+    z.writestr("world/datapacks/autistas-antitheus/data/wom/capabilities/weapons/antitheus.json", json.dumps(ANTITHEUS, indent=1))
     z.writestr("world/datapacks/autistas-anuncios/pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": "Autistas: anuncios en grande desde la consola"}}))
     z.writestr("world/datapacks/autistas-anuncios/data/minecraft/tags/functions/tick.json", json.dumps({"values": ["anuncio:tick"]}))
     for n, l in ANUNCIOS.items(): z.writestr(f"world/datapacks/autistas-anuncios/data/anuncio/functions/{n}.mcfunction", "\n".join(l) + "\n")

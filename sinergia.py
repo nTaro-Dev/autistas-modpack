@@ -2,7 +2,7 @@
 Las pantallas (menu, intro, botones, panel social) salen de interfaz/: se compilan con interfaz/sim/fotos.sh y sus .class van en interfaz/clases."""
 import re, zipfile
 from pathlib import Path
-ROOT = Path(__file__).parent; VER = "3.0.0"; RES = ROOT / "mod/src/main/resources"
+ROOT = Path(__file__).parent; VER = "3.1.0"; RES = ROOT / "mod/src/main/resources"
 viejo = next(p for p in sorted((ROOT / "extra_mods").glob("autistas-[0-9]*.jar"), reverse=True)); out = ROOT / f"extra_mods/autistas-{VER}.jar"
 z = zipfile.ZipFile(viejo); F = {n: z.read(n) for n in z.namelist() if not n.endswith("/") and not n.startswith("data/")}
 F["META-INF/mods.toml"] = re.sub(r'(?m)^version="[^"]+"', f'version="{VER}"', (RES / "META-INF/mods.toml").read_text(encoding="utf-8"), count=1).encode()

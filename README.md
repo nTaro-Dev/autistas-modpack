@@ -1,4 +1,4 @@
-# Autistas 3.0.1 · Forge 1.20.1 (47.4.29)
+# Autistas 3.1.0 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create, Mekanism y Applied Energistics 2, jefes, el Twilight Forest y un End ampliado, conectados entre sí y con interfaz propia.
 
@@ -79,6 +79,34 @@ Al ir en grupo ves la vida de tus compañeros en pantalla, repartes la experienc
 
 `/p` y `/parties` hacen lo mismo que `/party`.
 
+## Stats de combate
+
+**Mayús + K** abre tus stats. Cada uno sube con experiencia hasta el nivel 100, y cada nivel suma un 2 %: al máximo, **+200 %** (el triple).
+
+| Stat | Qué sube |
+|---|---|
+| Vida | Corazones |
+| Stamina | Stamina máxima |
+| Recuperación | Velocidad a la que vuelve la stamina |
+| Fuerza | Daño cuerpo a cuerpo. Las armas de fuego y los hechizos no cambian |
+| Impacto | Aturdimiento y daño a la guardia del enemigo |
+| Defensa | Divide el daño que recibes: al máximo, la tercera parte. Con armadura, además, te aturden menos |
+
+- El primer nivel cuesta 10 puntos de experiencia y cada uno cuesta 2 más que el anterior: 190 los diez primeros y 10 900 llegar a 100. Mayús + clic sube de diez en diez.
+- No se pierden al morir. También se pueden ver y subir con `/stats` y `/stats subir stamina 5`.
+- Para operadores: `/stats ver jugador` y `/stats fijar jugador stat nivel`. El coste, el nivel máximo y el aumento se cambian en `world/serverconfig/autistas_stats-server.toml`.
+
+**Pasivas de esquive y bloqueo:** las de Dodge Parry Reward tienen **3 ranuras propias** al final de la lista de habilidades (**K**, baja con la flecha). Ya no ocupan las 3 pasivas normales de Epic Fight, así que puedes llevar 3 de cada. Las que ya tenías puestas pasan solas a las nuevas.
+
+## Shin y Mang
+
+El mod de la casa de Limbus Company: el Shin es un aura que da defensa y el Mang, anillos que dan daño. Despiertan al borde de la muerte o leyendo un libro que sale en los cofres.
+
+| Tecla | Acción |
+|---|---|
+| Ctrl + G / Ctrl + H | Activar Shin / Mang |
+| Ctrl + K | Ver tu nivel, experiencia, tiempo de Shin y anillos |
+
 ## Teclas
 
 | Tecla | Acción | Mod |
@@ -96,6 +124,8 @@ Al ir en grupo ves la vida de tus compañeros en pantalla, repartes la experienc
 | Supr | Ajustes de parkour | ParCool |
 | G / H | Fijar objetivo / modo combate o minería | Epic Fight |
 | K / N | Habilidades / árbol de habilidades | Epic Fight |
+| Mayús + K | Stats de combate | Autistas |
+| Ctrl + G / H / K | Shin / Mang / sus stats | Shin y Mang |
 | F5 / F4 | Cambiar de cámara / cambiar de hombro | Shoulder Surfing |
 | V / C | Lanzar hechizo / rueda de hechizos | Iron's Spells |
 | Tecla a la izq. del 1 + rueda del ratón | Cambiar de hechizo | Iron's Spells |
@@ -157,6 +187,11 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - **Ojos de End Remastered:** el portal del End ya no se abre con ojos de ender normales; hacen falta los ojos especiales repartidos por el mundo.
 - **Tinkers:** las herramientas suben de nivel con el uso (Tinkers' Levelling) y hay katanas, estoques, joyas, materiales de otros mods y armas mágicas (Construct's Casting).
 
+- **Dungeons Arise:** mazmorras y estructuras enormes, casi siempre hostiles. Solo aparecen en terreno que nadie haya visitado.
+- **Respawning Animals:** los animales salvajes aparecen y desaparecen con el tiempo, como los monstruos. Se quedan para siempre los que domes, ensilles, críes o alimentes: dales de comer a los de tu granja.
+- **Luces dinámicas:** una antorcha en la mano ilumina, también la de tus amigos. Se ajusta o se apaga en *Opciones → Vídeo*; apagarlas ayuda a un PC justo.
+- **Antitheus:** golpea desde cerca de la empuñadura hasta la punta; antes solo contaba la hoja, de 1,1 a 2,3 bloques (datapack `autistas-antitheus`).
+
 ## Optimización
 
 La 3.0 suma 29 mods de optimización a los que ya había (ModernFix, FerriteCore, Radium, Embeddium, Entity Culling y otros):
@@ -188,6 +223,7 @@ La 3.0 suma 29 mods de optimización a los que ya había (ModernFix, FerriteCore
 - `autistas-arreglos` evita que el yunque cierre el juego con objetos de Reforged y que se pierdan las habilidades de Epic Fight al cambiar de dimensión, y une First-person Model, Epic Fight y Figura. No lo quites.
 - También evita un cierre al azar al abrir el juego o el servidor: UnionLib y Reforged escribían a la vez en la misma lista mientras Forge carga los mods.
 - Si un avatar de Figura te sigue tapando la vista, su cabeza no se llama `Head` en Blockbench: renombra ese grupo.
+- `autistas-stats` tiene que estar en el servidor y en todos los clientes: añade ranuras a Epic Fight y, sin él, no deja entrar.
 - No subas Reforged a la 1.1.0: su librería UnionLib 13 cierra el servidor con este pack.
 - No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite. El de ParCool pide la 20.15.5, pero funciona con la 20.15.4: `autistas-versiones` se lo indica a Forge.
 - Tinkers sigue en la 3.11.2: la 3.12 es beta. Por eso sus complementos van en versiones algo anteriores.
@@ -213,6 +249,7 @@ python sinergia.py     # mete el datapack en el mod propio sin recompilarlo (sin
 python guardia.py      # solo el mini mod de guardia con Tinkers (guardia/)
 python versiones.py    # solo el que permite ParCool con Epic Fight 20.15.4 (versiones/)
 python arreglos.py     # solo el que evita el cierre del yunque y conserva las habilidades de Epic Fight (arreglos/)
+python stats.py        # solo los stats de combate y las ranuras de esquive y bloqueo (stats/); con --foto CARPETA dibuja su pantalla
 python jefes.py        # jefes del Twilight para Epic Fight (jefes/)
 python arte27.py       # fondo por capas, logo e icono del menú
 python interfaz.py     # resource pack de inventarios, botones y HUD (necesita el autistas-manga.zip de la 2.6)

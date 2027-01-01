@@ -280,3 +280,8 @@ client mr:kerria-opt
 client mr:limited-damage-indicator-particle
 client mr:crash-assistant   # si se cierra el juego, ensena el informe y que mod fallo
 both cf:326652   # Cupboard: la piden Connectivity y los de chunks
+# ===== 3.1 =====
+both mr:when-dungeons-arise
+server mr:respawning-animals
+client mr:sodium-dynamic-lights forge-1.20.1-1.0.10   # la 2.x es una reescritura de diciembre y pide una libreria mas
+client mr:sodium-options-api forge-1.20.1-1.0.10
