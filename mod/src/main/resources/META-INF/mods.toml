@@ -5,7 +5,7 @@ license="MIT"
 modId="sinergia"
 version="2.2.0"
 displayName="Autistas"
-description="TPA, regalos, trueques, menú manga y el datapack que conecta los mods del pack."
+description="TPA, regalos, trueques, menú Crepúsculo y el datapack que conecta los mods del pack."
 
 [[dependencies.sinergia]]
 modId="epicfight"

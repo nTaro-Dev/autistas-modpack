@@ -61,7 +61,7 @@ def in_range(v, rng):
 
 def main():
     lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8"))
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(14) as ex:
         for e in ex.map(dl, lock):
             if e: print(e)
     for side in ("server", "client"):

@@ -3,7 +3,7 @@ Sin Gradle: usa los nombres SRG del servidor de Forge ya instalado en server/lib
 import json, os, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).parent; VER, ID = "1.1.0", "autistas_arreglos"
+ROOT = Path(__file__).parent; VER, ID = "1.2.0", "autistas_arreglos"
 lock = {m["slug"]: m["file"] for m in json.loads((ROOT / "lock.json").read_text(encoding="utf-8"))}
 DEPS = {"epicfight": "[20.15,)", "tiered": "[1.0.12,1.1)", "unionlib": "[12.1,13)", "tacz": "[1.2,)"}
 TOML = f'''modLoader="javafml"

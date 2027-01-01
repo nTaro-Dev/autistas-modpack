@@ -41,16 +41,26 @@ KEYS = {
     "key.mekanism.description": "n:SHIFT", "key.mekanism.module_tweaker": "keypad.enter", "key.mekanism.key_boost": "left.control", "key.mekanism.key_hud": "unknown",
     # Primera persona con cuerpo: de serie, F6 (el menu de voz)
     "key.firstperson.toggle": "keypad.6",
+    # 2.7: las habilidades de armas y armaduras nuevas van con Mayus o Ctrl; de serie usan C, V, X, Y, Z, el tabulador y los botones laterales del raton
+    "key.invincible.key1": "key.mouse.left", "key.invincible.key2": "key.mouse.right", "key.invincible.key3": "f:SHIFT", "key.invincible.key4": "r:SHIFT",
+    "key.epicfight_awaken.skill1": "f:SHIFT", "key.epicfight_awaken.skill2": "r:SHIFT", "key.epicfight_dd.switch_stance": "j:SHIFT", "key.combat_evolution.execution": "key.mouse.right",
+    "key.efn.arts": "c:SHIFT", "key.efn.doppelganger": "v:SHIFT", "key.efn.doppelganger_delay": "z:CONTROL", "key.efn.summoned_sword": "g:SHIFT", "key.efn.angel": "left.control", "key.efn.demon": "key.mouse.right", "key.efn.zansetsu_input_switch": "left.control",
+    "key.woc_remastered.execute_cataclysmics_skill": "c:SHIFT", "key.woc_remastered.slide_key": "left.control", "key.woc_remastered.walljump_key": "space", "key.woc_remastered.groundslam_key": "z:SHIFT",
+    "key.sword_soaring.take_off": "space", "key.sword_soaring.acceleration": "space", "key.sword_soaring.switch_mode": "h:SHIFT", "key.sword_soaring.sword_skill": "key.mouse.right:CONTROL", "key.sword_soaring.sword_back": "r:SHIFT",
+    "key.cataclysm.ability": "x:SHIFT", "key.cataclysm.helmet_ability": "c:CONTROL", "key.cataclysm.chestplate_ability": "y:SHIFT", "key.cataclysm.boots_ability": "v:CONTROL",
+    "key.toms_storage.open_terminal": "b:SHIFT", "key.create_sa.flying": "space", "key.create_sa.increase_reach": "up:SHIFT", "key.create_sa.decrease_reach": "down:SHIFT",
+    "key.createbigcannons.pitch_mode": "y:CONTROL", "key.createrailwaysnavigator.route_overlay_options": "r:CONTROL", "key.endergetic.booflo_slam": "x",
     "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",
 }
 OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",
         "entityDistanceScaling": "0.75", "graphicsMode": "0", "ao": "true", "particles": "1", "maxFps": "120", "enableVsync": "false", "entityShadows": "false",
         "biomeBlendRadius": "1", "mipmapLevels": "2", "renderClouds": '"fast"',
-        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-3d.zip", "file/autistas-manga.zip"]),
+        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-3d.zip", "file/autistas-crepusculo.zip"]),
         "darkMojangStudiosBackground": "true", "guiScale": "0", "fov": "0.0"}
 # Las de SecurityCraft solo actuan mirando por una camara y la de GuideME solo sobre un objeto del inventario.
 # Misma tecla a proposito: Create usa una sola para sus dos menus; agacharse/tooltip y salto/movilidad de Epic Fight son complementarios.
-SHARED = {"left.shift", "right.alt", "space", "left.alt", "left.control", "x", "key.mouse.left", "key.mouse.right"}
+# Mayus+F/R/C: cada arma nueva usa solo las suyas, asi que nunca coinciden.
+SHARED = {"f:SHIFT", "r:SHIFT", "c:SHIFT", "left.shift", "right.alt", "space", "left.alt", "left.control", "x", "key.mouse.left", "key.mouse.right"}
 
 lines = P.read_text(encoding="utf-8").splitlines(); names = {l.split(":")[0] for l in lines}
 if miss := [k for k in KEYS if "key_" + k not in names]: sys.exit(f"no existen: {miss}")

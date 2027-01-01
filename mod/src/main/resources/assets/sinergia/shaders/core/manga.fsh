@@ -11,12 +11,11 @@ out vec4 fragColor;
 void main() {
     vec4 c = texture(Sampler0, uv);
     if (c.a < 0.1) discard;
-    if (tinte.r + tinte.g + tinte.b < 2.99) { fragColor = vec4(tinte.rgb, 1.0); return; }   // silueta del contorno
-    float gris = dot(c.rgb, vec3(0.3, 0.59, 0.11));
-    // escalona solo la luz: por canal cambiaria el tono de la piel
-    vec3 color = clamp(mix(vec3(gris), c.rgb, 1.15) * (ceil(gris * 6.0) / 6.0 + 0.06) / max(gris, 0.02), 0.0, 1.0) * vec3(1.0, 0.985, 0.95);
-    float sombra = clamp(0.62 - luz * 0.75, 0.0, 0.8);                                      // trama de puntos segun la luz
-    vec2 p = mat2(0.7071, -0.7071, 0.7071, 0.7071) * gl_FragCoord.xy / 5.0;
-    float punto = length(fract(p) - 0.5);
-    fragColor = vec4(punto < sqrt(sombra) * 0.6 ? color * 0.12 : color, 1.0);
+    if (tinte.r + tinte.g + tinte.b < 2.99) {   // silueta del contorno: laton por fuera y noche por dentro
+        fragColor = vec4(tinte.r > 0.5 ? vec3(0.87, 0.67, 0.30) : vec3(0.03, 0.05, 0.09), 1.0);
+        return;
+    }
+    // luz de atardecer: la cara clara tira a dorado y la sombra a azul
+    float l = clamp(luz * 0.5 + 0.55, 0.0, 1.0);
+    fragColor = vec4(clamp(c.rgb * mix(vec3(0.42, 0.52, 0.72), vec3(1.12, 1.02, 0.88), l), 0.0, 1.0), 1.0);
 }

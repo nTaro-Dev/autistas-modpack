@@ -10,9 +10,16 @@
  "menu.sinergia.aceptar": "Accept request",
  "menu.sinergia.rechazar": "Deny request",
  "menu.sinergia.nadie": "Nobody else is online",
- "intro.sinergia.1": "SWORD",
- "intro.sinergia.2": "MAGIC",
- "intro.sinergia.3": "MACHINE",
- "intro.sinergia.lema": "Three paths. One world.",
- "intro.sinergia.saltar": "Press any key to skip"
+ "intro.sinergia.lema": "From the twilight woods to the end of the world",
+ "intro.sinergia.saltar": "Press any key to skip",
+ "consejo.sinergia.0": "H switches between combat and mining mode",
+ "consejo.sinergia.1": "Left Alt dodges; right click guards",
+ "consejo.sinergia.2": "N opens the Epic Fight skill tree",
+ "consejo.sinergia.3": "Open a Twilight portal by tossing a diamond into a flower-ringed pool",
+ "consejo.sinergia.4": "A pickaxe breaks the whole ore vein at once",
+ "consejo.sinergia.5": "1 wool is 9 string, and 9 string is 1 wool",
+ "consejo.sinergia.6": "P opens the social panel: TPA, gifts and trades",
+ "consejo.sinergia.7": "Mekanism, Powah, AE2 and Create share FE power",
+ "consejo.sinergia.8": "Numpad 6 toggles your first-person body",
+ "consejo.sinergia.9": "The Lich, Minoshroom and Alpha Yeti now fight with Epic Fight"
 }

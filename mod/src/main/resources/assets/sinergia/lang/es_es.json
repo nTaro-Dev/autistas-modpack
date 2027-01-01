@@ -10,9 +10,16 @@
  "menu.sinergia.aceptar": "Aceptar petición",
  "menu.sinergia.rechazar": "Rechazar petición",
  "menu.sinergia.nadie": "No hay nadie más conectado",
- "intro.sinergia.1": "ESPADA",
- "intro.sinergia.2": "MAGIA",
- "intro.sinergia.3": "MÁQUINA",
- "intro.sinergia.lema": "Tres caminos. Un solo mundo.",
- "intro.sinergia.saltar": "Pulsa cualquier tecla para saltar"
+ "intro.sinergia.lema": "Del bosque crepuscular al fin del mundo",
+ "intro.sinergia.saltar": "Pulsa cualquier tecla para saltar",
+ "consejo.sinergia.0": "H cambia entre modo combate y modo minería",
+ "consejo.sinergia.1": "Alt izquierdo esquiva; clic derecho bloquea",
+ "consejo.sinergia.2": "N abre el árbol de habilidades de Epic Fight",
+ "consejo.sinergia.3": "Los portales del Twilight se abren tirando un diamante a un charco con flores",
+ "consejo.sinergia.4": "Con un pico se rompe la mena entera de una vez",
+ "consejo.sinergia.5": "1 lana son 9 hilos, y 9 hilos son 1 lana",
+ "consejo.sinergia.6": "P abre el panel social: TPA, regalos y trueques",
+ "consejo.sinergia.7": "Mekanism, Powah, AE2 y Create comparten energía FE",
+ "consejo.sinergia.8": "6 del teclado numérico quita o pone tu cuerpo en primera persona",
+ "consejo.sinergia.9": "El Lich, el Minoshroom y el Yeti alfa ya pelean con Epic Fight"
 }

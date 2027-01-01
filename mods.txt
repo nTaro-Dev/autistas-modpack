@@ -129,3 +129,118 @@ client mr:xaeros-world-map
 both mr:architectury-api
 both mr:kotlin-for-forge
 both mr:lithostitched
+# ===== 2.7 =====
+# --- Epic Fight
+both cf:915201 6915161
+both cf:945308
+both mr:epic-fight-invincible-lib
+both cf:1268823
+client cf:1339577
+both cf:1307848
+both cf:1011068
+both cf:1434276
+both cf:1151542
+both cf:1272352
+both cf:1236331
+both cf:1338443
+both cf:1036425
+both cf:1304607
+both cf:1454101
+both cf:1360684
+both cf:1354901
+both cf:1445154
+both cf:1445144
+both cf:1174112
+both cf:1224015
+both cf:900642
+both cf:881746
+both mr:epic-fight-dawn-day
+both cf:1410944
+both cf:1271932
+both mr:epic-fight-carry-on-compat
+both cf:1587633
+both cf:1423319
+both cf:1216528
+# --- jefes
+both mr:l_enders-cataclysm
+both mr:mowzies-mobs
+both mr:bosses-of-mass-destruction-forge
+# --- Twilight Forest
+both cf:227639
+both mr:twilight-delight
+both mr:twilight-forest-the-lost-blocks
+both mr:twilight-treehouses
+both cf:1344372
+both cf:1218481
+both cf:916943
+both cf:1476875
+both mr:the-twilight-forest-dungeons-villages
+both mr:farmers-cutting-twilight-forest
+client cf:1528845
+# --- End
+both mr:yungs-better-end-island
+both mr:mes-moogs-end-structures
+both cf:291509
+both mr:the-outer-end
+both mr:ends-phantasm
+both mr:unusual_end
+both mr:awesome-dungeon-the-end
+both mr:qraftys-end-villages
+both mr:endrem
+both mr:ends-delight 2.6.1+forge.1.20.1   # la pide Create: Central Kitchen
+# --- Create
+both mr:create-steam-n-rails
+both mr:copycats
+both mr:create-deco
+both mr:create-connected
+both mr:create-enchantment-industry
+both mr:create-central-kitchen
+both mr:create-dragons-plus
+both mr:bellsandwhistles
+both mr:interiors
+both mr:create-jetpack
+both mr:create-structures-arise
+both mr:create-ore-excavation
+both mr:create-goggles
+both mr:create-framed
+both mr:create-stuff-additions
+both mr:create-power-loader
+both mr:create-contraption-terminals
+both mr:create-encased
+both mr:create-railways-navigator
+both mr:create-utilities
+both mr:create-pattern-schematics
+both mr:create-misc-and-things
+both mr:create-trading-floor
+both mr:create-liquid-fuel
+both mr:numismatics
+both mr:escalated
+both mr:create-vibrant-vaults
+both mr:create-garnished
+both mr:create-confectionery
+both mr:create-bitterballen
+both mr:create-bits-n-bobs
+both mr:create-big-cannons
+both mr:create-radars
+both mr:create-mechanical-chicken
+both mr:create-food
+# --- Tinkers
+both mr:tinkers-levelling-addon 1.4.3   # la 1.5 pide Tinkers 3.12 (beta)
+both mr:tinkers-thinking
+client mr:tinkers-planner-reborn
+both mr:tinkers-delight
+both mr:tinkers-things 1.3.3   # idem
+both mr:etstlib
+both mr:constructs-casting
+both mr:tcintegrations
+both mr:tinkers-compatibility 2.0.3   # idem
+both mr:tinkers-rapier
+both mr:tinkers-jewelry
+both mr:tinkers-bounce-pad
+both cf:884944 8126996   # Tinkers Katanas 1.4.5: idem
+both cf:1377795
+both mr:blueprint
+both cf:541617
+both mr:hypertube
+both cf:898963
+both cf:283644

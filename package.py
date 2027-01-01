@@ -2,10 +2,10 @@
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
-VER, FORGE = "2.6.1", "47.4.29"
+VER, FORGE = "2.7.0", "47.4.29"
 lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8")); rp = json.loads((ROOT / "rp.json").read_text())
 extra = {p.name: p for p in (ROOT / "extra_mods").glob("*.jar")}
-PROPIOS = ["autistas-3d.zip", "autistas-manga.zip"]   # resource packs del pack: tresd.py y manga_ui.py
+PROPIOS = ["autistas-3d.zip", "autistas-crepusculo.zip"]   # resource packs del pack: tresd.py e interfaz.py
 SKIP = {"voicechat-client.properties", "username-cache.json", "category-volumes.properties", "player-volumes.properties", "mojang_profile_cache.json", "ServerCommunicationHelper.dll", "buildcraft-update-checker.json", "embeddium-fingerprint.json", "xaeropatreon.txt"}   # se regeneran solos
 
 
@@ -66,9 +66,9 @@ goto arranque
 :fin
 pause
 """
-JVM = """# Memoria del servidor: sube -Xmx a 6G si juegan mas de 5 personas y la PC lo permite.
--Xms2G
--Xmx4G
+JVM = """# Memoria del servidor: con 235 mods necesita unos 5 GB; sube -Xmx a 8G si juegan mas de 5 personas y la PC lo permite.
+-Xms3G
+-Xmx6G
 # Recolector de basura ajustado a servidores de Minecraft: pausas cortas y constantes.
 -XX:+UseG1GC
 -XX:+ParallelRefProcEnabled
@@ -107,6 +107,26 @@ DATAPACKS = {
         {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"tag": "minecraft:wool"}], "result": {"item": "minecraft:string", "count": 9}},
         {"minecraft/recipes/white_wool_from_string": {"type": "minecraft:crafting_shaped", "category": "building", "key": {"#": {"item": "minecraft:string"}}, "pattern": ["###", "###", "###"], "result": {"item": "minecraft:white_wool"}, "show_notification": True}}),
 }
+
+# Anuncios en grande: `anuncio Texto` o, sin el mod propio, `data modify storage autistas:anuncio texto set value "Texto"`. El tick lo muestra y lo borra.
+TIT = lambda sub, color, extra="": ["title @a times 10 90 20", 'title @a subtitle ' + sub, 'title @a title {"text":"%s","color":"%s","bold":true}' % (extra or "ANUNCIO", color)]
+SON = "execute as @a at @s run playsound minecraft:%s master @s ~ ~ ~ 1 %s"
+NBT = '{"storage":"autistas:anuncio","nbt":"%s","color":"%s"%s}'
+ANUNCIOS = {
+    "tick": ["execute if data storage autistas:anuncio texto run function anuncio:mostrar"],
+    "mostrar": ["execute unless data storage autistas:anuncio titulo run data modify storage autistas:anuncio titulo set value \"ANUNCIO\"", "title @a times 10 110 20",
+                "title @a subtitle " + NBT % ("texto", "white", ""), "title @a title " + NBT % ("titulo", "gold", ',"bold":true'),
+                'tellraw @a [{"text":"[","color":"dark_gray"},%s,{"text":"] ","color":"dark_gray"},%s]' % (NBT % ("titulo", "gold", ',"bold":true'), NBT % ("texto", "white", "")),
+                SON % ("block.bell.use", "0.8"), SON % ("block.note_block.chime", "1.2"), "data remove storage autistas:anuncio texto", "data remove storage autistas:anuncio titulo"],
+    "reinicio": TIT('{"text":"Volvemos en un momento","color":"white"}', "aqua", "REINICIO DEL SERVIDOR") + [SON % ("block.beacon.power_select", "1")],
+    "mantenimiento": TIT('{"text":"Cierre temporal por actualización","color":"white"}', "red", "MANTENIMIENTO") + [SON % ("block.bell.use", "0.7")],
+    "abierto": TIT('{"text":"La actualización ya está puesta. ¡A jugar!","color":"white"}', "green", "SERVIDOR ABIERTO") + [SON % ("ui.toast.challenge_complete", "1")],
+    "cierre": TIT('{"text":"El servidor cierra en 1 minuto","color":"white"}', "red", "CIERRE TEMPORAL") + [SON % ("block.bell.use", "0.8"), "schedule function anuncio:cierre/30 30s", "schedule function anuncio:cierre/10 50s"]
+              + ["schedule function anuncio:cierre/%d %ds" % (n, 60 - n) for n in (5, 4, 3, 2, 1)],
+    "cancelar": ["schedule clear anuncio:cierre/%d" % n for n in (30, 10, 5, 4, 3, 2, 1)] + TIT('{"text":"El servidor sigue abierto","color":"white"}', "green", "CIERRE CANCELADO"),
+    **{"cierre/%d" % n: TIT('{"text":"El servidor cierra en %d segundos","color":"white"}' % n, "red", "CIERRE TEMPORAL") + [SON % ("block.bell.use", "0.8")] for n in (30, 10)},
+    **{"cierre/%d" % n: ["title @a times 0 20 5", 'title @a subtitle {"text":"Cerrando el servidor","color":"white"}', 'title @a title {"text":"%d","color":"red","bold":true}' % n, SON % ("block.note_block.hat", "1")] for n in (5, 4, 3, 2, 1)},
+}
 with zipfile.ZipFile(OUT / "Autistas-Servidor.zip", "w", zipfile.ZIP_DEFLATED) as z:
     S = ROOT / "server"
     for f in sorted((S / "libraries").rglob("*")):
@@ -119,6 +139,9 @@ with zipfile.ZipFile(OUT / "Autistas-Servidor.zip", "w", zipfile.ZIP_DEFLATED) a
         z.writestr(f"world/datapacks/{n}/pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": desc}}))
         z.writestr(f"world/datapacks/{n}/data/autistas/recipes/{receta}.json", json.dumps(obj, indent=1))
         for ruta, o in (mas[0] if mas else {}).items(): z.writestr(f"world/datapacks/{n}/data/{ruta}.json", json.dumps(o, indent=1))
+    z.writestr("world/datapacks/autistas-anuncios/pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": "Autistas: anuncios en grande desde la consola"}}))
+    z.writestr("world/datapacks/autistas-anuncios/data/minecraft/tags/functions/tick.json", json.dumps({"values": ["anuncio:tick"]}))
+    for n, l in ANUNCIOS.items(): z.writestr(f"world/datapacks/autistas-anuncios/data/anuncio/functions/{n}.mcfunction", "\n".join(l) + "\n")
     z.writestr("iniciar.sh", SH); z.writestr("iniciar.bat", BAT.replace("\n", "\r\n")); z.writestr("user_jvm_args.txt", JVM)
     z.writestr("eula.txt", "eula=true\n"); z.writestr("server.properties", PROPS)
     z.write(ROOT / "README.md", "LEEME.md")
