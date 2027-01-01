@@ -1,0 +1,5 @@
+# Create: Food registra estos platos al arrancar. La lista tiene que ser IGUAL en el servidor y en los clientes:
+# si no coincide, el juego se cierra al abrir el inventario creativo o no deja entrar al servidor.
+[display]
+	#Add vanilla/mod items to the display block system. Format: 'modid:item_id|display_type|max_stack[|height[|particles]]'
+	display_block = ["create:bar_of_chocolate|plate|6", "create:builders_tea|bottle|1|10|true", "create:sweet_roll|plate|4", "farmersdelight:pumpkin_pie_slice|small_plate|1", "minecraft:cake|plate|1", "minecraft:pumpkin_pie|plate|1"]

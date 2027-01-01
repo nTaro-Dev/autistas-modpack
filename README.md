@@ -1,4 +1,4 @@
-# Autistas 3.0.0 · Forge 1.20.1 (47.4.29)
+# Autistas 3.0.1 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create, Mekanism y Applied Energistics 2, jefes, el Twilight Forest y un End ampliado, conectados entre sí y con interfaz propia.
 
@@ -191,7 +191,8 @@ La 3.0 suma 29 mods de optimización a los que ya había (ModernFix, FerriteCore
 - No subas Reforged a la 1.1.0: su librería UnionLib 13 cierra el servidor con este pack.
 - No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite. El de ParCool pide la 20.15.5, pero funciona con la 20.15.4: `autistas-versiones` se lo indica a Forge.
 - Tinkers sigue en la 3.11.2: la 3.12 es beta. Por eso sus complementos van en versiones algo anteriores.
-- En el log salen `Mixin apply failed … epicfight_dd` y tablas de botín de `createfood`, `outer_end` y `create_radar` que no cargan: unos pocos bloques decorativos no se sueltan al romperlos. No cierra nada.
+- En el log salen `Mixin apply failed … epicfight_dd` y tablas de botín de `outer_end` y `create_radar` que no cargan: unos pocos bloques decorativos no se sueltan al romperlos. No cierra nada.
+- No cambies la lista `display_block` de `config/createfood-client.toml` solo en un lado: Create: Food crea bloques con ella y tiene que ser igual en el servidor y en todos los clientes. Si no coincide, el juego se cierra al abrir el inventario creativo o no deja entrar.
 - No añadas Saturn, Better Chunk Loading ni Canary: reescriben lo mismo que Radium y pueden cerrar el juego al abrir el mundo. Chloride no es compatible con Embeddium Extra.
 - No añadas BetterEnd: cambia el generador del End entero y choca con las demás expansiones y con el mundo ya creado.
 - No añadas Valkyrien Skies ni Clockwork: chocan con Radium al abrir el mundo, y un bloque de Clockwork impide guardarlo. Create Aeronautics solo existe para NeoForge 1.21.1.
