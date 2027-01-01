@@ -3,4 +3,4 @@
 set -e
 cd "$(dirname "$0")"
 python arte27.py; python interfaz.py; python build_sinergia.py
-sh interfaz/sim/fotos.sh; for c in MenuPrincipal BotonManga Intro PantallaSocial; do cp /tmp/autistas-fotos/c/com/sinergia/client/$c.class interfaz/clases/com/sinergia/client/; done; python jefes.py; python sinergia.py; python guardia.py; python versiones.py; python arreglos.py; python tresd.py; ls -l extra_mods | tail -n +2
+sh interfaz/sim/fotos.sh; for c in MenuPrincipal BotonManga Intro PantallaSocial; do cp /tmp/autistas-fotos/c/com/sinergia/client/$c.class interfaz/clases/com/sinergia/client/; done; python jefes.py; python sinergia.py; python guardia.py; python versiones.py; python arreglos.py; python tresd.py; python ligero.py; ls -l extra_mods | tail -n +2

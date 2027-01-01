@@ -31,7 +31,7 @@ glintStrength:0.75
 damageTiltStrength:1.0
 highContrast:false
 gamma:0.5
-renderDistance:8
+renderDistance:6
 simulationDistance:5
 entityDistanceScaling:0.75
 guiScale:0
@@ -40,9 +40,9 @@ maxFps:120
 graphicsMode:0
 ao:true
 prioritizeChunkUpdates:0
-biomeBlendRadius:1
+biomeBlendRadius:0
 renderClouds:"fast"
-resourcePacks:["vanilla", "mod_resources", "file/fast-better-grass.zip", "file/3d-default.zip", "file/low-on-fire.zip", "file/epic-fight-plus-better-trails.zip", "file/ef-plus-pierced-animations.zip", "file/autistas-3d.zip", "file/autistas-crepusculo.zip"]
+resourcePacks:["vanilla", "mod_resources", "file/fast-better-grass.zip", "file/3d-default.zip", "file/low-on-fire.zip", "file/epic-fight-plus-better-trails.zip", "file/ef-plus-pierced-animations.zip", "file/autistas-ligero.zip", "file/autistas-3d.zip", "file/autistas-crepusculo.zip"]
 incompatibleResourcePacks:[]
 lastServer:
 lang:es_es
@@ -63,7 +63,7 @@ chatHeightUnfocused:0.4375
 chatScale:1.0
 chatWidth:1.0
 notificationDisplayTime:1.0
-mipmapLevels:2
+mipmapLevels:1
 useNativeTransport:true
 mainHand:"right"
 attackIndicator:1

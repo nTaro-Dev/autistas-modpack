@@ -243,4 +243,40 @@ both mr:blueprint
 both cf:541617
 both mr:hypertube
 both cf:898963
-both cf:283644
+# ===== 3.0: optimizacion =====
+# --- memoria
+both cf:1091339   # All The Leaks
+both mr:redirected
+both mr:mcreatormemfix   # los mods hechos con MCreator gastan mucha memoria
+client cf:882495   # Fix GPU memory leak
+# --- conexion
+both cf:470193   # Connectivity
+both mr:krypton-fnp
+both mr:fast-ip-ping
+server cf:831663   # Chunk Sending
+server cf:582327   # Smooth Chunk Save
+server cf:951499   # Fast Async World Save
+# --- servidor (TPS)
+server mr:alternate-current
+server mr:ai-improvements
+server mr:lmd 1.3.2b   # Let Me Despawn; las nuevas piden dos librerias mas
+server mr:cerulean-advancements
+server mr:get-it-together-drops
+server mr:ksyxis
+server mr:async-locator
+both mr:fastfurnace
+both mr:fastworkbench
+both mr:fastsuite
+# --- arranque
+both mr:smooth-boot-reloaded
+both mr:quick-pack
+# --- FPS
+client mr:cull-less-leaves-reforged
+client mr:particle-core
+client mr:flerovium
+client mr:rsls
+client mr:asynclogger
+client mr:kerria-opt
+client mr:limited-damage-indicator-particle
+client mr:crash-assistant   # si se cierra el juego, ensena el informe y que mod fallo
+both cf:326652   # Cupboard: la piden Connectivity y los de chunks

@@ -2,10 +2,10 @@
 import json, re, zipfile
 from pathlib import Path
 ROOT = Path(__file__).parent; OUT = ROOT / "entrega"; OUT.mkdir(exist_ok=True)
-VER, FORGE = "2.7.0", "47.4.29"
+VER, FORGE = "3.0.0", "47.4.29"
 lock = json.loads((ROOT / "lock.json").read_text(encoding="utf-8")); rp = json.loads((ROOT / "rp.json").read_text())
 extra = {p.name: p for p in (ROOT / "extra_mods").glob("*.jar")}
-PROPIOS = ["autistas-3d.zip", "autistas-crepusculo.zip"]   # resource packs del pack: tresd.py e interfaz.py
+PROPIOS = ["autistas-ligero.zip", "autistas-3d.zip", "autistas-crepusculo.zip"]   # resource packs del pack: ligero.py, tresd.py e interfaz.py
 SKIP = {"voicechat-client.properties", "username-cache.json", "category-volumes.properties", "player-volumes.properties", "mojang_profile_cache.json", "ServerCommunicationHelper.dll", "buildcraft-update-checker.json", "embeddium-fingerprint.json", "xaeropatreon.txt"}   # se regeneran solos
 
 

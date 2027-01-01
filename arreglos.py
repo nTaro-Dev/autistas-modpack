@@ -3,7 +3,7 @@ Sin Gradle: usa los nombres SRG del servidor de Forge ya instalado en server/lib
 import json, os, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).parent; VER, ID = "1.2.0", "autistas_arreglos"
+ROOT = Path(__file__).parent; VER, ID = "1.3.0", "autistas_arreglos"
 lock = {m["slug"]: m["file"] for m in json.loads((ROOT / "lock.json").read_text(encoding="utf-8"))}
 DEPS = {"epicfight": "[20.15,)", "tiered": "[1.0.12,1.1)", "unionlib": "[12.1,13)", "tacz": "[1.2,)"}
 TOML = f'''modLoader="javafml"
@@ -22,6 +22,10 @@ MIXINS = {"required": True, "minVersion": "0.8", "package": "com.autistas.arregl
 VISTA = {"required": False, "minVersion": "0.8", "package": "com.autistas.arreglos.vistamixin", "plugin": "com.autistas.arreglos.VistaPlugin", "compatibilityLevel": "JAVA_17",
          "client": ["AvatarMixin", "BrazosMixin", "CascoMixin", "FighturaMixin", "ManosMixin"], "injectors": {"defaultRequire": 0}}
 
+# Carga en paralelo: UnionLib y Reforged de uno en uno (UnionPlugin). Opcional: si UnionLib cambia, no cierra el juego.
+UNION = {"required": False, "minVersion": "0.8", "package": "com.autistas.arreglos.unionmixin", "plugin": "com.autistas.arreglos.UnionPlugin", "compatibilityLevel": "JAVA_17",
+         "mixins": ["AjustesMixin", "RegistroMixin"], "injectors": {"defaultRequire": 0}}
+
 
 def javac():
     home = next(iter(sorted((ROOT / "tools").glob("jdk-17*"))), None) or os.environ.get("JAVA_HOME")
@@ -37,8 +41,8 @@ def construir(out, mixins=MIXINS, vista=VISTA):
         subprocess.run([javac(), f"@{args}", "-proc:none", "-nowarn", "--release", "17", "-encoding", "UTF-8", "-d", f"{t}/c",
                         *map(str, sorted((ROOT / "arreglos").rglob("*.java")))], check=True)
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-            z.writestr("META-INF/MANIFEST.MF", f"Manifest-Version: 1.0\nMixinConfigs: {ID}.mixins.json,{ID}_vista.mixins.json\nImplementation-Version: {VER}\n")
-            z.writestr("META-INF/mods.toml", TOML); z.writestr(f"{ID}.mixins.json", json.dumps(mixins, indent=1)); z.writestr(f"{ID}_vista.mixins.json", json.dumps(vista, indent=1))
+            z.writestr("META-INF/MANIFEST.MF", f"Manifest-Version: 1.0\nMixinConfigs: {ID}.mixins.json,{ID}_vista.mixins.json,{ID}_union.mixins.json\nImplementation-Version: {VER}\n")
+            z.writestr("META-INF/mods.toml", TOML); z.writestr(f"{ID}.mixins.json", json.dumps(mixins, indent=1)); z.writestr(f"{ID}_vista.mixins.json", json.dumps(vista, indent=1)); z.writestr(f"{ID}_union.mixins.json", json.dumps(UNION, indent=1))
             z.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": "Autistas: arreglos entre mods"}}))
             for f in sorted(Path(t, "c/com/autistas").rglob("*.class")): z.write(f, f.relative_to(Path(t, "c")).as_posix())
     print(out.name, out.stat().st_size, "bytes")

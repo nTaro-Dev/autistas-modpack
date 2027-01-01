@@ -1,0 +1,13 @@
+{
+  "preventSearchIgnoredItems": false,
+  "ingredientDedupe": true,
+  "resourceLocationDedupe": true,
+  "debugItemStackModifications": false,
+  "logIntervalInMinutes": 10,
+  "showSummaryOnDebugScreen": false,
+  "memoryUsageWarningPercentage": 95,
+  "debugThreadsStuck": false,
+  "skipMods": [],
+  "verbose": false,
+  "heapDumpDirectory": ""
+}

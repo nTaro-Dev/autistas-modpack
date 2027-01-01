@@ -70,7 +70,7 @@ public class MenuPrincipal extends TitleScreen {
         int y = f_96544_ - 18;
         g.m_280509_(0, y, f_96543_, f_96544_, 0xC8080E17);
         g.m_280509_(0, y, f_96543_, y + 1, BotonManga.LATON_OSCURO);
-        String v = "Autistas 2.7 · " + SharedConstants.m_183709_().m_132493_() + " · " + ModList.get().size() + " mods";
+        String v = "Autistas 3.0 · " + SharedConstants.m_183709_().m_132493_() + " · " + ModList.get().size() + " mods";
         g.m_280488_(f_96547_, v, 8, y + 6, 0xFFA9B6B8);
         Component c = f_169438_;
         int iz = 8 + f_96547_.m_92895_(v) + 14, de = f_96543_ - f_96547_.m_92852_(c) - 8;

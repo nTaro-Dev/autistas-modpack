@@ -1,4 +1,4 @@
-# Autistas 2.7.0 · Forge 1.20.1 (47.4.29)
+# Autistas 3.0.0 · Forge 1.20.1 (47.4.29)
 
 Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Create, Mekanism y Applied Energistics 2, jefes, el Twilight Forest y un End ampliado, conectados entre sí y con interfaz propia.
 
@@ -11,7 +11,15 @@ Combate de Epic Fight, magia de Iron's Spells, armas de TaCZ, industria con Crea
    - **Oficial:** abre `forge-1.20.1-47.4.29-installer.jar` (necesita Java) y elige *Install client*. En *Instalaciones*, edita la de Forge 1.20.1 y pon esa carpeta como *Directorio del juego*.
    - **CurseForge, Modrinth, Prism, ATLauncher y similares:** crea una instancia vacía de Forge 1.20.1 (47.4.29) y copia dentro `mods`, `config`, `resourcepacks` y `options.txt`.
    - **Otros:** instala Forge 1.20.1 (47.4.29) y usa la carpeta extraída como directorio del juego.
-3. Asigna 8 GB de RAM (con 6 GB va justo; con menos puede no abrir). La versión 2.7 casi duplica los mods.
+3. Asigna entre 4 y 6 GB de RAM. Con 4 GB cierra el navegador y otros programas; no des al juego más de la mitad de la RAM de tu PC si tienes 8 GB. Con menos de 4 GB no se garantiza que abra.
+
+**Si tu PC va justa** y usas un launcher donde puedas escribir argumentos de Java, estos gastan menos memoria que los de serie:
+
+```
+-Xmx4G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=15 -XX:G1ReservePercent=10 -XX:G1HeapRegionSize=8M -XX:MaxGCPauseMillis=100 -XX:+UseStringDeduplication
+```
+
+Además: baja la distancia de dibujado a 4 en *Opciones → Vídeo*, no uses shaders y quita `autistas-3d.zip` en *Opciones → Paquetes de recursos*.
 
 En Modrinth App o Prism también puedes importar `Autistas-Cliente.mrpack`, que descarga los mods solo.
 
@@ -149,6 +157,23 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - **Ojos de End Remastered:** el portal del End ya no se abre con ojos de ender normales; hacen falta los ojos especiales repartidos por el mundo.
 - **Tinkers:** las herramientas suben de nivel con el uso (Tinkers' Levelling) y hay katanas, estoques, joyas, materiales de otros mods y armas mágicas (Construct's Casting).
 
+## Optimización
+
+La 3.0 suma 29 mods de optimización a los que ya había (ModernFix, FerriteCore, Radium, Embeddium, Entity Culling y otros):
+
+| Para | Mods |
+|---|---|
+| Memoria | All The Leaks, Redirected, MCreator Memory Fix, GPU Memory Leak Fix |
+| Conexión | Connectivity, Krypton FNP, Fast IP Ping, Chunk Sending, Smooth Chunk Save, Fast Async World Save |
+| Servidor | Alternate Current, AI Improvements, Let Me Despawn, Cerulean Advancements, Get It Together Drops, Ksyxis, Async Locator, FastFurnace, FastWorkbench, FastSuite |
+| Arranque | Smooth Boot, Quick Pack |
+| FPS | Cull Less Leaves, Particle Core, Flerovium, RSLS, AsyncLogger, Kerria, Limited Damage Indicator Particle |
+
+- `autistas-ligero.zip` reduce 401 texturas enormes de los mods: de 982 MB a 83 MB de memoria de vídeo cuando están todas cargadas. Casi todo es del jefe Wraithon. Quítalo en *Paquetes de recursos* si prefieres las originales.
+- El servidor espera 2 minutos antes de echar a alguien que deja de responder (antes, 30 segundos), para que un PC lento tenga tiempo de cargar el mundo.
+- Si el juego se cierra, Crash Assistant abre una ventana con el informe y el mod que falló: mándalo.
+- En Connectivity está apagado el bloqueo de IP por «tráfico malformado»: con un túnel como playit.gg todas las conexiones llegan por el túnel y podría dejar fuera a jugadores normales.
+
 ## Avisos normales
 
 - Los «árboles» de hueso o piedra luminosa de Terralith y Nullscape no caen: no son de madera, y activarlos tiraría construcciones hechas con esos bloques.
@@ -161,11 +186,13 @@ Los símbolos son los del teclado en inglés; en uno en español cambia lo impre
 - Las menas nuevas (Mekanism, Powah) y los meteoritos de Applied Energistics 2 solo aparecen en terreno que nadie haya visitado.
 - Si al entrar sale `Unexpected custom data from client`, has abierto un perfil de Forge sin los mods del pack: ábrelo desde la instancia de Autistas.
 - `autistas-arreglos` evita que el yunque cierre el juego con objetos de Reforged y que se pierdan las habilidades de Epic Fight al cambiar de dimensión, y une First-person Model, Epic Fight y Figura. No lo quites.
+- También evita un cierre al azar al abrir el juego o el servidor: UnionLib y Reforged escribían a la vez en la misma lista mientras Forge carga los mods.
 - Si un avatar de Figura te sigue tapando la vista, su cabeza no se llama `Head` en Blockbench: renombra ese grupo.
 - No subas Reforged a la 1.1.0: su librería UnionLib 13 cierra el servidor con este pack.
 - No subas Epic Fight por encima de 20.15.4: el puente de armaduras de Iron's Spells no lo admite. El de ParCool pide la 20.15.5, pero funciona con la 20.15.4: `autistas-versiones` se lo indica a Forge.
 - Tinkers sigue en la 3.11.2: la 3.12 es beta. Por eso sus complementos van en versiones algo anteriores.
 - En el log salen `Mixin apply failed … epicfight_dd` y tablas de botín de `createfood`, `outer_end` y `create_radar` que no cargan: unos pocos bloques decorativos no se sueltan al romperlos. No cierra nada.
+- No añadas Saturn, Better Chunk Loading ni Canary: reescriben lo mismo que Radium y pueden cerrar el juego al abrir el mundo. Chloride no es compatible con Embeddium Extra.
 - No añadas BetterEnd: cambia el generador del End entero y choca con las demás expansiones y con el mundo ya creado.
 - No añadas Valkyrien Skies ni Clockwork: chocan con Radium al abrir el mundo, y un bloque de Clockwork impide guardarlo. Create Aeronautics solo existe para NeoForge 1.21.1.
 - Create: Electro Energetics tampoco existe para Forge 1.20.1; en su lugar va Power Grid. No añadas Power Grid - LEDs 0.1.0: cierra los servidores dedicados.
@@ -189,6 +216,7 @@ python jefes.py        # jefes del Twilight para Epic Fight (jefes/)
 python arte27.py       # fondo por capas, logo e icono del menú
 python interfaz.py     # resource pack de inventarios, botones y HUD (necesita el autistas-manga.zip de la 2.6)
 sh interfaz/sim/fotos.sh CARPETA   # compila el menú y lo dibuja en imágenes sin abrir el juego
+python ligero.py       # texturas enormes de los mods, reducidas
 python tresd.py        # solo el resource pack 3D, a partir de las texturas de cada mod
 python package.py      # zips en entrega/
 sh gradle.sh runGameTestServer   # pruebas de regalos y trueques

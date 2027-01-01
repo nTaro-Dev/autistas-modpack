@@ -52,10 +52,10 @@ KEYS = {
     "key.createbigcannons.pitch_mode": "y:CONTROL", "key.createrailwaysnavigator.route_overlay_options": "r:CONTROL", "key.endergetic.booflo_slam": "x",
     "key.mca.skin_library": "f9", "key.saveToolbarActivator": "keypad.7", "key.loadToolbarActivator": "keypad.8",
 }
-OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "8", "simulationDistance": "5",
+OPTS = {"lang": "es_es", "pauseOnLostFocus": "true", "onboardAccessibility": "false", "tutorialStep": "none", "skipMultiplayerWarning": "true", "renderDistance": "6", "simulationDistance": "5",
         "entityDistanceScaling": "0.75", "graphicsMode": "0", "ao": "true", "particles": "1", "maxFps": "120", "enableVsync": "false", "entityShadows": "false",
-        "biomeBlendRadius": "1", "mipmapLevels": "2", "renderClouds": '"fast"',
-        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-3d.zip", "file/autistas-crepusculo.zip"]),
+        "biomeBlendRadius": "0", "mipmapLevels": "1", "renderClouds": '"fast"',
+        "resourcePacks": json.dumps(["vanilla", "mod_resources"] + ["file/" + r["file"] for r in json.loads((ROOT / "rp.json").read_text())] + ["file/autistas-ligero.zip", "file/autistas-3d.zip", "file/autistas-crepusculo.zip"]),
         "darkMojangStudiosBackground": "true", "guiScale": "0", "fov": "0.0"}
 # Las de SecurityCraft solo actuan mirando por una camara y la de GuideME solo sobre un objeto del inventario.
 # Misma tecla a proposito: Create usa una sola para sus dos menus; agacharse/tooltip y salto/movilidad de Epic Fight son complementarios.
